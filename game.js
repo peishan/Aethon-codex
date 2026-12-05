@@ -583,10 +583,10 @@ const ART_ASSETS = {
     eliz: 'assets/party/eliz.webp',
     senedra: 'assets/party/senedra.webp',
     zaki: 'assets/party/zaki.webp',
-    soel: 'assets/party/soel.webp',
-    mimi: 'assets/party/mimi.webp',
-    wren: 'assets/party/wren.webp',
-    aldric: 'assets/party/aldric.webp'
+    soel: 'assets/party/soel.webp'
+    // No portrait art yet for Ser Aldric or Sister Wren; they fall back to
+    // their emoji icon. Add e.g. aldric: 'assets/party/aldric.webp' once the
+    // files exist. ("mimi" has no matching party member, so it was removed.)
   },
   bosses: {
     // Boss art files were uploaded under an older, now-abandoned chapter
