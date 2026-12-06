@@ -1,11 +1,19 @@
-# Canon decisions needed
+# Source and open canon questions
 
-The reboot keeps the cast and world of the old build, but the old text contradicted itself. Settle these before writing more chapters; the draft chapters currently avoid them where they can.
+## Where the story comes from
+The 138 chapters in `content/story/` were imported, unedited, from `chapters-data.js` in the
+`legends-of-daybreak-v2` repository (`journey2daybreak/`) with `tools/import-journey.mjs`. Re-run the importer
+to refresh them. The importer adds the quest data: the level needed for each chapter (chapters 1-8 use the
+source's levels, later chapters rise by one level per three chapters), the boss, and who joins the party.
 
-1. **Pronouns.** Mezstorm was "she" and Eliz's mother in Book 2, then "his storm" in Book 3. Soel was "he" in Books 1–2, then "her" and "a young companion who has found her place" in Book 3. Draft chapter 1 uses "he" for Soel (the Book 1 version); change it if that's wrong.
-2. **When do Senedra and Zaki join?** Old chapter 27 listed them in the party before chapter 29 had them "arrive".
-3. **Is San "she" or "they"?** Books 1–2 use she; Book 3 used they.
-4. **Wren and Aldric.** Allies or enemies? The old game data made them recruitable; old chapter 73 had Wren as a boss.
-5. **Tone and length.** Draft chapters are about 700 words each, first person as San. Say if you want longer chapters, a different narrator, or branching beyond flags.
+## Things the source leaves open
+1. **14 chapters only have a summary** (no scenes): 9, 10 and 127-138. They play as a short summary until written.
+2. **"Aisy"** appears once as a speaker; it is probably a typo for Aisyah.
+3. **Boss art is missing** for 25 bosses (listed by `node tests/check-project.js`); they show an icon instead.
+4. **Level and reward numbers for chapters 9+** are new and tunable (`tools/import-journey.mjs`, `src/engine/quests.js`).
+5. **Hunting-ground monsters are generic placeholders** (`src/data/enemies.js`). Zone names and maps come from the Daybreak art; rename the creatures to fit your world.
+6. **Party stats** for the eight original members come from the old Aethon build; Ser Aldric and Sister Wren are new, based on the old notes.
 
-The two chapters in `content/book1/` are **new drafts** written for this reboot from the world's premise (an office worker in Brunei pulled into Aethon, a talking cat called Soel, the Codex). They are placeholders for your own story, not a record of what happens in your books.
+## Decisions for you
+- Is the game purely in-world, or should daily bounties also include real-life habits (the v2 game tracks chores, meals and focus time)? Bounties are in-game for now.
+- Should party members level independently, or share one party level as now?

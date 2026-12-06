@@ -11,8 +11,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
   gap: 12px; padding: 10px 16px; background: rgba(20,17,13,.96); border-bottom: 1px solid var(--line); }
 .bar[hidden] { display: none; }
 .brand { color: var(--gold); letter-spacing: .08em; font-size: .95rem; }
-nav { display: flex; gap: 6px; }
-nav button { background: none; border: 1px solid transparent; border-radius: 6px; padding: 6px 12px; color: var(--dim); }
+nav { display: flex; gap: 2px; flex-wrap: wrap; justify-content: flex-end; }
+nav button { background: none; border: 1px solid transparent; border-radius: 6px; padding: 6px 9px; color: var(--dim); }
+@media (max-width: 560px) { .brand { display: none; } .bar { justify-content: center; } }
 nav button[aria-current="page"] { border-color: var(--gold); color: var(--ink); }
 #app { max-width: 46rem; margin: 0 auto; padding: 24px 18px 80px; outline: none; }
 h1, h2, h3 { font-weight: normal; line-height: 1.2; }
@@ -79,3 +80,20 @@ button.unit:hover:not(:disabled) { border-color: var(--gold); }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 @media (max-width: 520px) { #app { padding: 16px 14px 80px; } .prose p, .prose blockquote { line-height: 1.7; } }
+
+/* system / quest screens */
+.card.objective { border-color: var(--gold); }
+.card.quest.locked, .card.quest.needs-level, .card.zone.locked { opacity: .65; }
+.card.on { border-color: var(--good); }
+.card h3 { margin: 4px 0; }
+.card p { margin: 6px 0; }
+.good { color: var(--good); }
+h2 { margin: 6px 0 14px; } h3 { margin: 22px 0 8px; color: var(--gold); font-size: 1.05rem; }
+.zone-art, .unit-art { width: 100%; max-height: 130px; object-fit: cover; border-radius: 8px; margin-bottom: 8px; }
+.unit-art { max-height: 170px; }
+.stack > .card { margin: 0; }
+/* dialogue */
+.say { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 1.1em; }
+.say-face { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; flex: none; border: 1px solid var(--line); }
+.say-name { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); margin-bottom: 2px; }
+.say p { margin: 0; }

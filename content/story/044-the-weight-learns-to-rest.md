@@ -1,0 +1,15 @@
+---
+id: c044
+number: 44
+title: The Weight Learns to Rest
+quote: An echo of the Planarch explains why growing no longer has to be a
+summary: It happens the night after Daybreak, when the sky is still doing the impossible, gentle thing of just being morning. You feel it before you understand it — something in the shape of your own strength has shifted, quietly, like a held breath finally let go. A light gathers at the edge of the camp, patient rather than urgent, and takes the shape of something you have not seen since the very beginning of all of this — not a memory, not quite a ghost. An echo of the Planarch, worn thin by time, watching you with something that might be relief.
+level: 28
+---
+@say San | "You're not really here," you say, more statement than question, staff already lowering because whatever this is, it is not a threat. **Planarch (Echo):** "No," the echo agrees, voice like the last note of a bell. "But some things leave a shape behind even after they stop being real. Call it an echo. Call it whatever helps you sleep. I came to explain something you already felt tonight, before you had words for it."
+
+@say San | "The climbing," you say. "It feels different. Lighter, somehow, even though I know it is not actually easier." **Planarch (Echo):** "It was never really about difficulty," the echo says. "Since the day I died and the world came apart, every step you took had to outrun the damage — the Breaking never stopped accelerating, so neither could you. Each thing you learned had to be worth more than the last, just to keep pace with a world falling apart faster than you could heal it. That is why the climb kept getting steeper. Not cruelty. Arithmetic. Survival math, applied to a soul." *You think of every level before this one — how each felt harder won than the last, how you never quite had time to enjoy arriving before the next demand was already there, larger than the one before it.* **Planarch (Echo):** "But you mended it," the echo continues, and for the first time sounds almost warm. "Not perfectly. Not all at once. But enough that the world is no longer accelerating away from you. It does not need you to outrun catastrophe anymore. It only needs you to keep walking. So the climb settles. Still real. Still yours to earn. Just no longer a sprint against a collapsing world."
+
+@say San | "Why tell me this now?" you ask. "Why not before?" **Planarch (Echo):** "Because before, it would not have been true," the echo says, simply. "The math only changes once the reason for the old math is actually gone. You did that. Whatever comes next — and something always comes next — you get to meet it at a walk instead of a sprint. That is not a small thing. That might be the whole point of everything you just finished." *The light thins, unhurried, the way morning itself arrived — not vanishing so much as simply becoming part of the day. You are alone again, staff in hand, the camp quiet around you. But the weight feels different now. Not gone. Just finally allowed to rest.*
+
+@say San | "A walk, then," you say, to no one, and mean it as a promise as much as an observation. —

@@ -1,7 +1,8 @@
 // Service worker for The Aethon Codex.
 // Bump CACHE_VERSION whenever code, styles or chapter text change so players get the new files.
-// The shell list is checked against the files on disk by tests/check-project.js.
-const CACHE_VERSION = 'aethon-codex-v13-0';
+// SHELL is the code needed to start offline; it is checked against the files on disk by tests/check-project.js.
+// Chapters and art are cached the first time they are opened.
+const CACHE_VERSION = 'aethon-codex-v14-0';
 const SHELL = [
   './',
   'index.html',
@@ -10,14 +11,22 @@ const SHELL = [
   'content/index.json',
   'src/content.js',
   'src/data/characters.js',
+  'src/data/enemies.js',
   'src/engine/battle.js',
   'src/engine/progress.js',
+  'src/engine/quests.js',
   'src/engine/rng.js',
   'src/main.js',
   'src/state.js',
   'src/story.js',
-  'content/book1/01-the-summoning.md',
-  'content/book1/02-the-arrival.md',
+  'src/ui/battle.js',
+  'src/ui/dom.js',
+  'src/ui/hunt.js',
+  'src/ui/menu.js',
+  'src/ui/party.js',
+  'src/ui/quests.js',
+  'src/ui/reader.js',
+  'src/ui/status.js',
   'assets/icons/icon-192.png',
   'assets/icons/icon-512.png'
 ];

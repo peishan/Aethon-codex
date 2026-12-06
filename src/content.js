@@ -1,26 +1,22 @@
-// Loads the chapter index and chapter files, caching parsed chapters.
+// Loads the chapter index (small, has titles/levels/bosses) and individual chapter files on demand.
 import { parseChapter } from './story.js';
 
-let index = null;
+let chapters = null;
 const cache = new Map();
 
 export async function loadIndex(fetchFn = fetch) {
-  if (!index) index = await (await fetchFn('content/index.json')).json();
-  return index;
+  if (!chapters) {
+    const idx = await (await fetchFn('content/index.json')).json();
+    chapters = idx.books.flatMap((b) => b.chapters.map((c) => ({ ...c, book: b.title })));
+  }
+  return chapters;
 }
 
-export function chapterList() {
-  return index.books.flatMap((b) => b.chapters.map((c) => ({ ...c, book: b.title })));
-}
-
-export async function loadChapter(id, fetchFn = fetch) {
-  if (cache.has(id)) return cache.get(id);
-  await loadIndex(fetchFn);
-  const entry = chapterList().find((c) => c.id === id);
-  if (!entry) throw new Error('No such chapter: ' + id);
+export async function loadChapter(entry, fetchFn = fetch) {
+  if (cache.has(entry.id)) return cache.get(entry.id);
   const res = await fetchFn(entry.file);
   if (!res.ok) throw new Error('Could not load ' + entry.file);
-  const ch = { ...parseChapter(await res.text()), book: entry.book };
-  cache.set(id, ch);
+  const ch = parseChapter(await res.text());
+  cache.set(entry.id, ch);
   return ch;
 }

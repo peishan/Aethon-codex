@@ -1,22 +1,24 @@
-// The cast. Stats are level-1 values; growth is applied per level in engine/progress.js.
-// Pronouns are deliberately left out of descriptions: the old build contradicted itself
-// for Mezstorm and Soel, so decide them in docs/canon.md before writing prose.
+// The cast. Stats are level-1 values; growth per level is in engine/progress.js.
 export const CHARACTERS = {
-  san:      { id: 'san',      name: 'San',      role: 'Sorcerer',   icon: '🔮', portrait: 'assets/party/san.webp',
+  san:      { id: 'san',      name: 'San',      role: 'Sorcerer',   icon: '🔮', portrait: 'assets/portraits/san.jpg',
               stats: { hp: 80,  mp: 100, atk: 45, def: 40, mag: 85, spd: 60 }, skills: ['firebolt', 'mend_memory'] },
-  joel:     { id: 'joel',     name: 'Joel',     role: 'Paladin',    icon: '⚔️', portrait: 'assets/party/joel.webp',
+  joel:     { id: 'joel',     name: 'Joel',     role: 'Paladin',    icon: '⚔️', portrait: 'assets/portraits/joel.jpg',
               stats: { hp: 120, mp: 60,  atk: 70, def: 85, mag: 35, spd: 45 }, skills: ['shield_bash', 'oath_ward'] },
-  aisyah:   { id: 'aisyah',   name: 'Aisyah',   role: 'Rogue',      icon: '🗡️', portrait: 'assets/party/aisyah.webp',
+  aisyah:   { id: 'aisyah',   name: 'Aisyah',   role: 'Rogue',      icon: '🗡️', portrait: 'assets/portraits/aisyah.jpg',
               stats: { hp: 70,  mp: 50,  atk: 80, def: 40, mag: 30, spd: 90 }, skills: ['sneak_attack', 'poison_blade'] },
-  eliz:     { id: 'eliz',     name: 'Eliz',     role: 'Healer',     icon: '💚', portrait: 'assets/party/eliz.webp',
+  eliz:     { id: 'eliz',     name: 'Eliz',     role: 'Healer',     icon: '💚', portrait: 'assets/portraits/eliz.jpg',
               stats: { hp: 65,  mp: 120, atk: 25, def: 45, mag: 80, spd: 50 }, skills: ['heal', 'purify'] },
-  mezstorm: { id: 'mezstorm', name: 'Mezstorm', role: 'Storm Mage', icon: '⚡', portrait: 'assets/party/mezstorm.webp',
+  mezstorm: { id: 'mezstorm', name: 'Mezstorm', role: 'Storm Mage', icon: '⚡', portrait: 'assets/portraits/mezstorm.jpg',
               stats: { hp: 75,  mp: 110, atk: 40, def: 35, mag: 90, spd: 70 }, skills: ['lightning_bolt', 'thunderclap'] },
-  senedra:  { id: 'senedra',  name: 'Senedra',  role: 'Scout',      icon: '🏹', portrait: 'assets/party/senedra.webp',
+  senedra:  { id: 'senedra',  name: 'Senedra',  role: 'Scout',      icon: '🏹', portrait: 'assets/portraits/senedra.jpg',
               stats: { hp: 70,  mp: 55,  atk: 65, def: 40, mag: 35, spd: 85 }, skills: ['precision_shot', 'reveal_weakness'] },
-  zaki:     { id: 'zaki',     name: 'Zaki',     role: 'Fighter',    icon: '🪓', portrait: 'assets/party/zaki.webp',
+  zaki:     { id: 'zaki',     name: 'Zaki',     role: 'Fighter',    icon: '🪓', portrait: 'assets/portraits/zaki.jpg',
               stats: { hp: 110, mp: 45,  atk: 85, def: 60, mag: 20, spd: 55 }, skills: ['power_strike', 'battle_cry'] },
-  soel:     { id: 'soel',     name: 'Soel',     role: 'Companion',  icon: '🌸', portrait: 'assets/party/soel.webp',
+  aldric:   { id: 'aldric',   name: 'Ser Aldric',  role: 'Knight',   icon: '🛡️', portrait: 'assets/portraits/seraldric.jpg',
+              stats: { hp: 105, mp: 50,  atk: 78, def: 80, mag: 30, spd: 55 }, skills: ['lance_strike', 'hold_the_line'] },
+  wren:     { id: 'wren',     name: 'Sister Wren', role: 'Devout',  icon: '🕯️', portrait: 'assets/portraits/sisterwren.jpg',
+              stats: { hp: 72,  mp: 100, atk: 30, def: 45, mag: 75, spd: 50 }, skills: ['censer_mend', 'quiet_conviction'] },
+  soel:     { id: 'soel',     name: 'Soel',     role: 'Companion',  icon: '🌸', portrait: 'assets/portraits/soel.jpg',
               stats: { hp: 60,  mp: 90,  atk: 30, def: 35, mag: 70, spd: 65 }, skills: ['comfort', 'inspire'] }
 };
 
@@ -37,15 +39,26 @@ export const SKILLS = {
   power_strike:    { name: 'Power Strike',    cost: 8,  kind: 'damage', stat: 'atk', power: 1.5, target: 'enemy', text: 'Everything behind one swing.' },
   battle_cry:      { name: 'Battle Cry',      cost: 10, kind: 'boost',  stat: 'atk', power: 1,   target: 'ally',  text: 'Raises an ally\'s attack for the fight.' },
   comfort:         { name: 'Comfort',         cost: 10, kind: 'heal',   stat: 'mag', power: 0.9, target: 'ally',  text: 'Small, steady, present.' },
+  lance_strike:    { name: 'Lance Strike',    cost: 8,  kind: 'damage', stat: 'atk', power: 1.4, target: 'enemy', text: 'A disciplined thrust.' },
+  hold_the_line:   { name: 'Hold the Line',   cost: 12, kind: 'guard',  stat: 'def', power: 1,   target: 'ally',  text: 'Stand between an ally and the blow.' },
+  censer_mend:     { name: 'Censer Mend',     cost: 12, kind: 'heal',   stat: 'mag', power: 1.1, target: 'ally',  text: 'Warm smoke and a steady hand.' },
+  quiet_conviction:{ name: 'Quiet Conviction',cost: 10, kind: 'damage', stat: 'mag', power: 1.2, target: 'enemy', text: 'Faith as a weapon, swung without hurry.' },
   inspire:         { name: 'Inspire',         cost: 12, kind: 'boost',  stat: 'mag', power: 1,   target: 'ally',  text: 'Raises an ally\'s attack for the fight.' }
 };
 
+// Items scale with the target's maximum so they stay useful at every level. price is the shop price in gold.
 export const ITEMS = {
-  tonic:  { id: 'tonic',  name: 'Tonic',  text: 'Restores 40 HP.', heal: 40 },
-  ether:  { id: 'ether',  name: 'Ether',  text: 'Restores 30 MP.', mp: 30 }
+  tonic:  { id: 'tonic',  name: 'Tonic',  text: 'Restores 35% of max HP.', healPct: 0.35, price: 40 },
+  ether:  { id: 'ether',  name: 'Ether',  text: 'Restores 35% of max MP.', mpPct: 0.35, price: 55 },
+  elixir: { id: 'elixir', name: 'Elixir', text: 'Fully restores HP and MP.', healPct: 1, mpPct: 1, price: 220 }
 };
 
-export const ENEMIES = {
-  static_wisp:   { id: 'static_wisp',   name: 'Static Wisp',   icon: '✨', hp: 70,  atk: 38, def: 25, mag: 30, spd: 55, xp: 60,  gold: 20 },
-  hollow_sentry: { id: 'hollow_sentry', name: 'Hollow Sentry', icon: '🗿', hp: 140, atk: 55, def: 45, mag: 25, spd: 40, xp: 140, gold: 60 }
-};
+
+// Portraits exist for the party and a few story characters. Anyone else just gets a name label.
+const PORTRAIT_FILES = new Set(['san', 'joel', 'aisyah', 'eliz', 'mezstorm', 'senedra', 'zaki', 'soel', 'seraldric', 'sisterwren',
+  'mimi', 'kwliang', 'iris', 'jovie', 'draa', 'renn']);
+export function portraitFor(name) {
+  const key = String(name).toLowerCase().replace(/[^a-z]/g, '');
+  return PORTRAIT_FILES.has(key) ? `assets/portraits/${key}.jpg` : null;
+}
+export const PORTRAIT_KEYS = PORTRAIT_FILES;

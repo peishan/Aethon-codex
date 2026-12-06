@@ -1,5 +1,5 @@
-// Headless-browser playthrough: new game -> read chapter 1 -> choose -> chapter 2 -> win the fight ->
-// check party, save/continue and back-up. Fails on any page error or unmet expectation.
+// Headless-browser playthrough of the quest system: new game -> chapter 1 -> level-gated chapter 2 ->
+// hunting with auto-battle to level up -> chapter 2 -> bounties -> party -> reload and continue.
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.md': 'text/markdown', '.png': 'image/png', '.webp': 'image/webp' };
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.md': 'text/markdown', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp' };
 const server = http.createServer((req, res) => {
   const p = path.join(root, decodeURIComponent(req.url.split('?')[0]).replace(/\/$/, '/index.html'));
   if (!p.startsWith(root) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }
@@ -24,52 +24,80 @@ const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 420, height: 800 } });
 page.on('pageerror', (e) => problems.push('pageerror: ' + e.message));
 page.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) problems.push('console: ' + m.text()); });
+const st = () => page.evaluate(() => JSON.parse(JSON.stringify(window.__aethon.state)));
+const noOverflow = async (where) => expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `no horizontal overflow on ${where} at 420px`);
+
 try {
   await page.goto(base);
   await page.getByRole('button', { name: 'New Game' }).click();
-  await page.getByRole('heading', { name: 'The Summoning' }).waitFor();
+  await page.getByRole('heading', { name: 'Status' }).waitFor();
+  expect(await page.getByText('The Rain and the Kitten').count() > 0, 'objective shows chapter 1');
+  await noOverflow('status');
 
-  // choices must stop the reading until picked
-  await page.getByRole('button', { name: /Look around/ }).click();
-  expect(await page.locator('.prose').innerText().then((t) => t.includes('Soel joins the party')), 'Soel joins after the choice');
-  expect(await page.evaluate(() => window.__aethon.state.flags.sel) === 'look', 'choice flag saved');
-
-  // body text must be a readable size
+  // chapter 1: read, complete, Soel joins
+  await page.getByRole('button', { name: 'Begin quest' }).click();
+  await page.getByRole('heading', { name: 'The Rain and the Kitten' }).waitFor();
   const fontPx = await page.locator('.prose p').first().evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
-  expect(fontPx >= 16, `prose font size is ${fontPx}px, want >= 16`);
-  // no horizontal scroll on a phone width
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'no horizontal overflow at 420px');
-
-  await page.getByRole('button', { name: 'Next chapter' }).click();
-  await page.getByRole('heading', { name: 'The Arrival' }).waitFor();
-  await page.getByRole('button', { name: 'Fight' }).click();
-
-  // fight: attack until over
-  for (let i = 0; i < 40; i++) {
-    if (await page.getByRole('button', { name: 'Continue' }).count()) break;
-    await page.getByRole('button', { name: 'Attack', exact: true }).click();
-    await page.locator('button.unit:not(:disabled)').first().click();
-  }
+  expect(fontPx >= 16, `prose font size ${fontPx}px, want >= 16`);
+  expect(await page.locator('.say').count() > 0, 'dialogue lines render');
+  await noOverflow('reader');
+  await page.getByRole('button', { name: 'Complete quest' }).click();
+  await page.getByRole('heading', { name: 'Quest complete' }).waitFor();
+  expect(await page.getByText('Soel has joined your party').count() === 1, 'Soel joins');
   await page.getByRole('button', { name: 'Continue' }).click();
-  await page.getByText('That is everything written so far').waitFor();
 
-  const s = await page.evaluate(() => window.__aethon.state);
-  expect(s.party.length === 2, 'party is San + Soel');
-  expect(s.gold === 60, `gold is 60 (got ${s.gold})`);
-  expect(s.inventory.ether === 1, 'ether granted');
-  expect(s.completed.includes('b1c2'), 'chapter 2 completed');
+  // chapter 2 is level gated
+  await page.getByText('Requires level 5').first().waitFor();
+  expect(await page.getByRole('button', { name: 'Begin quest' }).count() === 0, 'chapter 2 cannot be started below level 5');
+  await page.getByRole('button', { name: 'Go hunting' }).click();
+  await noOverflow('hunt');
 
-  // party and menu views
-  await page.getByRole('button', { name: 'Party' }).click();
+  // hunt with auto-battle until level 5
+  for (let i = 0; i < 40 && (await st()).xp < 600; i++) {
+    await page.locator('.zone button:not(:disabled)').last().click();
+    await page.getByRole('button', { name: 'Auto', exact: true }).click();
+    await page.getByRole('button', { name: /Continue|Back to camp/ }).waitFor({ timeout: 30000 });
+    if (i === 0) await noOverflow('battle');
+    await page.getByRole('button', { name: /Continue|Back to camp/ }).click();
+    if (await page.getByRole('button', { name: /^Rest/ }).count()) await page.getByRole('button', { name: /^Rest/ }).click();
+  }
+  let s = await st();
+  expect(s.xp >= 600, `reached level 5 by hunting (xp ${s.xp})`);
+  expect(s.stats.battles > 0 && s.stats.kills > 0, 'battle stats recorded');
+
+  // bounties tracked something
+  await page.getByRole('button', { name: 'Quests', exact: true }).click();
+  await page.getByRole('heading', { name: 'Daily bounties' }).waitFor();
+  expect(await page.locator('.bounty').count() === 3, 'three bounties');
+  expect((await st()).bounties.list.some((b) => b.have > 0), 'bounty progress from hunting');
+  await noOverflow('quests');
+
+  // chapter 2 is now available
+  await page.getByRole('button', { name: 'Begin', exact: true }).first().click();
+  await page.getByRole('heading', { name: 'The Awakening' }).waitFor();
+  await page.getByRole('button', { name: 'Complete quest' }).click();
+  await page.getByRole('heading', { name: 'Quest complete' }).waitFor();
+  await page.getByRole('button', { name: 'Continue' }).click();
+  s = await st();
+  expect(s.completed.length === 2, `two chapters complete (got ${s.completed.length})`);
+
+  // party and replay
+  await page.getByRole('button', { name: 'Party', exact: true }).click();
   await page.getByRole('heading', { name: 'Party' }).waitFor();
-  expect(await page.locator('.card').count() === 2, 'two party cards');
-  await page.getByRole('button', { name: 'Menu' }).click();
+  expect(await page.locator('.card .portrait, .card h3').count() >= 2, 'party cards');
+  await noOverflow('party');
+  await page.getByRole('button', { name: 'Quests', exact: true }).click();
+  await page.getByRole('button', { name: /Chapter 1: The Rain/ }).click();
+  await page.getByRole('heading', { name: 'The Rain and the Kitten' }).waitFor();
+  const before = (await st()).xp;
+  await page.getByRole('button', { name: 'Back to quests' }).click();
+  expect((await st()).xp === before, 'replaying a chapter gives no rewards');
 
-  // reload -> continue restores the save
+  // reload keeps everything
   await page.reload();
   await page.getByRole('button', { name: 'Continue' }).click();
-  await page.getByRole('heading', { name: 'The Arrival' }).waitFor();
-  expect((await page.evaluate(() => window.__aethon.state.gold)) === 60, 'gold survived a reload');
+  await page.getByRole('heading', { name: 'Status' }).waitFor();
+  expect((await st()).completed.length === 2, 'progress survived a reload');
 } catch (e) { problems.push(String(e)); await page.screenshot({ path: 'tests/playthrough-failure.png' }).catch(() => {}); }
 await browser.close(); server.close();
 if (problems.length) { console.error(problems.join('\n')); process.exit(1); }

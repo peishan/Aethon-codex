@@ -1,8 +1,1064 @@
 {
   "books": [
-    { "id": "book1", "title": "Book I: Daybreak", "chapters": [
-      { "id": "b1c1", "file": "content/book1/01-the-summoning.md" },
-      { "id": "b1c2", "file": "content/book1/02-the-arrival.md" }
-    ] }
+    {
+      "id": "daybreak",
+      "title": "Legends of Daybreak",
+      "chapters": [
+        {
+          "id": "c001",
+          "number": 1,
+          "title": "The Rain and the Kitten",
+          "file": "content/story/001-the-rain-and-the-kitten.md",
+          "level": 1,
+          "join": [
+            "soel"
+          ]
+        },
+        {
+          "id": "c002",
+          "number": 2,
+          "title": "The Awakening",
+          "file": "content/story/002-the-awakening.md",
+          "level": 5
+        },
+        {
+          "id": "c003",
+          "number": 3,
+          "title": "The First Bond",
+          "file": "content/story/003-the-first-bond.md",
+          "level": 8,
+          "join": [
+            "joel"
+          ]
+        },
+        {
+          "id": "c004",
+          "number": 4,
+          "title": "Sisterblade",
+          "file": "content/story/004-sisterblade.md",
+          "level": 10,
+          "join": [
+            "aisyah"
+          ]
+        },
+        {
+          "id": "c005",
+          "number": 5,
+          "title": "The Weight of Before",
+          "file": "content/story/005-the-weight-of-before.md",
+          "level": 12
+        },
+        {
+          "id": "c006",
+          "number": 6,
+          "title": "The Healer's Light",
+          "file": "content/story/006-the-healer-s-light.md",
+          "level": 14,
+          "join": [
+            "eliz"
+          ]
+        },
+        {
+          "id": "c007",
+          "number": 7,
+          "title": "The Stormsinger",
+          "file": "content/story/007-the-stormsinger.md",
+          "level": 16,
+          "join": [
+            "mezstorm"
+          ]
+        },
+        {
+          "id": "c008",
+          "number": 8,
+          "title": "Shadows of the Past",
+          "file": "content/story/008-shadows-of-the-past.md",
+          "level": 16,
+          "boss": "Bone Tyrant"
+        },
+        {
+          "id": "c009",
+          "number": 9,
+          "title": "The Frozen Crown",
+          "file": "content/story/009-the-frozen-crown.md",
+          "level": 16,
+          "draft": true
+        },
+        {
+          "id": "c010",
+          "number": 10,
+          "title": "Into the Void",
+          "file": "content/story/010-into-the-void.md",
+          "level": 16,
+          "boss": "Abyssal Leviathan",
+          "draft": true
+        },
+        {
+          "id": "c011",
+          "number": 11,
+          "title": "Starlight Ascension",
+          "file": "content/story/011-starlight-ascension.md",
+          "level": 17,
+          "boss": "Starlord",
+          "join": [
+            "senedra",
+            "zaki"
+          ]
+        },
+        {
+          "id": "c012",
+          "number": 12,
+          "title": "Planar Convergence",
+          "file": "content/story/012-planar-convergence.md",
+          "level": 17,
+          "boss": "The Planarch"
+        },
+        {
+          "id": "c013",
+          "number": 13,
+          "title": "The Astral Threshold",
+          "file": "content/story/013-the-astral-threshold.md",
+          "level": 17,
+          "boss": "The Astral Devourer"
+        },
+        {
+          "id": "c014",
+          "number": 14,
+          "title": "Heart of Fire",
+          "file": "content/story/014-heart-of-fire.md",
+          "level": 18,
+          "boss": "The Infernal Tyrant"
+        },
+        {
+          "id": "c015",
+          "number": 15,
+          "title": "The Shattered Veil",
+          "file": "content/story/015-the-shattered-veil.md",
+          "level": 18,
+          "boss": "The Veilshaper"
+        },
+        {
+          "id": "c016",
+          "number": 16,
+          "title": "Frozen Choices",
+          "file": "content/story/016-frozen-choices.md",
+          "level": 18,
+          "boss": "Frost Queen"
+        },
+        {
+          "id": "c017",
+          "number": 17,
+          "title": "The Void Between Sisters",
+          "file": "content/story/017-the-void-between-sisters.md",
+          "level": 19,
+          "boss": "Abyssal Leviathan"
+        },
+        {
+          "id": "c018",
+          "number": 18,
+          "title": "The Last Letter",
+          "file": "content/story/018-the-last-letter.md",
+          "level": 19,
+          "boss": "Elder Dragon"
+        },
+        {
+          "id": "c019",
+          "number": 19,
+          "title": "Starlight, Finally",
+          "file": "content/story/019-starlight-finally.md",
+          "level": 19,
+          "boss": "Starlord"
+        },
+        {
+          "id": "c020",
+          "number": 20,
+          "title": "The Planarch",
+          "file": "content/story/020-the-planarch.md",
+          "level": 20,
+          "boss": "The Nexus Planarch"
+        },
+        {
+          "id": "c021",
+          "number": 21,
+          "title": "The Breaking",
+          "file": "content/story/021-the-breaking.md",
+          "level": 20,
+          "boss": "The Fracture"
+        },
+        {
+          "id": "c022",
+          "number": 22,
+          "title": "What the Ruin Remembers",
+          "file": "content/story/022-what-the-ruin-remembers.md",
+          "level": 20,
+          "boss": "The Last Guard"
+        },
+        {
+          "id": "c023",
+          "number": 23,
+          "title": "Aisyah's Ledger, Aisyah's Absence",
+          "file": "content/story/023-aisyah-s-ledger-aisyah-s-absence.md",
+          "level": 21,
+          "boss": "Scavenger King"
+        },
+        {
+          "id": "c024",
+          "number": 24,
+          "title": "The Numbers That Never Balanced",
+          "file": "content/story/024-the-numbers-that-never-balanced.md",
+          "level": 21,
+          "boss": "Debt Wraith"
+        },
+        {
+          "id": "c025",
+          "number": 25,
+          "title": "The Foreman Never Clocks Out",
+          "file": "content/story/025-the-foreman-never-clocks-out.md",
+          "level": 21,
+          "boss": "The Foreman"
+        },
+        {
+          "id": "c026",
+          "number": 26,
+          "title": "The Widow's Watch",
+          "file": "content/story/026-the-widow-s-watch.md",
+          "level": 22,
+          "boss": "Echo of Joel"
+        },
+        {
+          "id": "c027",
+          "number": 27,
+          "title": "The Roads Senedra Walked",
+          "file": "content/story/027-the-roads-senedra-walked.md",
+          "level": 22,
+          "boss": "The Vanished Guide"
+        },
+        {
+          "id": "c028",
+          "number": 28,
+          "title": "The Room That Waited",
+          "file": "content/story/028-the-room-that-waited.md",
+          "level": 22,
+          "boss": "Hollow Eliz"
+        },
+        {
+          "id": "c029",
+          "number": 29,
+          "title": "The Weight He Chose to Carry",
+          "file": "content/story/029-the-weight-he-chose-to-carry.md",
+          "level": 23,
+          "boss": "Rustbound Zaki"
+        },
+        {
+          "id": "c030",
+          "number": 30,
+          "title": "The Storm That Never Broke",
+          "file": "content/story/030-the-storm-that-never-broke.md",
+          "level": 23,
+          "boss": "Mezstorm Unbound"
+        },
+        {
+          "id": "c031",
+          "number": 31,
+          "title": "What the Ember Remembers",
+          "file": "content/story/031-what-the-ember-remembers.md",
+          "level": 23,
+          "boss": "The Fading Familiar"
+        },
+        {
+          "id": "c032",
+          "number": 32,
+          "title": "What the Ledger Never Said",
+          "file": "content/story/032-what-the-ledger-never-said.md",
+          "level": 24,
+          "boss": "Echo of Aisyah"
+        },
+        {
+          "id": "c033",
+          "number": 33,
+          "title": "The Version That Stopped Pretending",
+          "file": "content/story/033-the-version-that-stopped-pretending.md",
+          "level": 24,
+          "boss": "The Tired Version"
+        },
+        {
+          "id": "c034",
+          "number": 34,
+          "title": "The Door Someone Built on Purpose",
+          "file": "content/story/034-the-door-someone-built-on-purpose.md",
+          "level": 24,
+          "boss": "The Architect"
+        },
+        {
+          "id": "c035",
+          "number": 35,
+          "title": "The Tribunal of Every Echo",
+          "file": "content/story/035-the-tribunal-of-every-echo.md",
+          "level": 25,
+          "boss": "The Splinter Court"
+        },
+        {
+          "id": "c036",
+          "number": 36,
+          "title": "The First Break",
+          "file": "content/story/036-the-first-break.md",
+          "level": 25,
+          "boss": "The First Break"
+        },
+        {
+          "id": "c037",
+          "number": 37,
+          "title": "The Slow Work",
+          "file": "content/story/037-the-slow-work.md",
+          "level": 25,
+          "boss": "The Unmended"
+        },
+        {
+          "id": "c038",
+          "number": 38,
+          "title": "A Setback Is Not a Failure",
+          "file": "content/story/038-a-setback-is-not-a-failure.md",
+          "level": 26,
+          "boss": "The Relapse"
+        },
+        {
+          "id": "c039",
+          "number": 39,
+          "title": "What Happens After",
+          "file": "content/story/039-what-happens-after.md",
+          "level": 26,
+          "boss": "The Question of After"
+        },
+        {
+          "id": "c040",
+          "number": 40,
+          "title": "The Whole Family",
+          "file": "content/story/040-the-whole-family.md",
+          "level": 26,
+          "boss": "The Unity Ward"
+        },
+        {
+          "id": "c041",
+          "number": 41,
+          "title": "Daybreak",
+          "file": "content/story/041-daybreak.md",
+          "level": 27,
+          "boss": "Daybreak Incarnate"
+        },
+        {
+          "id": "c042",
+          "number": 42,
+          "title": "Enough, Without Asking",
+          "file": "content/story/042-enough-without-asking.md",
+          "level": 27
+        },
+        {
+          "id": "c043",
+          "number": 43,
+          "title": "The Question Neither of Them Answers",
+          "file": "content/story/043-the-question-neither-of-them-answers.md",
+          "level": 27
+        },
+        {
+          "id": "c044",
+          "number": 44,
+          "title": "The Weight Learns to Rest",
+          "file": "content/story/044-the-weight-learns-to-rest.md",
+          "level": 28
+        },
+        {
+          "id": "c045",
+          "number": 45,
+          "title": "The Two Before Me",
+          "file": "content/story/045-the-two-before-me.md",
+          "level": 28
+        },
+        {
+          "id": "c046",
+          "number": 46,
+          "title": "Before He Learned to Guard",
+          "file": "content/story/046-before-he-learned-to-guard.md",
+          "level": 28
+        },
+        {
+          "id": "c047",
+          "number": 47,
+          "title": "What Family Costs",
+          "file": "content/story/047-what-family-costs.md",
+          "level": 29
+        },
+        {
+          "id": "c048",
+          "number": 48,
+          "title": "Never Really a Loan",
+          "file": "content/story/048-never-really-a-loan.md",
+          "level": 29
+        },
+        {
+          "id": "c049",
+          "number": 49,
+          "title": "The First Step Beyond",
+          "file": "content/story/049-the-first-step-beyond.md",
+          "level": 29,
+          "boss": "The Wayfinder"
+        },
+        {
+          "id": "c050",
+          "number": 50,
+          "title": "Every Name the Tide Kept",
+          "file": "content/story/050-every-name-the-tide-kept.md",
+          "level": 30,
+          "boss": "The Tidereaver"
+        },
+        {
+          "id": "c051",
+          "number": 51,
+          "title": "A Debt With No Owner",
+          "file": "content/story/051-a-debt-with-no-owner.md",
+          "level": 30,
+          "boss": "The Ledgerbound"
+        },
+        {
+          "id": "c052",
+          "number": 52,
+          "title": "What Was, Owed, Surfacing",
+          "file": "content/story/052-what-was-owed-surfacing.md",
+          "level": 30,
+          "boss": "The Undertow"
+        },
+        {
+          "id": "c053",
+          "number": 53,
+          "title": "Proof the Road Continues",
+          "file": "content/story/053-proof-the-road-continues.md",
+          "level": 31,
+          "boss": "The Horizon Keeper"
+        },
+        {
+          "id": "c054",
+          "number": 54,
+          "title": "What the Hollow Prophet Believed",
+          "file": "content/story/054-what-the-hollow-prophet-believed.md",
+          "level": 31,
+          "boss": "The Hollow Prophet"
+        },
+        {
+          "id": "c055",
+          "number": 55,
+          "title": "The Knight Who Came Back Different",
+          "file": "content/story/055-the-knight-who-came-back-different.md",
+          "level": 31
+        },
+        {
+          "id": "c056",
+          "number": 56,
+          "title": "What Faith Does Without Anyone to Follow",
+          "file": "content/story/056-what-faith-does-without-anyone-to-follow.md",
+          "level": 32
+        },
+        {
+          "id": "c057",
+          "number": 57,
+          "title": "The Last of the Believing",
+          "file": "content/story/057-the-last-of-the-believing.md",
+          "level": 32,
+          "boss": "Sister Wren, the Last Believer"
+        },
+        {
+          "id": "c058",
+          "number": 58,
+          "title": "What Soel Actually Is",
+          "file": "content/story/058-what-soel-actually-is.md",
+          "level": 32
+        },
+        {
+          "id": "c059",
+          "number": 59,
+          "title": "The One He Chose Before",
+          "file": "content/story/059-the-one-he-chose-before.md",
+          "level": 33
+        },
+        {
+          "id": "c060",
+          "number": 60,
+          "title": "The Cellphone / The Voice That Should Not Answer",
+          "file": "content/story/060-the-cellphone-the-voice-that-should-not-answer.md",
+          "level": 33
+        },
+        {
+          "id": "c061",
+          "number": 61,
+          "title": "The Mechanic",
+          "file": "content/story/061-the-mechanic.md",
+          "level": 33
+        },
+        {
+          "id": "c062",
+          "number": 62,
+          "title": "It Was Never Me / Proof of Where You Were Standing",
+          "file": "content/story/062-it-was-never-me-proof-of-where-you-were-standing.md",
+          "level": 34
+        },
+        {
+          "id": "c063",
+          "number": 63,
+          "title": "The Charge",
+          "file": "content/story/063-the-charge.md",
+          "level": 34
+        },
+        {
+          "id": "c064",
+          "number": 64,
+          "title": "The Asset",
+          "file": "content/story/064-the-asset.md",
+          "level": 34
+        },
+        {
+          "id": "c065",
+          "number": 65,
+          "title": "What I Was Actually Running From",
+          "file": "content/story/065-what-i-was-actually-running-from.md",
+          "level": 35
+        },
+        {
+          "id": "c066",
+          "number": 66,
+          "title": "Nine Years, One Hundred Dollars",
+          "file": "content/story/066-nine-years-one-hundred-dollars.md",
+          "level": 35
+        },
+        {
+          "id": "c067",
+          "number": 67,
+          "title": "The Job That Never Says Enough",
+          "file": "content/story/067-the-job-that-never-says-enough.md",
+          "level": 35
+        },
+        {
+          "id": "c068",
+          "number": 68,
+          "title": "What the Numbers Actually Meant",
+          "file": "content/story/068-what-the-numbers-actually-meant.md",
+          "level": 36
+        },
+        {
+          "id": "c069",
+          "number": 69,
+          "title": "Not an Asset. Family.",
+          "file": "content/story/069-not-an-asset-family.md",
+          "level": 36
+        },
+        {
+          "id": "c070",
+          "number": 70,
+          "title": "No Service",
+          "file": "content/story/070-no-service.md",
+          "level": 36
+        },
+        {
+          "id": "c071",
+          "number": 71,
+          "title": "What the World Let Go Of",
+          "file": "content/story/071-what-the-world-let-go-of.md",
+          "level": 37
+        },
+        {
+          "id": "c072",
+          "number": 72,
+          "title": "Same Firm, New Sign",
+          "file": "content/story/072-same-firm-new-sign.md",
+          "level": 37
+        },
+        {
+          "id": "c073",
+          "number": 73,
+          "title": "The Search He Chooses",
+          "file": "content/story/073-the-search-he-chooses.md",
+          "level": 37,
+          "join": [
+            "aldric"
+          ]
+        },
+        {
+          "id": "c074",
+          "number": 74,
+          "title": "What Sister Wren Still Knows",
+          "file": "content/story/074-what-sister-wren-still-knows.md",
+          "level": 38,
+          "join": [
+            "wren"
+          ]
+        },
+        {
+          "id": "c075",
+          "number": 75,
+          "title": "The Temple That Answers",
+          "file": "content/story/075-the-temple-that-answers.md",
+          "level": 38
+        },
+        {
+          "id": "c076",
+          "number": 76,
+          "title": "Forever and Ever",
+          "file": "content/story/076-forever-and-ever.md",
+          "level": 38
+        },
+        {
+          "id": "c077",
+          "number": 77,
+          "title": "The Mended Sanctum",
+          "file": "content/story/077-the-mended-sanctum.md",
+          "level": 39
+        },
+        {
+          "id": "c078",
+          "number": 78,
+          "title": "Where the Old Names Wait",
+          "file": "content/story/078-where-the-old-names-wait.md",
+          "level": 39
+        },
+        {
+          "id": "c079",
+          "number": 79,
+          "title": "What Doesn't Stay Buried",
+          "file": "content/story/079-what-doesn-t-stay-buried.md",
+          "level": 39,
+          "boss": "The Ex-Mother-in-Law"
+        },
+        {
+          "id": "c080",
+          "number": 80,
+          "title": "What You Chose Instead",
+          "file": "content/story/080-what-you-chose-instead.md",
+          "level": 40,
+          "boss": "The Ex-Husband"
+        },
+        {
+          "id": "c081",
+          "number": 81,
+          "title": "The Roads Not Taken",
+          "file": "content/story/081-the-roads-not-taken.md",
+          "level": 40,
+          "boss": "The Village Ex"
+        },
+        {
+          "id": "c082",
+          "number": 82,
+          "title": "What the Pandemic Took",
+          "file": "content/story/082-what-the-pandemic-took.md",
+          "level": 40,
+          "boss": "The Brunei Ex"
+        },
+        {
+          "id": "c083",
+          "number": 83,
+          "title": "Loyalty and Its Cost",
+          "file": "content/story/083-loyalty-and-its-cost.md",
+          "level": 41,
+          "boss": "The Stepfather"
+        },
+        {
+          "id": "c084",
+          "number": 84,
+          "title": "What Was Never Meant to Be Fought",
+          "file": "content/story/084-what-was-never-meant-to-be-fought.md",
+          "level": 41
+        },
+        {
+          "id": "c085",
+          "number": 85,
+          "title": "The Present, Whatever It Holds",
+          "file": "content/story/085-the-present-whatever-it-holds.md",
+          "level": 41
+        },
+        {
+          "id": "c086",
+          "number": 86,
+          "title": "The Retainer's Hollow",
+          "file": "content/story/086-the-retainer-s-hollow.md",
+          "level": 42,
+          "boss": "Robin C."
+        },
+        {
+          "id": "c087",
+          "number": 87,
+          "title": "The Treeline Detail",
+          "file": "content/story/087-the-treeline-detail.md",
+          "level": 42,
+          "boss": "Jeff, the SK"
+        },
+        {
+          "id": "c088",
+          "number": 88,
+          "title": "What You Have to Resolve Yourself",
+          "file": "content/story/088-what-you-have-to-resolve-yourself.md",
+          "level": 42
+        },
+        {
+          "id": "c089",
+          "number": 89,
+          "title": "What Soel Remembers",
+          "file": "content/story/089-what-soel-remembers.md",
+          "level": 43
+        },
+        {
+          "id": "c090",
+          "number": 90,
+          "title": "The Warmth That Waited",
+          "file": "content/story/090-the-warmth-that-waited.md",
+          "level": 43
+        },
+        {
+          "id": "c091",
+          "number": 91,
+          "title": "What the Cold Never Took",
+          "file": "content/story/091-what-the-cold-never-took.md",
+          "level": 43
+        },
+        {
+          "id": "c092",
+          "number": 92,
+          "title": "Not Recovering. Beginning.",
+          "file": "content/story/092-not-recovering-beginning.md",
+          "level": 44
+        },
+        {
+          "id": "c093",
+          "number": 93,
+          "title": "The One Who Watches the Distance",
+          "file": "content/story/093-the-one-who-watches-the-distance.md",
+          "level": 44
+        },
+        {
+          "id": "c094",
+          "number": 94,
+          "title": "What It Takes to Build a Window",
+          "file": "content/story/094-what-it-takes-to-build-a-window.md",
+          "level": 44,
+          "boss": "Skarrowyn, the Split Horizon"
+        },
+        {
+          "id": "c095",
+          "number": 95,
+          "title": "The First Vision",
+          "file": "content/story/095-the-first-vision.md",
+          "level": 45,
+          "boss": "Skarrowyn, the Split Horizon"
+        },
+        {
+          "id": "c096",
+          "number": 96,
+          "title": "What the Window Chose First",
+          "file": "content/story/096-what-the-window-chose-first.md",
+          "level": 45
+        },
+        {
+          "id": "c097",
+          "number": 97,
+          "title": "What Nothing Kindles",
+          "file": "content/story/097-what-nothing-kindles.md",
+          "level": 45
+        },
+        {
+          "id": "c098",
+          "number": 98,
+          "title": "What the Line Never Had",
+          "file": "content/story/098-what-the-line-never-had.md",
+          "level": 46
+        },
+        {
+          "id": "c099",
+          "number": 99,
+          "title": "Before It Gets That Bad",
+          "file": "content/story/099-before-it-gets-that-bad.md",
+          "level": 46
+        },
+        {
+          "id": "c100",
+          "number": 100,
+          "title": "Not the Exception",
+          "file": "content/story/100-not-the-exception.md",
+          "level": 46
+        },
+        {
+          "id": "c101",
+          "number": 101,
+          "title": "Meant to Be Done Together",
+          "file": "content/story/101-meant-to-be-done-together.md",
+          "level": 47
+        },
+        {
+          "id": "c102",
+          "number": 102,
+          "title": "Fifty Levels of Choosing It",
+          "file": "content/story/102-fifty-levels-of-choosing-it.md",
+          "level": 47
+        },
+        {
+          "id": "c103",
+          "number": 103,
+          "title": "However Long That Takes",
+          "file": "content/story/103-however-long-that-takes.md",
+          "level": 47
+        },
+        {
+          "id": "c104",
+          "number": 104,
+          "title": "The Door, Finally",
+          "file": "content/story/104-the-door-finally.md",
+          "level": 48
+        },
+        {
+          "id": "c105",
+          "number": 105,
+          "title": "Not the Old World",
+          "file": "content/story/105-not-the-old-world.md",
+          "level": 48
+        },
+        {
+          "id": "c106",
+          "number": 106,
+          "title": "Beyond the Horizon",
+          "file": "content/story/106-beyond-the-horizon.md",
+          "level": 48
+        },
+        {
+          "id": "c107",
+          "number": 107,
+          "title": "Kaya Kaya",
+          "file": "content/story/107-kaya-kaya.md",
+          "level": 49
+        },
+        {
+          "id": "c108",
+          "number": 108,
+          "title": "The Real Cost",
+          "file": "content/story/108-the-real-cost.md",
+          "level": 49
+        },
+        {
+          "id": "c109",
+          "number": 109,
+          "title": "A Deal Worth Honoring",
+          "file": "content/story/109-a-deal-worth-honoring.md",
+          "level": 49
+        },
+        {
+          "id": "c110",
+          "number": 110,
+          "title": "A Dollar a Meal",
+          "file": "content/story/110-a-dollar-a-meal.md",
+          "level": 50
+        },
+        {
+          "id": "c111",
+          "number": 111,
+          "title": "Coffee People",
+          "file": "content/story/111-coffee-people.md",
+          "level": 50
+        },
+        {
+          "id": "c112",
+          "number": 112,
+          "title": "What Chocolates Kept",
+          "file": "content/story/112-what-chocolates-kept.md",
+          "level": 50
+        },
+        {
+          "id": "c113",
+          "number": 113,
+          "title": "It Does Not Take a Phone Call",
+          "file": "content/story/113-it-does-not-take-a-phone-call.md",
+          "level": 51
+        },
+        {
+          "id": "c114",
+          "number": 114,
+          "title": "What Small and Quick Was For",
+          "file": "content/story/114-what-small-and-quick-was-for.md",
+          "level": 51
+        },
+        {
+          "id": "c115",
+          "number": 115,
+          "title": "A Seam, Not a Door",
+          "file": "content/story/115-a-seam-not-a-door.md",
+          "level": 51
+        },
+        {
+          "id": "c116",
+          "number": 116,
+          "title": "A Mark, on Purpose",
+          "file": "content/story/116-a-mark-on-purpose.md",
+          "level": 52
+        },
+        {
+          "id": "c117",
+          "number": 117,
+          "title": "Small and Quick",
+          "file": "content/story/117-small-and-quick.md",
+          "level": 52
+        },
+        {
+          "id": "c118",
+          "number": 118,
+          "title": "What Small and Quick Was Actually For",
+          "file": "content/story/118-what-small-and-quick-was-actually-for.md",
+          "level": 52
+        },
+        {
+          "id": "c119",
+          "number": 119,
+          "title": "Sometimes, Not Every Hour",
+          "file": "content/story/119-sometimes-not-every-hour.md",
+          "level": 53
+        },
+        {
+          "id": "c120",
+          "number": 120,
+          "title": "Quieter Might Be Enough",
+          "file": "content/story/120-quieter-might-be-enough.md",
+          "level": 53
+        },
+        {
+          "id": "c121",
+          "number": 121,
+          "title": "Something Noticed Us First",
+          "file": "content/story/121-something-noticed-us-first.md",
+          "level": 53
+        },
+        {
+          "id": "c122",
+          "number": 122,
+          "title": "A Shape You Would Know Anywhere",
+          "file": "content/story/122-a-shape-you-would-know-anywhere.md",
+          "level": 54
+        },
+        {
+          "id": "c123",
+          "number": 123,
+          "title": "Listening, Specifically",
+          "file": "content/story/123-listening-specifically.md",
+          "level": 54
+        },
+        {
+          "id": "c124",
+          "number": 124,
+          "title": "A Choice, Not a Victory",
+          "file": "content/story/124-a-choice-not-a-victory.md",
+          "level": 54
+        },
+        {
+          "id": "c125",
+          "number": 125,
+          "title": "A Language Someone Else Began",
+          "file": "content/story/125-a-language-someone-else-began.md",
+          "level": 55
+        },
+        {
+          "id": "c126",
+          "number": 126,
+          "title": "Not Yet, On Purpose",
+          "file": "content/story/126-not-yet-on-purpose.md",
+          "level": 55
+        },
+        {
+          "id": "c127",
+          "number": 127,
+          "title": "Not Yet, In Her Own Hand",
+          "file": "content/story/127-not-yet-in-her-own-hand.md",
+          "level": 55,
+          "draft": true
+        },
+        {
+          "id": "c128",
+          "number": 128,
+          "title": "Another Vision of Her Father",
+          "file": "content/story/128-another-vision-of-her-father.md",
+          "level": 56,
+          "draft": true
+        },
+        {
+          "id": "c129",
+          "number": 129,
+          "title": "What the Theory Missed",
+          "file": "content/story/129-what-the-theory-missed.md",
+          "level": 56,
+          "draft": true
+        },
+        {
+          "id": "c130",
+          "number": 130,
+          "title": "The Roads That Doubled Back",
+          "file": "content/story/130-the-roads-that-doubled-back.md",
+          "level": 56,
+          "draft": true
+        },
+        {
+          "id": "c131",
+          "number": 131,
+          "title": "What She Never Told Him",
+          "file": "content/story/131-what-she-never-told-him.md",
+          "level": 57,
+          "draft": true
+        },
+        {
+          "id": "c132",
+          "number": 132,
+          "title": "What Mama Saw That He Didn't",
+          "file": "content/story/132-what-mama-saw-that-he-didn-t.md",
+          "level": 57,
+          "draft": true
+        },
+        {
+          "id": "c133",
+          "number": 133,
+          "title": "Why He Is Different",
+          "file": "content/story/133-why-he-is-different.md",
+          "level": 57,
+          "draft": true
+        },
+        {
+          "id": "c134",
+          "number": 134,
+          "title": "Better Than Her",
+          "file": "content/story/134-better-than-her.md",
+          "level": 58,
+          "draft": true
+        },
+        {
+          "id": "c135",
+          "number": 135,
+          "title": "What He Called It",
+          "file": "content/story/135-what-he-called-it.md",
+          "level": 58,
+          "draft": true
+        },
+        {
+          "id": "c136",
+          "number": 136,
+          "title": "What Mez Gave Up",
+          "file": "content/story/136-what-mez-gave-up.md",
+          "level": 58,
+          "draft": true
+        },
+        {
+          "id": "c137",
+          "number": 137,
+          "title": "How Aisyah Carries It",
+          "file": "content/story/137-how-aisyah-carries-it.md",
+          "level": 59,
+          "draft": true
+        },
+        {
+          "id": "c138",
+          "number": 138,
+          "title": "The Door That Opened on Purpose",
+          "file": "content/story/138-the-door-that-opened-on-purpose.md",
+          "level": 59,
+          "draft": true
+        }
+      ]
+    }
   ]
 }
