@@ -1,19 +1,29 @@
-# Source and open canon questions
+# Source, canon, and open questions
 
 ## Where the story comes from
-The 138 chapters in `content/story/` were imported, unedited, from `chapters-data.js` in the
-`legends-of-daybreak-v2` repository (`journey2daybreak/`) with `tools/import-journey.mjs`. Re-run the importer
-to refresh them. The importer adds the quest data: the level needed for each chapter (chapters 1-8 use the
-source's levels, later chapters rise by one level per three chapters), the boss, and who joins the party.
+Chapters 1-8, 11-126 come from `chapters-data.js` in the `legends-of-daybreak-v2` repository
+(`journey2daybreak/`), imported unedited with `tools/import-journey.mjs`. Re-running the importer refreshes
+them and never touches chapters marked `written: true`.
 
-## Things the source leaves open
-1. **14 chapters only have a summary** (no scenes): 9, 10 and 127-138. They play as a short summary until written.
-2. **"Aisy"** appears once as a speaker; it is probably a typo for Aisyah.
-3. **Boss art is missing** for 25 bosses (listed by `node tests/check-project.js`); they show an icon instead.
-4. **Level and reward numbers for chapters 9+** are new and tunable (`tools/import-journey.mjs`, `src/engine/quests.js`).
-5. **Hunting-ground monsters are generic placeholders** (`src/data/enemies.js`). Zone names and maps come from the Daybreak art; rename the creatures to fit your world.
-6. **Party stats** for the eight original members come from the old Aethon build; Ser Aldric and Sister Wren are new, based on the old notes.
+**Chapters 9, 10 and 127-138 were written for this project** (the source had only a summary or just a title for
+them). They carry `written: true`, show a "Draft" label in the reader, and are yours to rewrite. Every fact I
+invented in them is listed in `docs/new-canon.md`.
+
+The importer also adds the quest data: required level per chapter (1-8 from the source, then one level per three
+chapters), the boss, and who joins the party.
+
+## Characters worth knowing
+- **Aisy and Aisyah are different people.** Aisy is an old-office friend who arrives with the department
+  (chapters 62 and 106, standing next to Mimi). Chapter 137 plays on the near-identical names.
+- **Mezstorm** is "he" in most of the source; chapter 122 says "she", which looks like a slip. New chapters use "he".
+- **Soel** is "he" and does not speak in words.
+
+## Other gaps
+1. Boss art is missing for 25 bosses (listed by `node tests/check-project.js`); they show an icon.
+2. Level and reward numbers for chapters 9 onward are tunable (`tools/import-journey.mjs`, `src/engine/quests.js`).
+3. Hunting-ground monsters are generic placeholders (`src/data/enemies.js`).
 
 ## Decisions for you
-- Is the game purely in-world, or should daily bounties also include real-life habits (the v2 game tracks chores, meals and focus time)? Bounties are in-game for now.
-- Should party members level independently, or share one party level as now?
+- Should daily bounties also include real-life habits (the v2 game tracks chores, meals, focus time)?
+- Should party members level independently instead of sharing one level?
+- Which allies (Mimi, KW Liang, Iris, Aisy) should become recruitable?

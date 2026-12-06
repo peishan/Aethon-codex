@@ -17,7 +17,7 @@ const warn = (m) => { warnings++; console.warn('warning ' + m); };
 const index = JSON.parse(rd('content/index.json'));
 const entries = index.books.flatMap((b) => b.chapters);
 const ids = new Set(), numbers = new Set();
-let prevLevel = 0, drafts = 0, words = 0, speakers = new Set();
+let prevLevel = 0, drafts = 0, written = 0, words = 0, speakers = new Set();
 const missingBossArt = new Set();
 for (const e of entries) {
   if (ids.has(e.id)) fail('duplicate chapter id ' + e.id);
@@ -28,6 +28,7 @@ for (const e of entries) {
   prevLevel = e.level;
   for (const j of e.join || []) if (!CHARACTERS[j]) fail(`${e.id}: join of unknown character ${j}`);
   if (e.draft) drafts++;
+  if (e.written) written++;
   if (!has(e.file)) { fail('missing chapter file ' + e.file); continue; }
   let ch;
   try { ch = parseChapter(rd(e.file)); } catch (err) { fail(`${e.file}: ${err.message}`); continue; }
@@ -57,5 +58,5 @@ for (const f of walk('src')) if (!listed.includes(f)) fail(`${f} is not in the s
 for (const m of rd('index.html').matchAll(/(?:src|href)="([^"#?]+)"/g)) if (!/^https?:/.test(m[1]) && !has(m[1])) fail('index.html references missing ' + m[1]);
 for (const icon of JSON.parse(rd('manifest.json')).icons) if (!has(icon.src)) fail('manifest icon missing ' + icon.src);
 
-console.log(`project check: ${entries.length} chapters (${drafts} summary-only), ~${words.toLocaleString()} words, ${errors} errors, ${warnings} warnings`);
+console.log(`project check: ${entries.length} chapters (${written} newly written drafts, ${drafts} summary-only), ~${words.toLocaleString()} words, ${errors} errors, ${warnings} warnings`);
 process.exit(errors ? 1 : 0);

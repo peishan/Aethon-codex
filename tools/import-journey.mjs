@@ -15,6 +15,12 @@ vm.runInNewContext(fs.readFileSync(src, 'utf8') + '\n;this.CHAPTERS = CHAPTERS;'
 const chapters = ctx.CHAPTERS;
 
 const outDir = path.join(root, 'content', 'story');
+// Chapters written in this project (front matter "written: true") are kept as they are; the source only has summaries for them.
+const kept = new Map();
+if (fs.existsSync(outDir)) for (const f of fs.readdirSync(outDir)) {
+  const text = fs.readFileSync(path.join(outDir, f), 'utf8');
+  if (/^written: true$/m.test(text)) kept.set(Number(text.match(/^number: (\d+)$/m)[1]), text);
+}
 fs.rmSync(outDir, { recursive: true, force: true });
 fs.mkdirSync(outDir, { recursive: true });
 
@@ -52,6 +58,16 @@ for (const c of chapters) {
   if (c.boss && c.bossArt) fm.push(`bossArt: ${path.basename(c.bossArt)}`);
   fm.push('---');
   const body = [];
+  if (kept.has(c.id)) {
+    // keep the hand-written chapter, refreshing only the computed level
+    const file = `content/story/${pad(c.id)}-${slug(c.title)}.md`;
+    fs.writeFileSync(path.join(root, file), kept.get(c.id).replace(/^level: .*$/m, `level: ${level}`));
+    const e = { id: `c${pad(c.id)}`, number: c.id, title: one(c.title), file, level, written: true };
+    if (c.boss && c.bossName) e.boss = one(c.bossName);
+    if (joins.length) e.join = joins;
+    entries.push(e);
+    continue;
+  }
   if (c.scenes && c.scenes.length) {
     for (const [speaker, text] of c.scenes) {
       const t = one(text);
@@ -72,4 +88,4 @@ for (const c of chapters) {
 }
 fs.writeFileSync(path.join(root, 'content', 'index.json'),
   JSON.stringify({ books: [{ id: 'daybreak', title: 'Legends of Daybreak', chapters: entries }] }, null, 2) + '\n');
-console.log(`imported ${entries.length} chapters; ${summaryOnly.length} have only a summary: ${summaryOnly.join(', ')}`);
+console.log(`imported ${entries.length} chapters (${kept.size} hand-written kept); ${summaryOnly.length} have only a summary: ${summaryOnly.join(', ') || 'none'}`);

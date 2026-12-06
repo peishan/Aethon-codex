@@ -82,7 +82,7 @@
           "title": "The Frozen Crown",
           "file": "content/story/009-the-frozen-crown.md",
           "level": 16,
-          "draft": true
+          "written": true
         },
         {
           "id": "c010",
@@ -90,8 +90,8 @@
           "title": "Into the Void",
           "file": "content/story/010-into-the-void.md",
           "level": 16,
-          "boss": "Abyssal Leviathan",
-          "draft": true
+          "written": true,
+          "boss": "Abyssal Leviathan"
         },
         {
           "id": "c011",
@@ -968,7 +968,7 @@
           "title": "Not Yet, In Her Own Hand",
           "file": "content/story/127-not-yet-in-her-own-hand.md",
           "level": 55,
-          "draft": true
+          "written": true
         },
         {
           "id": "c128",
@@ -976,7 +976,7 @@
           "title": "Another Vision of Her Father",
           "file": "content/story/128-another-vision-of-her-father.md",
           "level": 56,
-          "draft": true
+          "written": true
         },
         {
           "id": "c129",
@@ -984,7 +984,7 @@
           "title": "What the Theory Missed",
           "file": "content/story/129-what-the-theory-missed.md",
           "level": 56,
-          "draft": true
+          "written": true
         },
         {
           "id": "c130",
@@ -992,7 +992,7 @@
           "title": "The Roads That Doubled Back",
           "file": "content/story/130-the-roads-that-doubled-back.md",
           "level": 56,
-          "draft": true
+          "written": true
         },
         {
           "id": "c131",
@@ -1000,7 +1000,7 @@
           "title": "What She Never Told Him",
           "file": "content/story/131-what-she-never-told-him.md",
           "level": 57,
-          "draft": true
+          "written": true
         },
         {
           "id": "c132",
@@ -1008,7 +1008,7 @@
           "title": "What Mama Saw That He Didn't",
           "file": "content/story/132-what-mama-saw-that-he-didn-t.md",
           "level": 57,
-          "draft": true
+          "written": true
         },
         {
           "id": "c133",
@@ -1016,7 +1016,7 @@
           "title": "Why He Is Different",
           "file": "content/story/133-why-he-is-different.md",
           "level": 57,
-          "draft": true
+          "written": true
         },
         {
           "id": "c134",
@@ -1024,7 +1024,7 @@
           "title": "Better Than Her",
           "file": "content/story/134-better-than-her.md",
           "level": 58,
-          "draft": true
+          "written": true
         },
         {
           "id": "c135",
@@ -1032,7 +1032,7 @@
           "title": "What He Called It",
           "file": "content/story/135-what-he-called-it.md",
           "level": 58,
-          "draft": true
+          "written": true
         },
         {
           "id": "c136",
@@ -1040,7 +1040,7 @@
           "title": "What Mez Gave Up",
           "file": "content/story/136-what-mez-gave-up.md",
           "level": 58,
-          "draft": true
+          "written": true
         },
         {
           "id": "c137",
@@ -1048,7 +1048,7 @@
           "title": "How Aisyah Carries It",
           "file": "content/story/137-how-aisyah-carries-it.md",
           "level": 59,
-          "draft": true
+          "written": true
         },
         {
           "id": "c138",
@@ -1056,7 +1056,7 @@
           "title": "The Door That Opened on Purpose",
           "file": "content/story/138-the-door-that-opened-on-purpose.md",
           "level": 59,
-          "draft": true
+          "written": true
         }
       ]
     }

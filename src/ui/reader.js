@@ -38,7 +38,7 @@ export async function renderReader(app, entry, replay) {
       h('button', { 'aria-label': 'Smaller text', onclick: () => { sizeIdx = Math.max(0, sizeIdx - 1); applyReadingSize(); } }, 'A−'),
       h('button', { 'aria-label': 'Larger text', onclick: () => { sizeIdx = Math.min(sizes.length - 1, sizeIdx + 1); applyReadingSize(); } }, 'A+')),
     h('header', { class: 'chapter-head' },
-      h('div', { class: 'kicker' }, `Chapter ${entry.number}`), h('h1', {}, ch.meta.title),
+      h('div', { class: 'kicker' }, `Chapter ${entry.number}` + (entry.written ? ' · Draft' : '')), h('h1', {}, ch.meta.title),
       ch.meta.quote ? h('p', { class: 'quote' }, ch.meta.quote) : null),
     prose, footer
   ];
