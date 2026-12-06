@@ -1,0 +1,8 @@
+{
+  "books": [
+    { "id": "book1", "title": "Book I: Daybreak", "chapters": [
+      { "id": "b1c1", "file": "content/book1/01-the-summoning.md" },
+      { "id": "b1c2", "file": "content/book1/02-the-arrival.md" }
+    ] }
+  ]
+}

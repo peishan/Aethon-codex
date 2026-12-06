@@ -1,39 +1,51 @@
 # The Aethon Codex
 
-A browser RPG, *Legends of Daybreak*, told through illustrated chapters, party battles, loot and crafting across five books. It is a static site: no build step and no server code. It installs as a PWA and saves in the browser (`localStorage`, with JSON export/import from the header).
+A text-first story RPG: read full chapters, make choices, fight with a party, grow. No comics; art is optional and never carries the story. It is a static site with no build step, installable as a PWA, saving in the browser (with JSON backup and restore).
+
+This is the reboot. The previous build (Unified v12) is kept, untouched, in `archive/aethon-v12/`; it is not deployed.
 
 ## Running it
 
 ```
-python3 -m http.server 8080
-# open http://localhost:8080/index.html
+python3 -m http.server 8080      # then open http://localhost:8080/
 ```
 
-Serve it over http (not `file://`) so the service worker and scripts load.
+Serve it over http (not `file://`) so modules, chapter files and the service worker load.
 
 ## Layout
 
-- `index.html`: page shell and UI containers. It loads the game scripts in order.
-- `scripts/NN-*.js`: the game, split by area and loaded in numeric order. They are plain scripts sharing one global scope (no bundler), so **load order matters**:
-  `01` config and haggling, `02` save system, `03` spellbooks, `04` art manifest (`ART_ASSETS`), `05` story data (`GAME_DATA`: chapters, party, quests), `06` equipment and loot, `07` party roster rules, `08` potions and afflictions, `09` game state and save/load, `10` dice and party helpers, `11` battle engine and AI, `12` game flow and traders, `13` Explore tab and the Unmapped Road, `14` navigation and quests, `15` inventory and crafting, `16` party UI and boot.
-- `styles.css`: all styling.
-- `assets/comics/book1..book5/`: chapter art. `assets/party/`, `assets/boss/`: portraits and boss art, mapped in `scripts/04-art-assets.js`. `assets/icons/`: PWA icons.
-- `sw.js`, `manifest.json`: PWA support.
-- `docs/`: planning notes. `archive/`: old single-file builds, kept for reference and not deployed.
+- `content/`: the story. `content/index.json` lists books and chapters; each chapter is a markdown file (see the format at the top of `src/story.js`). **To add a chapter:** create the `.md` file, add it to `content/index.json`, add it to `SHELL` in `sw.js`, and bump `CACHE_VERSION`. `tests/check-project.js` fails if any of that is missed.
+- `src/data/characters.js`: the cast, skills, items and enemies.
+- `src/engine/`: pure game rules with no DOM (`battle.js`, `progress.js`, `rng.js`), unit tested.
+- `src/story.js`, `src/content.js`: chapter parsing and loading. `src/state.js`: save format and storage. `src/main.js`: all screens.
+- `assets/party/`: character portraits (optional). `assets/icons/`: PWA icons. Chapter art goes in `assets/art/` and is set per chapter with `art:`; a missing image is skipped.
+- `docs/canon.md`: open story decisions to settle before writing more.
 
-## Adding things
+## Chapter format
 
-- **New script:** add it to `index.html` (at the end of the list, or where its load order needs it) and to `SHELL` in `sw.js`. `tests/check-assets.js` fails if either is missed.
-- **Portrait or boss art:** drop the file in `assets/party/` or `assets/boss/` and add the path to `ART_ASSETS` in `scripts/04-art-assets.js`. Missing art falls back to the character's emoji icon.
-- **Releasing a code change:** bump `CACHE_VERSION` in `sw.js` so players get the new files. Art does not need a bump.
+```
+---
+id: b1c3
+title: Chapter title
+quote: Optional epigraph
+art: assets/art/b1c3.webp
+---
+Prose paragraphs, separated by blank lines. *italic* and **bold**.
+
+@choice Label | flag=value | reply=What happens next
+@choice Another label | flag=other
+@battle static_wisp
+@reward xp=60 gold=20 item=tonic
+@join soel
+@codex A system-voice aside
+```
 
 ## Tests and deploys
 
 ```
-node tests/check-syntax.js     # every script parses
-node tests/check-assets.js     # index.html, sw.js and manifest point at real files; warns on missing art
-npm i --no-save playwright && node tests/smoke.js   # loads the game, starts a new game, opens every tab
+npm test                         # unit tests for the battle rules, progression, parser and saves
+node tests/check-project.js      # chapters parse, references and the service-worker list match the files
+npm i --no-save playwright && node tests/playthrough.js   # clicks through both chapters, the fight, saving and reloading
 ```
 
-- `.github/workflows/ci.yml` runs these on every branch push and pull request.
-- `.github/workflows/pages.yml` runs the first two, then publishes `index.html`, `styles.css`, `manifest.json`, `sw.js`, `scripts/` and `assets/` to GitHub Pages on every push to `main`.
+`ci.yml` runs all of these on branch pushes and pull requests. `pages.yml` runs the first two, then publishes `index.html`, `styles.css`, `manifest.json`, `sw.js`, `src/`, `content/` and `assets/` to GitHub Pages on every push to `main`.

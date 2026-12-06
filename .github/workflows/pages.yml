@@ -23,16 +23,16 @@ jobs:
         with:
           node-version: 20
 
-      - name: Check scripts and assets
+      - name: Run tests
         run: |
-          node tests/check-syntax.js
-          node tests/check-assets.js
+          npm test
+          node tests/check-project.js
 
       - name: Stage the site
         run: |
           mkdir _site
           cp index.html styles.css manifest.json sw.js _site/
-          cp -r scripts assets _site/
+          cp -r src content assets _site/
           touch _site/.nojekyll
 
       - name: Setup Pages

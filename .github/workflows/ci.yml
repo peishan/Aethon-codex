@@ -13,12 +13,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Script syntax
-        run: node tests/check-syntax.js
-      - name: Asset paths
-        run: node tests/check-assets.js
-      - name: Browser smoke test
+      - name: Unit tests
+        run: npm test
+      - name: Project consistency (chapters, precache, references)
+        run: node tests/check-project.js
+      - name: Browser playthrough
         run: |
           npm install --no-save --no-audit --no-fund playwright
           npx playwright install --with-deps chromium
-          node tests/smoke.js
+          node tests/playthrough.js
