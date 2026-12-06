@@ -2,7 +2,8 @@ name: Deploy static site to Pages
 
 on:
   push:
-    branches: [ main ]   # change if your default branch is different
+    branches: [ main ]
+  workflow_dispatch:
 
 jobs:
   deploy:
@@ -10,9 +11,29 @@ jobs:
     permissions:
       pages: write
       id-token: write
+      contents: read
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Check scripts and assets
+        run: |
+          node tests/check-syntax.js
+          node tests/check-assets.js
+
+      - name: Stage the site
+        run: |
+          mkdir _site
+          cp index.html styles.css manifest.json sw.js _site/
+          cp -r scripts assets _site/
+          touch _site/.nojekyll
 
       - name: Setup Pages
         uses: actions/configure-pages@v4
@@ -20,7 +41,7 @@ jobs:
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .   # root folder (where index.html lives)
+          path: _site
 
       - name: Deploy to GitHub Pages
         id: deployment
