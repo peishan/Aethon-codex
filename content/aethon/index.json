@@ -1,0 +1,101 @@
+{
+ "books": [
+  {
+   "id": "aethon-1",
+   "title": "Book 1 \u2014 The Aethon Codex",
+   "chapters": [
+    {
+     "id": "a001",
+     "number": 1,
+     "title": "The Summoning",
+     "file": "content/aethon/001-the-summoning.md",
+     "level": 1,
+     "written": true,
+     "join": [
+      "soel"
+     ]
+    },
+    {
+     "id": "a002",
+     "number": 2,
+     "title": "The Arrival",
+     "file": "content/aethon/002-the-arrival.md",
+     "level": 1,
+     "written": true
+    },
+    {
+     "id": "a003",
+     "number": 3,
+     "title": "The Unknown World",
+     "file": "content/aethon/003-the-unknown-world.md",
+     "level": 1,
+     "written": true
+    },
+    {
+     "id": "a004",
+     "number": 4,
+     "title": "The First Steps",
+     "file": "content/aethon/004-the-first-steps.md",
+     "level": 1,
+     "written": true
+    },
+    {
+     "id": "a005",
+     "number": 5,
+     "title": "Not Alone Anymore",
+     "file": "content/aethon/005-not-alone-anymore.md",
+     "level": 2,
+     "written": true
+    },
+    {
+     "id": "a006",
+     "number": 6,
+     "title": "Signs and Choices",
+     "file": "content/aethon/006-signs-and-choices.md",
+     "level": 2,
+     "written": true
+    },
+    {
+     "id": "a007",
+     "number": 7,
+     "title": "The Ancient Echoes",
+     "file": "content/aethon/007-the-ancient-echoes.md",
+     "level": 2,
+     "written": true
+    },
+    {
+     "id": "a008",
+     "number": 8,
+     "title": "The Path Forward",
+     "file": "content/aethon/008-the-path-forward.md",
+     "level": 3,
+     "written": true
+    },
+    {
+     "id": "a009",
+     "number": 9,
+     "title": "The World Responds",
+     "file": "content/aethon/009-the-world-responds.md",
+     "level": 3,
+     "written": true
+    },
+    {
+     "id": "a010",
+     "number": 10,
+     "title": "What We See Now",
+     "file": "content/aethon/010-what-we-see-now.md",
+     "level": 4,
+     "written": true
+    },
+    {
+     "id": "a011",
+     "number": 11,
+     "title": "The First Companion",
+     "file": "content/aethon/011-the-first-companion.md",
+     "level": 5,
+     "written": true
+    }
+   ]
+  }
+ ]
+}
