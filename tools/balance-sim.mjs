@@ -6,7 +6,7 @@ import { statsAt } from '../src/engine/progress.js';
 import { bossFor, zoneEncounter, ZONES } from '../src/data/enemies.js';
 import { makeRng } from '../src/engine/rng.js';
 
-export const chapters = JSON.parse(fs.readFileSync(new URL('../content/index.json', import.meta.url))).books[0].chapters;
+export const chapters = JSON.parse(fs.readFileSync(new URL('./balance-reference.json', import.meta.url))).books[0].chapters;
 
 export function partyAt(chapterIndex, level) {
   const ids = ['san'];

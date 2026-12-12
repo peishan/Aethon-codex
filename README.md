@@ -1,6 +1,6 @@
 # The Aethon Codex
 
-*Legends of Daybreak*, relived as a text-first **system RPG**: you have a level, a quest log, daily bounties, hunting grounds, a party and bosses, and the story is read as full chapters. No comics are needed; art is optional.
+The Aethon story, relived as a text-first **system RPG**: you have a level, a quest log, daily bounties, hunting grounds, a party and bosses, and the story is read as full chapters. No comics are needed; art is optional.
 
 It is a static site with no build step, installable as a PWA, saving in the browser (JSON backup and restore in the Menu). The previous builds are kept, untouched, in `archive/` and are not deployed.
 
@@ -19,7 +19,7 @@ Serve over http (not `file://`) so modules, chapters and the service worker load
 
 ## Layout
 - `content/story/NNN-title.md`: chapters. `content/index.json`: the quest list (title, required level, boss, who joins).
-- `tools/import-journey.mjs`: regenerates both from the Daybreak v2 repo's `chapters-data.js`.
+- Chapters live in `content/aethon/`; the Daybreak story stays in the Daybreak repo.
 - `src/data/`: characters, skills, items (`characters.js`) and enemies, zones, boss scaling (`enemies.js`).
 - `src/engine/`: rules with no DOM: `battle.js`, `progress.js` (levels and XP), `quests.js` (quests, bounties, shop), `rng.js`.
 - `src/state.js`: save format. `src/story.js`, `src/content.js`: chapter parsing and loading. `src/ui/` and `src/main.js`: screens.

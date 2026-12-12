@@ -1,4 +1,3 @@
-# Source, canon, and open questions
 
 ## Where the story comes from
 Chapters 1-8, 11-126 come from `chapters-data.js` in the `legends-of-daybreak-v2` repository
@@ -24,6 +23,5 @@ chapters), the boss, and who joins the party.
 3. Hunting-ground monsters are generic placeholders (`src/data/enemies.js`).
 
 ## Decisions for you
-- Should daily bounties also include real-life habits (the v2 game tracks chores, meals, focus time)?
 - Should party members level independently instead of sharing one level?
 - Which allies (Mimi, KW Liang, Iris, Aisy) should become recruitable?

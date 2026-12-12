@@ -31,12 +31,12 @@ try {
   await page.goto(base);
   await page.getByRole('button', { name: 'New Game' }).click();
   await page.getByRole('heading', { name: 'Status' }).waitFor();
-  expect(await page.getByText('The Rain and the Kitten').count() > 0, 'objective shows chapter 1');
+  expect(await page.getByText('The Summoning').count() > 0, 'objective shows chapter 1');
   await noOverflow('status');
 
   // chapter 1: read, complete, Soel joins
   await page.getByRole('button', { name: 'Begin quest' }).click();
-  await page.getByRole('heading', { name: 'The Rain and the Kitten' }).waitFor();
+  await page.getByRole('heading', { name: 'The Summoning' }).waitFor();
   const fontPx = await page.locator('.prose p').first().evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
   expect(fontPx >= 16, `prose font size ${fontPx}px, want >= 16`);
   expect(await page.locator('.say').count() > 0, 'dialogue lines render');
@@ -47,13 +47,13 @@ try {
   await page.getByRole('button', { name: 'Continue' }).click();
 
   // chapter 2 is level gated
-  await page.getByText('Requires level 5').first().waitFor();
-  expect(await page.getByRole('button', { name: 'Begin quest' }).count() === 0, 'chapter 2 cannot be started below level 5');
+  await page.getByText('Requires level 2').first().waitFor();
+  expect(await page.getByRole('button', { name: 'Begin quest' }).count() === 0, 'chapter 2 cannot be started below level 2');
   await page.getByRole('button', { name: 'Go hunting' }).click();
   await noOverflow('hunt');
 
-  // hunt with auto-battle until level 5
-  for (let i = 0; i < 40 && (await st()).xp < 600; i++) {
+  // hunt with auto-battle until level 2
+  for (let i = 0; i < 40 && (await st()).xp < 60; i++) {
     await page.locator('.zone button:not(:disabled)').last().click();
     await page.getByRole('button', { name: 'Auto', exact: true }).click();
     await page.getByRole('button', { name: /Continue|Back to camp/ }).waitFor({ timeout: 30000 });
@@ -62,7 +62,7 @@ try {
     if (await page.getByRole('button', { name: /^Rest/ }).count()) await page.getByRole('button', { name: /^Rest/ }).click();
   }
   let s = await st();
-  expect(s.xp >= 600, `reached level 5 by hunting (xp ${s.xp})`);
+  expect(s.xp >= 60, `reached level 2 by hunting (xp ${s.xp})`);
   expect(s.stats.battles > 0 && s.stats.kills > 0, 'battle stats recorded');
 
   // bounties tracked something
@@ -74,7 +74,7 @@ try {
 
   // chapter 2 is now available
   await page.getByRole('button', { name: 'Begin', exact: true }).first().click();
-  await page.getByRole('heading', { name: 'The Awakening' }).waitFor();
+  await page.getByRole('heading', { name: 'The Arrival' }).waitFor();
   await page.getByRole('button', { name: 'Complete quest' }).click();
   await page.getByRole('heading', { name: 'Quest complete' }).waitFor();
   await page.getByRole('button', { name: 'Continue' }).click();
@@ -87,8 +87,8 @@ try {
   expect(await page.locator('.card .portrait, .card h3').count() >= 2, 'party cards');
   await noOverflow('party');
   await page.getByRole('button', { name: 'Quests', exact: true }).click();
-  await page.getByRole('button', { name: /Chapter 1: The Rain/ }).click();
-  await page.getByRole('heading', { name: 'The Rain and the Kitten' }).waitFor();
+  await page.getByRole('button', { name: /Chapter 1: The Summoning/ }).click();
+  await page.getByRole('heading', { name: 'The Summoning' }).waitFor();
   const before = (await st()).xp;
   await page.getByRole('button', { name: 'Back to quests' }).click();
   expect((await st()).xp === before, 'replaying a chapter gives no rewards');
