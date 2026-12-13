@@ -26,7 +26,7 @@ written: true
 
 @say San | “And now?”
 
-@say Joel | “Now I think he loves her, in his own uneven way. And I think she is allowed to be loved by someone, even imperfectly, even younger than she probably imagined. I spent a long time deciding whether that was mine to be angry about. It ever was. My father, for going quietly and letting me be surprised by it. Him, for existing in a space I was not ready to share. But I do not think forgiveness is actually the finish line I used to think it was.”
+@say Joel | “Now I think he loves her, in his own uneven way. And I think she is allowed to be loved by someone, even imperfectly, even younger than she probably imagined. I spent a long time deciding whether that was mine to be angry about. I was angry at my father, for going quietly and letting me be surprised by it. At him, for existing in a space I was not ready to share. But I do not think forgiveness is actually the finish line I used to think it was.”
 
 @say San | “What is, then?”
 
