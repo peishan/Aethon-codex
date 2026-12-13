@@ -1,27 +1,26 @@
-
 ## Where the story comes from
-Chapters 1-8, 11-126 come from `chapters-data.js` in the `legends-of-daybreak-v2` repository
-(`journey2daybreak/`), imported unedited with `tools/import-journey.mjs`. Re-running the importer refreshes
-them and never touches chapters marked `written: true`.
+All 106 chapters in `content/aethon/` are transcribed from the Aethon comic pages (Books 1-6, 112 pages),
+one chapter per comic page. Panel text, SYSTEM messages, Codex notes, hints and closing quotes are kept; the
+narration is written in the comic's own voice. The Daybreak story (138 chapters) lives in the Daybreak repo and is
+not in this one.
 
-**Chapters 9, 10 and 127-138 were written for this project** (the source had only a summary or just a title for
-them). They carry `written: true`, show a "Draft" label in the reader, and are yours to rewrite. Every fact I
-invented in them is listed in `docs/new-canon.md`.
+Game chapter numbers equal the comic file number up to 61. The bonus page `ch61b` is chapter 62, so every later
+chapter is one higher than its comic file (comic ch62 = game 63 ... comic ch82g = game 90 ... comic ch98 = game 106).
 
-The importer also adds the quest data: required level per chapter (1-8 from the source, then one level per three
-chapters), the boss, and who joins the party.
+## Aethon canon (differs from Daybreak)
+- Everyone has amnesia and remembers in fragments. San and Joel remember each other.
+- Mezstorm has the worst amnesia (and is "he" in the comics). Robin and Jeff appear but remember less.
+- No real-life habit tracking. The game is a story RPG with levels, quests, bounties and hunting only.
+- Aisy and Aisyah are different people (Aisy does not appear in the comics).
 
-## Characters worth knowing
-- **Aisy and Aisyah are different people.** Aisy is an old-office friend who arrives with the department
-  (chapters 62 and 106, standing next to Mimi). Chapter 137 plays on the near-identical names.
-- **Mezstorm** is "he" in most of the source; chapter 122 says "she", which looks like a slip. New chapters use "he".
-- **Soel** is "he" and does not speak in words.
+## Books
+1. The Aethon Codex (ch 1-11) 2. The Gathering (12-29) 3. The Bonds We Carry (30-52)
+4. The Open Doors (53-70) 5. The Names Left Behind (71-90) 6. The First Light (91-106)
 
-## Other gaps
-1. Boss art is missing for 25 bosses (listed by `node tests/check-project.js`); they show an icon.
-2. Level and reward numbers for chapters 9 onward are tunable (`tools/import-journey.mjs`, `src/engine/quests.js`).
-3. Hunting-ground monsters are generic placeholders (`src/data/enemies.js`).
-
-## Decisions for you
-- Should party members level independently instead of sharing one level?
-- Which allies (Mimi, KW Liang, Iris, Aisy) should become recruitable?
+## Open items
+1. Boss art is missing for 29 bosses (see `node tests/check-project.js`); they show an icon.
+2. Some comic text is tiny; lines marked unclear were reconstructed. Compare against your source script if you have one.
+3. Chapters 84-90 and 95-100 use real names and personal details from the comics (exes, employer, health). Swap them
+   for neutral labels before making the repo public if you want.
+4. Party members share one level. Iris and Ash (ch 105) are in the story but not recruitable yet.
+5. Balance tests still use `tools/balance-reference.json` (old Daybreak roster). Switch them to the Aethon roster.

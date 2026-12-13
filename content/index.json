@@ -822,6 +822,142 @@
      "written": true
     }
    ]
+  },
+  {
+   "id": "aethon-6",
+   "title": "Book 6 \u2014 The First Light",
+   "chapters": [
+    {
+     "id": "a091",
+     "number": 91,
+     "title": "The Call of Frostspire",
+     "file": "content/aethon/091-the-call-of-frostspire.md",
+     "level": 54,
+     "written": true
+    },
+    {
+     "id": "a092",
+     "number": 92,
+     "title": "The Kindling That Waited",
+     "file": "content/aethon/092-the-kindling-that-waited.md",
+     "level": 54,
+     "written": true
+    },
+    {
+     "id": "a093",
+     "number": 93,
+     "title": "The Thank You That Finally Reached",
+     "file": "content/aethon/093-the-thank-you-that-finally-reached.md",
+     "level": 55,
+     "written": true
+    },
+    {
+     "id": "a094",
+     "number": 94,
+     "title": "The Man Who Was Useful",
+     "file": "content/aethon/094-the-man-who-was-useful.md",
+     "level": 56,
+     "written": true,
+     "boss": "Jeff, the SK Son-in-Law"
+    },
+    {
+     "id": "a095",
+     "number": 95,
+     "title": "Joel's Memory: The Warehouse",
+     "file": "content/aethon/095-joel-s-memory-the-warehouse.md",
+     "level": 56,
+     "written": true
+    },
+    {
+     "id": "a096",
+     "number": 96,
+     "title": "The Retainer's Hollow",
+     "file": "content/aethon/096-the-retainer-s-hollow.md",
+     "level": 57,
+     "written": true,
+     "boss": "Robin, the Retainer"
+    },
+    {
+     "id": "a097",
+     "number": 97,
+     "title": "The One Who Noticed",
+     "file": "content/aethon/097-the-one-who-noticed.md",
+     "level": 58,
+     "written": true
+    },
+    {
+     "id": "a098",
+     "number": 98,
+     "title": "Joel's Memory: The Numbers That Scared Us",
+     "file": "content/aethon/098-joel-s-memory-the-numbers-that-scared-us.md",
+     "level": 58,
+     "written": true
+    },
+    {
+     "id": "a099",
+     "number": 99,
+     "title": "San's Memory: The Work That Took Too Much",
+     "file": "content/aethon/099-san-s-memory-the-work-that-took-too-much.md",
+     "level": 59,
+     "written": true
+    },
+    {
+     "id": "a100",
+     "number": 100,
+     "title": "What the Thinning Is",
+     "file": "content/aethon/100-what-the-thinning-is.md",
+     "level": 60,
+     "written": true
+    },
+    {
+     "id": "a101",
+     "number": 101,
+     "title": "San's Memory: The First Warm Welcome",
+     "file": "content/aethon/101-san-s-memory-the-first-warm-welcome.md",
+     "level": 61,
+     "written": true
+    },
+    {
+     "id": "a102",
+     "number": 102,
+     "title": "Going Looking",
+     "file": "content/aethon/102-going-looking.md",
+     "level": 62,
+     "written": true
+    },
+    {
+     "id": "a103",
+     "number": 103,
+     "title": "The Waking Edge",
+     "file": "content/aethon/103-the-waking-edge.md",
+     "level": 63,
+     "written": true
+    },
+    {
+     "id": "a104",
+     "number": 104,
+     "title": "The Hundred Dollars",
+     "file": "content/aethon/104-the-hundred-dollars.md",
+     "level": 63,
+     "written": true
+    },
+    {
+     "id": "a105",
+     "number": 105,
+     "title": "Kindled Together",
+     "file": "content/aethon/105-kindled-together.md",
+     "level": 64,
+     "written": true
+    },
+    {
+     "id": "a106",
+     "number": 106,
+     "title": "The Held Line",
+     "file": "content/aethon/106-the-held-line.md",
+     "level": 65,
+     "written": true
+    }
+   ]
   }
  ]
 }
