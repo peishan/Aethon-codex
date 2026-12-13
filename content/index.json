@@ -479,6 +479,169 @@
      "written": true
     }
    ]
+  },
+  {
+   "id": "aethon-4",
+   "title": "Book 4 \u2014 The Open Doors",
+   "chapters": [
+    {
+     "id": "a053",
+     "number": 53,
+     "title": "The Door Someone Built on Purpose",
+     "file": "content/aethon/053-the-door-someone-built-on-purpose.md",
+     "level": 29,
+     "written": true,
+     "boss": "The Architect"
+    },
+    {
+     "id": "a054",
+     "number": 54,
+     "title": "The Tribunal of Every Echo",
+     "file": "content/aethon/054-the-tribunal-of-every-echo.md",
+     "level": 29,
+     "written": true,
+     "boss": "The Splinter Court"
+    },
+    {
+     "id": "a055",
+     "number": 55,
+     "title": "The First Break",
+     "file": "content/aethon/055-the-first-break.md",
+     "level": 30,
+     "written": true,
+     "boss": "The First Break"
+    },
+    {
+     "id": "a056",
+     "number": 56,
+     "title": "The Slow Work",
+     "file": "content/aethon/056-the-slow-work.md",
+     "level": 30,
+     "written": true,
+     "boss": "The Unmended"
+    },
+    {
+     "id": "a057",
+     "number": 57,
+     "title": "A Setback Is Not a Failure",
+     "file": "content/aethon/057-a-setback-is-not-a-failure.md",
+     "level": 31,
+     "written": true,
+     "boss": "The Relapse"
+    },
+    {
+     "id": "a058",
+     "number": 58,
+     "title": "The Question of After",
+     "file": "content/aethon/058-the-question-of-after.md",
+     "level": 31,
+     "written": true,
+     "boss": "The Question of After"
+    },
+    {
+     "id": "a059",
+     "number": 59,
+     "title": "Everyone, Together",
+     "file": "content/aethon/059-everyone-together.md",
+     "level": 32,
+     "written": true,
+     "boss": "The Unity Ward"
+    },
+    {
+     "id": "a060",
+     "number": 60,
+     "title": "Daybreak",
+     "file": "content/aethon/060-daybreak.md",
+     "level": 32,
+     "written": true,
+     "boss": "Daybreak Incarnate"
+    },
+    {
+     "id": "a061",
+     "number": 61,
+     "title": "The Pace of Tomorrow",
+     "file": "content/aethon/061-the-pace-of-tomorrow.md",
+     "level": 33,
+     "written": true
+    },
+    {
+     "id": "a062",
+     "number": 62,
+     "title": "The Door We Leave Open",
+     "file": "content/aethon/062-the-door-we-leave-open.md",
+     "level": 33,
+     "written": true
+    },
+    {
+     "id": "a063",
+     "number": 63,
+     "title": "The Children Before Me",
+     "file": "content/aethon/063-the-children-before-me.md",
+     "level": 33,
+     "written": true
+    },
+    {
+     "id": "a064",
+     "number": 64,
+     "title": "The Things We Choose Not to Repeat",
+     "file": "content/aethon/064-the-things-we-choose-not-to-repeat.md",
+     "level": 34,
+     "written": true
+    },
+    {
+     "id": "a065",
+     "number": 65,
+     "title": "The Things We Carry Home",
+     "file": "content/aethon/065-the-things-we-carry-home.md",
+     "level": 34,
+     "written": true
+    },
+    {
+     "id": "a066",
+     "number": 66,
+     "title": "The Wayfinder",
+     "file": "content/aethon/066-the-wayfinder.md",
+     "level": 35,
+     "written": true,
+     "boss": "The Wayfinder"
+    },
+    {
+     "id": "a067",
+     "number": 67,
+     "title": "The Borrowed Coast",
+     "file": "content/aethon/067-the-borrowed-coast.md",
+     "level": 35,
+     "written": true,
+     "boss": "The Tidereaver"
+    },
+    {
+     "id": "a068",
+     "number": 68,
+     "title": "The Salt Debt",
+     "file": "content/aethon/068-the-salt-debt.md",
+     "level": 36,
+     "written": true,
+     "boss": "The Ledgerbound"
+    },
+    {
+     "id": "a069",
+     "number": 69,
+     "title": "The Undertow",
+     "file": "content/aethon/069-the-undertow.md",
+     "level": 37,
+     "written": true,
+     "boss": "The Undertow"
+    },
+    {
+     "id": "a070",
+     "number": 70,
+     "title": "The Horizon Keeper",
+     "file": "content/aethon/070-the-horizon-keeper.md",
+     "level": 38,
+     "written": true,
+     "boss": "The Horizon Keeper"
+    }
+   ]
   }
  ]
 }
