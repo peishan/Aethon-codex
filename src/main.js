@@ -64,7 +64,7 @@ bar.addEventListener('click', (e) => { const b = e.target.closest('button'); if 
 function renderTitle() {
   const saved = load();
   return [h('section', { class: 'title' },
-    h('h1', {}, 'The Aethon Codex'), h('p', {}, 'Books 1–4 · more chapters coming'),
+    h('h1', {}, 'The Aethon Codex'), h('p', {}, 'Books 1–5 · more chapters coming'),
     h('div', { class: 'stack' },
       saved ? h('button', { class: 'btn', onclick: () => enter(saved) }, 'Continue') : null,
       h('button', { class: saved ? 'btn quiet' : 'btn', onclick: () => {

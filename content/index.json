@@ -642,6 +642,186 @@
      "boss": "The Horizon Keeper"
     }
    ]
+  },
+  {
+   "id": "aethon-5",
+   "title": "Book 5 \u2014 The Names Left Behind",
+   "chapters": [
+    {
+     "id": "a071",
+     "number": 71,
+     "title": "The Hollow Prophet",
+     "file": "content/aethon/071-the-hollow-prophet.md",
+     "level": 39,
+     "written": true,
+     "boss": "The Hollow Prophet"
+    },
+    {
+     "id": "a072",
+     "number": 72,
+     "title": "The Last Believer",
+     "file": "content/aethon/072-the-last-believer.md",
+     "level": 40,
+     "written": true,
+     "boss": "Sister Wren, the Last Believer",
+     "join": [
+      "aldric"
+     ]
+    },
+    {
+     "id": "a073",
+     "number": 73,
+     "title": "The Warmth That Chose to Stay",
+     "file": "content/aethon/073-the-warmth-that-chose-to-stay.md",
+     "level": 40,
+     "written": true
+    },
+    {
+     "id": "a074",
+     "number": 74,
+     "title": "The One Who Waited",
+     "file": "content/aethon/074-the-one-who-waited.md",
+     "level": 41,
+     "written": true
+    },
+    {
+     "id": "a075",
+     "number": 75,
+     "title": "The Static Fields",
+     "file": "content/aethon/075-the-static-fields.md",
+     "level": 42,
+     "written": true
+    },
+    {
+     "id": "a076",
+     "number": 76,
+     "title": "The Charge",
+     "file": "content/aethon/076-the-charge.md",
+     "level": 42,
+     "written": true
+    },
+    {
+     "id": "a077",
+     "number": 77,
+     "title": "Same Firm, New Sign",
+     "file": "content/aethon/077-same-firm-new-sign.md",
+     "level": 43,
+     "written": true
+    },
+    {
+     "id": "a078",
+     "number": 78,
+     "title": "The Path He Chooses",
+     "file": "content/aethon/078-the-path-he-chooses.md",
+     "level": 44,
+     "written": true
+    },
+    {
+     "id": "a079",
+     "number": 79,
+     "title": "The One Who Remembers",
+     "file": "content/aethon/079-the-one-who-remembers.md",
+     "level": 44,
+     "written": true,
+     "join": [
+      "wren"
+     ]
+    },
+    {
+     "id": "a080",
+     "number": 80,
+     "title": "The Last Vigil",
+     "file": "content/aethon/080-the-last-vigil.md",
+     "level": 45,
+     "written": true,
+     "boss": "The Last Vigil"
+    },
+    {
+     "id": "a081",
+     "number": 81,
+     "title": "Forever and Ever",
+     "file": "content/aethon/081-forever-and-ever.md",
+     "level": 46,
+     "written": true
+    },
+    {
+     "id": "a082",
+     "number": 82,
+     "title": "The Mended Sanctum",
+     "file": "content/aethon/082-the-mended-sanctum.md",
+     "level": 47,
+     "written": true
+    },
+    {
+     "id": "a083",
+     "number": 83,
+     "title": "Names Unspoken",
+     "file": "content/aethon/083-names-unspoken.md",
+     "level": 48,
+     "written": true
+    },
+    {
+     "id": "a084",
+     "number": 84,
+     "title": "The Names Left Behind I: The Ex-Mother-in-Law",
+     "file": "content/aethon/084-the-names-left-behind-i-the-ex-mother-in-law.md",
+     "level": 49,
+     "written": true,
+     "boss": "The Ex-Mother-in-Law"
+    },
+    {
+     "id": "a085",
+     "number": 85,
+     "title": "The Names Left Behind II: The Ex-Husband",
+     "file": "content/aethon/085-the-names-left-behind-ii-the-ex-husband.md",
+     "level": 49,
+     "written": true,
+     "boss": "The Ex-Husband"
+    },
+    {
+     "id": "a086",
+     "number": 86,
+     "title": "The Names Left Behind III: The Two-Year Cycle",
+     "file": "content/aethon/086-the-names-left-behind-iii-the-two-year-cycle.md",
+     "level": 50,
+     "written": true,
+     "boss": "The Village Ex"
+    },
+    {
+     "id": "a087",
+     "number": 87,
+     "title": "The Names Left Behind IV: The Brunei Ex",
+     "file": "content/aethon/087-the-names-left-behind-iv-the-brunei-ex.md",
+     "level": 51,
+     "written": true,
+     "boss": "The Brunei Ex"
+    },
+    {
+     "id": "a088",
+     "number": 88,
+     "title": "The Names Left Behind V: The Stepfather",
+     "file": "content/aethon/088-the-names-left-behind-v-the-stepfather.md",
+     "level": 52,
+     "written": true,
+     "boss": "The Stepfather"
+    },
+    {
+     "id": "a089",
+     "number": 89,
+     "title": "Five Names Set Down",
+     "file": "content/aethon/089-five-names-set-down.md",
+     "level": 53,
+     "written": true
+    },
+    {
+     "id": "a090",
+     "number": 90,
+     "title": "The House That Stayed",
+     "file": "content/aethon/090-the-house-that-stayed.md",
+     "level": 53,
+     "written": true
+    }
+   ]
   }
  ]
 }
