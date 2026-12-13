@@ -7,12 +7,12 @@ import { makeRng } from '../src/engine/rng.js';
 // Guard rails for the tuning in src/data/enemies.js. The auto AI is deliberately simple, so a real
 // player (using items and choosing targets) should do better than these numbers.
 test('bosses are beatable at the required level and much harder five levels under', () => {
-  const sample = chapters.map((c, i) => ({ c, i })).filter(({ c }) => c.boss).filter((_, k) => k % 6 === 0);
-  assert.ok(sample.length >= 5);
+  const sample = chapters.map((c, i) => ({ c, i })).filter(({ c }) => c.boss).filter((_, k) => k % 4 === 0);
+  assert.ok(sample.length >= 10);
   for (const { c, i } of sample) {
     const at = winRate(partyAt(i, c.level), () => [bossFor(c)], 24).rate;
     const under = winRate(partyAt(i, Math.max(1, c.level - 5)), () => [bossFor(c)], 24).rate;
-    assert.ok(at >= 0.4, `ch${c.number} at level: ${at}`);
+    assert.ok(at >= 0.6, `ch${c.number} at level: ${at}`);
     assert.ok(under <= at, `ch${c.number} under-levelled should not be easier (${under} vs ${at})`);
     assert.ok(under <= 0.6, `ch${c.number} five levels under should be risky (${under})`);
   }

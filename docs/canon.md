@@ -23,4 +23,6 @@ chapter is one higher than its comic file (comic ch62 = game 63 ... comic ch82g 
 3. Chapters 84-90 and 95-100 use real names and personal details from the comics (exes, employer, health). Swap them
    for neutral labels before making the repo public if you want.
 4. Party members share one level. Iris and Ash (ch 105) are in the story but not recruitable yet.
-5. Balance tests still use `tools/balance-reference.json` (old Daybreak roster). Switch them to the Aethon roster.
+5. Boss strength follows `BOSS_EASE` in `src/data/enemies.js`, fitted with `node tools/balance-sim.mjs`: a party of the first
+   four joiners (San, Soel, Joel, Aisyah) at the required level wins about 67-92% of boss fights; five levels under it
+   mostly loses. Re-run the sim after changing party joins, chapter levels or stats.

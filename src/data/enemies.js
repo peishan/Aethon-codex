@@ -63,9 +63,26 @@ export function zoneEncounter(zone, partyLevel, rng) {
   return Array.from({ length: n }, () => { const [name, icon] = pick(); return makeEnemy({ id: slug(name), name, icon, level }); });
 }
 
+// Boss strength by chapter level. The party's power does not grow evenly (new members join at set chapters, the
+// level curve flattens), so a flat formula swings from too easy to too hard. These points were fitted with
+// tools/balance-sim.mjs so a party at the required level wins roughly 70-90% of the time throughout.
+const BOSS_EASE = [[1, 1.25], [12, 1.25], [16, 1.12], [20, 1.0], [26, 0.98], [30, 0.96], [35, 0.94], [40, 0.96], [45, 0.99], [50, 1.0], [57, 1.02], [70, 1.02]];
+export function bossEase(level) {
+  const t = BOSS_EASE;
+  if (level <= t[0][0]) return t[0][1];
+  for (let i = 1; i < t.length; i++) {
+    if (level <= t[i][0]) { const [a, fa] = t[i - 1], [b, fb] = t[i]; return fa + (fb - fa) * (level - a) / (b - a); }
+  }
+  return t[t.length - 1][1];
+}
+
 export function bossFor(chapterEntry) {
   const name = chapterEntry.boss;
-  return makeEnemy({ id: slug(name), name, icon: '👁️', level: chapterEntry.level + 1, kind: 'boss', art: `assets/bosses/${bossArtKey(name)}.jpg` });
+  const level = chapterEntry.level + 1;
+  const boss = makeEnemy({ id: slug(name), name, icon: '👁️', level, kind: 'boss', art: `assets/bosses/${bossArtKey(name)}.jpg` });
+  const f = bossEase(chapterEntry.level);
+  for (const k of ['hp', 'atk', 'mag']) boss.stats[k] = Math.round(boss.stats[k] * f);
+  return boss;
 }
 
 // "Skarrowyn, the Split Horizon" -> skarrowyn, "The Foreman" -> theforeman. Matches the file names in assets/bosses/.
