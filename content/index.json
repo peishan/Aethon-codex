@@ -268,6 +268,217 @@
      "written": true
     }
    ]
+  },
+  {
+   "id": "aethon-3",
+   "title": "Book 3 \u2014 The Bonds We Carry",
+   "chapters": [
+    {
+     "id": "a030",
+     "number": 30,
+     "title": "What Victory Leaves Behind",
+     "file": "content/aethon/030-what-victory-leaves-behind.md",
+     "level": 17,
+     "written": true
+    },
+    {
+     "id": "a031",
+     "number": 31,
+     "title": "The Astral Threshold",
+     "file": "content/aethon/031-the-astral-threshold.md",
+     "level": 17,
+     "written": true,
+     "boss": "The Astral Devourer"
+    },
+    {
+     "id": "a032",
+     "number": 32,
+     "title": "Heart of Fire",
+     "file": "content/aethon/032-heart-of-fire.md",
+     "level": 18,
+     "written": true,
+     "boss": "The Infernal Tyrant"
+    },
+    {
+     "id": "a033",
+     "number": 33,
+     "title": "The Veil Between Worlds",
+     "file": "content/aethon/033-the-veil-between-worlds.md",
+     "level": 18,
+     "written": true,
+     "boss": "The Veilshaper"
+    },
+    {
+     "id": "a034",
+     "number": 34,
+     "title": "Frostbound Eternity",
+     "file": "content/aethon/034-frostbound-eternity.md",
+     "level": 19,
+     "written": true,
+     "boss": "Eternal Frost Queen"
+    },
+    {
+     "id": "a035",
+     "number": 35,
+     "title": "The Abyss That Listens",
+     "file": "content/aethon/035-the-abyss-that-listens.md",
+     "level": 19,
+     "written": true,
+     "boss": "Abyssal Leviathan"
+    },
+    {
+     "id": "a036",
+     "number": 36,
+     "title": "The Weight of the Words Unsent",
+     "file": "content/aethon/036-the-weight-of-the-words-unsent.md",
+     "level": 20,
+     "written": true,
+     "boss": "Elder Dragon"
+    },
+    {
+     "id": "a037",
+     "number": 37,
+     "title": "The Star That Remained",
+     "file": "content/aethon/037-the-star-that-remained.md",
+     "level": 20,
+     "written": true,
+     "boss": "Astral Lord"
+    },
+    {
+     "id": "a038",
+     "number": 38,
+     "title": "The Nexus Between Worlds",
+     "file": "content/aethon/038-the-nexus-between-worlds.md",
+     "level": 21,
+     "written": true,
+     "boss": "The Nexus Planarch"
+    },
+    {
+     "id": "a039",
+     "number": 39,
+     "title": "The Fracture of Yesterday",
+     "file": "content/aethon/039-the-fracture-of-yesterday.md",
+     "level": 21,
+     "written": true,
+     "boss": "The Fracture"
+    },
+    {
+     "id": "a040",
+     "number": 40,
+     "title": "The Last Guard",
+     "file": "content/aethon/040-the-last-guard.md",
+     "level": 22,
+     "written": true,
+     "boss": "The Last Guard"
+    },
+    {
+     "id": "a041",
+     "number": 41,
+     "title": "The Market That Forgot Its Worth",
+     "file": "content/aethon/041-the-market-that-forgot-its-worth.md",
+     "level": 22,
+     "written": true,
+     "boss": "Scavenger King"
+    },
+    {
+     "id": "a042",
+     "number": 42,
+     "title": "What We Never Owed",
+     "file": "content/aethon/042-what-we-never-owed.md",
+     "level": 23,
+     "written": true,
+     "boss": "Debt Wraith"
+    },
+    {
+     "id": "a043",
+     "number": 43,
+     "title": "The Foreman Never Clocks Out",
+     "file": "content/aethon/043-the-foreman-never-clocks-out.md",
+     "level": 23,
+     "written": true,
+     "boss": "The Foreman"
+    },
+    {
+     "id": "a044",
+     "number": 44,
+     "title": "The Widow's Watch",
+     "file": "content/aethon/044-the-widow-s-watch.md",
+     "level": 24,
+     "written": true,
+     "boss": "Echo of Joel"
+    },
+    {
+     "id": "a045",
+     "number": 45,
+     "title": "The Roads Senedra Walked",
+     "file": "content/aethon/045-the-roads-senedra-walked.md",
+     "level": 24,
+     "written": true,
+     "boss": "The Vanished Guide"
+    },
+    {
+     "id": "a046",
+     "number": 46,
+     "title": "The Room That Waited",
+     "file": "content/aethon/046-the-room-that-waited.md",
+     "level": 25,
+     "written": true,
+     "boss": "Hollow Eliz"
+    },
+    {
+     "id": "a047",
+     "number": 47,
+     "title": "The Boy Who Stopped Checking",
+     "file": "content/aethon/047-the-boy-who-stopped-checking.md",
+     "level": 25,
+     "written": true,
+     "boss": "Rustbound Zaki"
+    },
+    {
+     "id": "a048",
+     "number": 48,
+     "title": "The Storm That Never Broke",
+     "file": "content/aethon/048-the-storm-that-never-broke.md",
+     "level": 26,
+     "written": true,
+     "boss": "Mezstorm Unbound"
+    },
+    {
+     "id": "a049",
+     "number": 49,
+     "title": "What the Ember Remembers",
+     "file": "content/aethon/049-what-the-ember-remembers.md",
+     "level": 26,
+     "written": true,
+     "boss": "The Fading Familiar"
+    },
+    {
+     "id": "a050",
+     "number": 50,
+     "title": "What the Ledger Never Said",
+     "file": "content/aethon/050-what-the-ledger-never-said.md",
+     "level": 27,
+     "written": true,
+     "boss": "Echo of Aisyah"
+    },
+    {
+     "id": "a051",
+     "number": 51,
+     "title": "The Version That Stopped Pretending",
+     "file": "content/aethon/051-the-version-that-stopped-pretending.md",
+     "level": 27,
+     "written": true,
+     "boss": "The Tired Version"
+    },
+    {
+     "id": "a052",
+     "number": 52,
+     "title": "Tomorrow",
+     "file": "content/aethon/052-tomorrow.md",
+     "level": 28,
+     "written": true
+    }
+   ]
   }
  ]
 }
