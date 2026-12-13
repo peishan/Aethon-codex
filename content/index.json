@@ -96,6 +96,178 @@
      "written": true
     }
    ]
+  },
+  {
+   "id": "aethon-2",
+   "title": "Book 2 \u2014 The Gathering",
+   "chapters": [
+    {
+     "id": "a012",
+     "number": 12,
+     "title": "The Man Who Promised",
+     "file": "content/aethon/012-the-man-who-promised.md",
+     "level": 6,
+     "written": true
+    },
+    {
+     "id": "a013",
+     "number": 13,
+     "title": "The Fragment of Us",
+     "file": "content/aethon/013-the-fragment-of-us.md",
+     "level": 6,
+     "written": true
+    },
+    {
+     "id": "a014",
+     "number": 14,
+     "title": "The Shield I Didn't Expect",
+     "file": "content/aethon/014-the-shield-i-didn-t-expect.md",
+     "level": 7,
+     "written": true,
+     "join": [
+      "joel"
+     ]
+    },
+    {
+     "id": "a015",
+     "number": 15,
+     "title": "The Days We Didn't Count",
+     "file": "content/aethon/015-the-days-we-didn-t-count.md",
+     "level": 7,
+     "written": true
+    },
+    {
+     "id": "a016",
+     "number": 16,
+     "title": "The SisterBlade Returns",
+     "file": "content/aethon/016-the-sisterblade-returns.md",
+     "level": 8,
+     "written": true,
+     "join": [
+      "aisyah"
+     ]
+    },
+    {
+     "id": "a017",
+     "number": 17,
+     "title": "A Life That Refused to Break",
+     "file": "content/aethon/017-a-life-that-refused-to-break.md",
+     "level": 8,
+     "written": true
+    },
+    {
+     "id": "a018",
+     "number": 18,
+     "title": "The Whispering Woods",
+     "file": "content/aethon/018-the-whispering-woods.md",
+     "level": 9,
+     "written": true
+    },
+    {
+     "id": "a019",
+     "number": 19,
+     "title": "The Healer's Touch",
+     "file": "content/aethon/019-the-healer-s-touch.md",
+     "level": 9,
+     "written": true,
+     "boss": "Goblin King Grolthar",
+     "join": [
+      "eliz"
+     ]
+    },
+    {
+     "id": "a020",
+     "number": 20,
+     "title": "The Healer's Memories",
+     "file": "content/aethon/020-the-healer-s-memories.md",
+     "level": 10,
+     "written": true
+    },
+    {
+     "id": "a021",
+     "number": 21,
+     "title": "Memories Misplaced",
+     "file": "content/aethon/021-memories-misplaced.md",
+     "level": 10,
+     "written": true
+    },
+    {
+     "id": "a022",
+     "number": 22,
+     "title": "The Lost Storm",
+     "file": "content/aethon/022-the-lost-storm.md",
+     "level": 11,
+     "written": true,
+     "join": [
+      "mezstorm"
+     ]
+    },
+    {
+     "id": "a023",
+     "number": 23,
+     "title": "The Cursed Catacombs",
+     "file": "content/aethon/023-the-cursed-catacombs.md",
+     "level": 11,
+     "written": true
+    },
+    {
+     "id": "a024",
+     "number": 24,
+     "title": "The Bone Tyrant Who Would Not Stay Dead",
+     "file": "content/aethon/024-the-bone-tyrant-who-would-not-stay-dead.md",
+     "level": 12,
+     "written": true,
+     "boss": "Bone Tyrant"
+    },
+    {
+     "id": "a025",
+     "number": 25,
+     "title": "The Frost Queen Who Never Moved",
+     "file": "content/aethon/025-the-frost-queen-who-never-moved.md",
+     "level": 13,
+     "written": true,
+     "boss": "Frost Queen"
+    },
+    {
+     "id": "a026",
+     "number": 26,
+     "title": "The Abyss That Remembered Nothing",
+     "file": "content/aethon/026-the-abyss-that-remembered-nothing.md",
+     "level": 14,
+     "written": true,
+     "boss": "Abyssal Leviathan"
+    },
+    {
+     "id": "a027",
+     "number": 27,
+     "title": "Starlight Ascension",
+     "file": "content/aethon/027-starlight-ascension.md",
+     "level": 15,
+     "written": true,
+     "boss": "Starlord"
+    },
+    {
+     "id": "a028",
+     "number": 28,
+     "title": "Planar Convergence",
+     "file": "content/aethon/028-planar-convergence.md",
+     "level": 16,
+     "written": true,
+     "boss": "The Planarch",
+     "join": [
+      "senedra",
+      "zaki"
+     ]
+    },
+    {
+     "id": "a029",
+     "number": 29,
+     "title": "The Long Way to You",
+     "file": "content/aethon/029-the-long-way-to-you.md",
+     "level": 16,
+     "written": true
+    }
+   ]
   }
  ]
 }
