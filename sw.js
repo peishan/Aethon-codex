@@ -2,7 +2,7 @@
 // Bump CACHE_VERSION whenever code, styles or chapter text change so players get the new files.
 // SHELL is the code needed to start offline; it is checked against the files on disk by tests/check-project.js.
 // Chapters and art are cached the first time they are opened.
-const CACHE_VERSION = 'aethon-codex-v14-8';
+const CACHE_VERSION = 'aethon-codex-v14-9';
 const SHELL = [
   './',
   'index.html',
@@ -32,7 +32,15 @@ const SHELL = [
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE_VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(CACHE_VERSION).then(async (c) => {
+    await c.addAll(SHELL);
+    // every chapter is a small text file, so keep them all for offline reading (best effort, never blocks install)
+    try {
+      const idx = await (await fetch('content/index.json')).json();
+      const files = idx.books.flatMap((b) => b.chapters.map((ch) => ch.file));
+      await Promise.all(files.map((f) => c.add(f).catch(() => {})));
+    } catch (e) { /* offline install of chapters is optional */ }
+  }).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {

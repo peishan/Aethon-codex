@@ -2,6 +2,7 @@
   "name": "The Aethon Codex",
   "short_name": "Aethon Codex",
   "description": "A text-first story RPG: read, choose, fight, grow.",
+  "id": "./",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
