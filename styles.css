@@ -171,3 +171,49 @@ body.in-story #app { max-width: 34rem; padding-left: 0; padding-right: 0; paddin
 @media (prefers-reduced-motion: reduce) { .vn-box { animation: none; } }
 .sys-buttons .btn { background: #1d3c68; border-color: #4a83c9; }
 .sys-popup.error .sys-buttons .btn { background: #5c1f1c; border-color: #d0524a; }
+
+/* hunt (v2 style) */
+.zones { display: grid; gap: 14px; }
+.zone-card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.zone-card.locked { opacity: .7; }
+.zone-banner { position: relative; height: 130px; background: #000; }
+.zone-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.zone-card.locked .zone-img { filter: grayscale(.8) brightness(.6); }
+.zone-shade { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(15,14,23,0) 30%, rgba(26,25,37,.95)); }
+.zone-title { position: absolute; left: 14px; right: 14px; bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.zone-title strong { font-family: Cinzel, Georgia, serif; font-size: 1.1rem; }
+.zone-lock { position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,.6); padding: 4px 10px; border-radius: 8px; font-size: .75rem; }
+.zone-body { padding: 4px 14px 14px; }
+.zone-body p { margin: 4px 0 10px; color: var(--dim); font-size: .9rem; }
+.zone-foes { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.foe { font-size: .72rem; padding: 3px 9px; border-radius: 999px; background: var(--hover); border: 1px solid var(--line); }
+.btn.wide { width: 100%; }
+.btn.rest { background: #059669; border-color: #10b981; }
+.btn.rest:hover:not(:disabled) { background: #047857; }
+.btn.gold { background: #b45309; border-color: var(--gold); min-width: 70px; }
+.camp { display: grid; gap: 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 14px; }
+.shop-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+.shop-name { font-weight: 600; }
+.chip.own { background: var(--hover); color: var(--dim); font-weight: 600; }
+
+/* party (v2 style) */
+.party-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 4px 0 18px; }
+.slot { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: .68rem; color: var(--dim); }
+.slot-img { width: 56px; height: 56px; border-radius: 50%; }
+.slot-img { object-fit: cover; border: 2px solid var(--accent); }
+.slot.empty { opacity: .5; }
+.party-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 12px; }
+.hero { position: relative; display: flex; flex-direction: column; gap: 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 14px 12px 12px; text-align: center; }
+.hero.on { border-color: var(--accent); box-shadow: 0 0 14px #7c3aed33; }
+.hero-badge { position: absolute; top: 8px; left: 8px; font-size: .58rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: #065f46; color: #6ee7b7; }
+.hero-face { width: 86px; height: 86px; margin: 4px auto 0; border-radius: 50%; overflow: hidden; border: 2px solid var(--accent); background: var(--hover); }
+.hero-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hero h3 { margin: 2px 0 0; color: var(--ink); font-size: 1rem; }
+.hero-tags { display: flex; gap: 6px; justify-content: center; }
+.hero .hud-row { grid-template-columns: 22px 1fr 54px; text-align: left; }
+.stat-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 2px; font-size: .68rem; }
+.stat-chips span { background: var(--hover); border-radius: 8px; padding: 3px 6px; } .stat-chips b { color: var(--dim); font-weight: 600; }
+.hero-skills { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
+.hero-skills span { font-size: .64rem; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--accent); color: var(--accent-light); }
+.hero .btn { margin-top: auto; font-size: .8rem; padding: 8px 10px; }
+.slot-plus { display: flex; align-items: center; justify-content: center; border: 2px dashed var(--line); font-size: 1.3rem; }

@@ -16,16 +16,21 @@ export function renderParty(app) {
   return [
     h('h2', {}, 'Party'),
     h('p', { class: 'muted' }, `Level ${lvl}. Choose up to ${MAX_ACTIVE} to take into battle (${state.active.length}/${MAX_ACTIVE}).`),
-    h('div', { class: 'cards' }, state.party.map((m) => {
+    h('div', { class: 'party-strip' }, Array.from({ length: MAX_ACTIVE }, (_, k) => {
+      const id = state.active[k], c = id && CHARACTERS[id];
+      return h('div', { class: 'slot' + (c ? '' : ' empty') }, c ? art(c.portrait, c.name, 'slot-img') : h('div', { class: 'slot-img slot-plus' }, '+'), h('span', {}, c ? c.name : 'Empty'));
+    })),
+    h('div', { class: 'party-grid' }, state.party.map((m) => {
       const c = CHARACTERS[m.id], st = statsAt(m.id, lvl), on = state.active.includes(m.id);
-      return h('section', { class: 'card' + (on ? ' on' : '') },
-        art(c.portrait, `${c.name} portrait`, 'portrait'),
-        h('h3', {}, `${c.icon} ${c.name}`), h('div', { class: 'muted' }, c.role),
-        h('div', { class: 'muted' }, `HP ${m.hp}/${st.hp}`), meter('hp', m.hp, st.hp),
-        h('div', { class: 'muted' }, `MP ${m.mp}/${st.mp}`), meter('mp', m.mp, st.mp),
-        h('dl', { class: 'stats' }, ['atk', 'def', 'mag', 'spd'].map((k) => h('div', {}, h('dt', {}, k.toUpperCase()), h('dd', {}, st[k])))),
-        h('p', { class: 'muted' }, c.skills.map((s) => SKILLS[s].name).join(' · ')),
-        h('button', { class: 'btn quiet', disabled: m.id === 'san', onclick: () => toggle(m.id) }, m.id === 'san' ? 'Always in the party' : on ? 'Remove from battle party' : 'Add to battle party'));
+      return h('section', { class: 'hero' + (on ? ' on' : '') },
+        on ? h('span', { class: 'hero-badge' }, 'In battle party') : null,
+        h('div', { class: 'hero-face' }, art(c.portrait, `${c.name} portrait`, 'hero-img')),
+        h('h3', {}, c.name), h('div', { class: 'hero-tags' }, h('span', { class: 'chip role' }, c.role), h('span', { class: 'chip lv' }, `Lv.${lvl}`)),
+        h('div', { class: 'hud-row' }, h('span', { class: 'hud-lbl' }, 'HP'), h('div', { class: 'hud-bar' }, meter('hp', m.hp, st.hp)), h('span', { class: 'hud-num' }, `${m.hp}/${st.hp}`)),
+        h('div', { class: 'hud-row' }, h('span', { class: 'hud-lbl' }, 'MP'), h('div', { class: 'hud-bar' }, meter('mp', m.mp, st.mp)), h('span', { class: 'hud-num' }, `${m.mp}/${st.mp}`)),
+        h('div', { class: 'stat-chips' }, ['atk', 'def', 'mag', 'spd'].map((k) => h('span', {}, h('b', {}, k.toUpperCase()), ' ' + st[k]))),
+        h('div', { class: 'hero-skills' }, c.skills.map((sk) => h('span', { title: SKILLS[sk].text }, SKILLS[sk].name))),
+        h('button', { class: 'btn quiet wide', disabled: m.id === 'san', onclick: () => toggle(m.id) }, m.id === 'san' ? 'Always in the party' : on ? 'Remove from party' : 'Add to party'));
     })),
     h('h3', {}, 'Items'),
     h('p', { class: 'muted' }, Object.entries(state.inventory).filter(([, n]) => n > 0).map(([id, n]) => `${ITEMS[id].name} ×${n}`).join(', ') || 'None')
