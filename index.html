@@ -4,24 +4,25 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Aethon Codex</title>
-<meta name="theme-color" content="#14110d">
+<meta name="theme-color" content="#0f0e17">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="assets/icons/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="bar" id="bar" hidden>
-  <div class="brand">The Aethon Codex</div>
-  <nav>
-    <button data-view="status">Status</button>
-    <button data-view="quests">Quests</button>
-    <button data-view="hunt">Hunt</button>
-    <button data-view="party">Party</button>
-    <button data-view="menu">Menu</button>
-  </nav>
-</header>
+<header class="hud" id="hud" hidden></header>
 <main id="app" tabindex="-1"></main>
+<nav class="tabs" id="tabs" aria-label="Main" hidden>
+  <button data-view="status"><span class="ic" aria-hidden="true">🏠</span><span>Home</span></button>
+  <button data-view="quests"><span class="ic" aria-hidden="true">📜</span><span>Quests</span></button>
+  <button data-view="hunt"><span class="ic" aria-hidden="true">⚔️</span><span>Hunt</span></button>
+  <button data-view="party"><span class="ic" aria-hidden="true">👥</span><span>Party</span></button>
+  <button data-view="menu"><span class="ic" aria-hidden="true">⚙️</span><span>Menu</span></button>
+</nav>
 <div id="toast" role="status" aria-live="polite"></div>
 <noscript>The Aethon Codex needs JavaScript.</noscript>
 <script type="module" src="src/main.js"></script>

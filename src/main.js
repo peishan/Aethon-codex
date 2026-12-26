@@ -11,10 +11,12 @@ import { renderHunt } from './ui/hunt.js';
 import { renderParty } from './ui/party.js';
 import { renderMenu } from './ui/menu.js';
 import { renderReader, applyReadingSize, questResultView } from './ui/reader.js';
+import { renderHud } from './ui/hud.js';
 import { renderBattle, beginBattle } from './ui/battle.js';
 
 const root = document.getElementById('app');
-const bar = document.getElementById('bar');
+const hud = document.getElementById('hud');
+const tabs = document.getElementById('tabs');
 
 const app = {
   state: null, chapters: [], renderToken: 0, view: 'title', battle: null, readEntry: null, replay: false, result: null,
@@ -27,8 +29,10 @@ const app = {
   },
   go(view) {
     app.view = view;
-    bar.hidden = view === 'title';
-    for (const b of bar.querySelectorAll('button')) {
+    hud.hidden = tabs.hidden = view === 'title';
+    document.body.classList.toggle('in-game', view !== 'title');
+    document.body.classList.toggle('in-story', view === 'read');
+    for (const b of tabs.querySelectorAll('button')) {
       if (b.dataset.view === view || (view === 'read' && b.dataset.view === 'quests') || (view === 'battle' && b.dataset.view === 'hunt')) b.setAttribute('aria-current', 'page');
       else b.removeAttribute('aria-current');
     }
@@ -52,6 +56,7 @@ const app = {
     } catch (e) { nodes = [h('p', {}, 'Something went wrong loading this screen: ' + e.message)]; console.error(e); }
     if (token !== app.renderToken) return; // a newer render started while this one was loading
     root.replaceChildren(...(nodes || []).filter(Boolean));
+    renderHud(app, hud);
   },
   startQuest(entry) { app.state.reading = { id: entry.id }; app.persist(true); app.read(entry, false); },
   read(entry, replay) { app.readEntry = entry; app.replay = replay; app.go('read'); },
@@ -59,11 +64,11 @@ const app = {
   startHunt(zone) { beginBattle(app, { kind: 'hunt', zone, enemies: zoneEncounter(zone, level(app.state), makeRng()) }); },
   showQuestResult(entry, r) { app.result = { entry, r }; app.go('result'); }
 };
-bar.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && app.state) app.go(b.dataset.view); });
+tabs.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && app.state) app.go(b.dataset.view); });
 
 function renderTitle() {
   const saved = load();
-  return [h('section', { class: 'title' },
+  return [h('section', { class: 'title', style: 'background-image:linear-gradient(rgba(15,14,23,.55),#0f0e17 85%),url(assets/maps/starting-lands.jpg)' },
     h('h1', {}, 'The Aethon Codex'), h('p', {}, 'Books 1–6'),
     h('div', { class: 'stack' },
       saved ? h('button', { class: 'btn', onclick: () => enter(saved) }, 'Continue') : null,

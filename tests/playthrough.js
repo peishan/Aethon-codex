@@ -29,16 +29,22 @@ const noOverflow = async (where) => expect(await page.evaluate(() => document.do
 
 // story popups: choose a wrong option first when one exists (the Codex must reject it), then the right one
 async function answerPopups() {
-  while (await page.locator('.sys-incoming').count()) {
-    await page.locator('.sys-incoming').click();
-    const wrong = page.locator('.sys-popup .btn', { hasText: /^(LATER|DECLINE|WITHDRAW)$/ });
-    if (await wrong.count()) {
-      await wrong.first().click();
-      await page.locator('.sys-popup.error').waitFor();
-      await page.getByRole('button', { name: 'Try again' }).click();
+  // play the chapter beat by beat; at each system popup choose a wrong option first when one exists
+  for (let n = 0; n < 400; n++) {
+    if (await page.locator('.sys-popup').count()) {
+      const wrong = page.locator('.sys-popup .btn', { hasText: /^(LATER|DECLINE|WITHDRAW)$/ });
+      if (await wrong.count()) {
+        await wrong.first().click();
+        await page.locator('.sys-popup.error').waitFor();
+        await page.getByRole('button', { name: 'Try again' }).click();
+      }
+      await page.locator('.sys-popup .btn').first().click();
+      if (await page.locator('.sys-overlay .btn', { hasText: 'Continue' }).count()) await page.locator('.sys-overlay .btn').click();
+      continue;
     }
-    await page.locator('.sys-popup .btn').first().click();
-    if (await page.locator('.sys-overlay .btn', { hasText: 'Continue' }).count()) await page.locator('.sys-overlay .btn').click();
+    const next = page.getByRole('button', { name: 'Next ▸' });
+    if (await next.count() && await next.isEnabled()) { await next.click(); continue; }
+    break;
   }
 }
 
@@ -52,9 +58,10 @@ try {
   // chapter 1: read, complete, Soel joins
   await page.getByRole('button', { name: 'Begin quest' }).click();
   await page.getByRole('heading', { name: 'The Summoning' }).waitFor();
-  const fontPx = await page.locator('.prose p').first().evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+  const fontPx = await page.locator('.vn-text').first().evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
   expect(fontPx >= 16, `prose font size ${fontPx}px, want >= 16`);
-  expect(await page.locator('.say').count() > 0, 'dialogue lines render');
+  await page.getByRole('button', { name: 'Next ▸' }).click();
+  expect(await page.locator('.vn-box').count() === 1, 'one story beat is shown at a time');
   await noOverflow('reader');
   await answerPopups();
   await page.getByRole('button', { name: 'Complete quest' }).click();
@@ -107,6 +114,7 @@ try {
   await page.getByRole('button', { name: /Chapter 1: The Summoning/ }).click();
   await page.getByRole('heading', { name: 'The Summoning' }).waitFor();
   const before = (await st()).xp;
+  await answerPopups();
   await page.getByRole('button', { name: 'Back to quests' }).click();
   expect((await st()).xp === before, 'replaying a chapter gives no rewards');
 

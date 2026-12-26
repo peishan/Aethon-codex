@@ -4,6 +4,7 @@ import { loadChapter } from '../content.js';
 import { portraitFor } from '../data/characters.js';
 import { completeQuest } from '../engine/quests.js';
 import { CHARACTERS } from '../data/characters.js';
+import { ZONES, bossArtKey } from '../data/enemies.js';
 
 const sizes = [1, 1.1, 1.2, 1.35, 1.5, 1.7];
 let sizeIdx = Math.max(0, Math.min(sizes.length - 1, Number(localStorage.getItem('aethon_read_size')) || 2));
@@ -12,54 +13,69 @@ export function applyReadingSize() {
   localStorage.setItem('aethon_read_size', sizeIdx);
 }
 
+// The chapter plays as a visual novel: one beat at a time over scene art, with a portrait box for speech,
+// a plain box for narration, a system panel for the Codex and a popup for its questions.
+function backdropFor(entry) {
+  const zone = ZONES.filter((z) => entry.level >= z.min && entry.level <= z.max).at(-1) || ZONES[0];
+  return zone.art;
+}
+
 // replay=true: a finished chapter opened from the quest list, with no rewards.
 export async function renderReader(app, entry, replay) {
   const ch = await loadChapter(entry);
-  const { state } = app;
-  const prose = h('div', { class: 'prose' });
-  const gates = []; // system popups; everything after a popup stays hidden until it is answered
-  for (const b of ch.blocks) {
-    if (b.type === 'choice') { gates.push({ block: b, at: prose.children.length }); continue; }
-    if (b.type === 'prose') prose.append(h('p', { html: inline(b.text) }));
-    else if (b.type === 'quote') prose.append(h('blockquote', { html: inline(b.text) }));
-    else if (b.type === 'codex') prose.append(h('div', { class: 'codex' }, b.text));
-    else if (b.type === 'say') {
-      const pic = portraitFor(b.speaker);
-      prose.append(h('div', { class: 'say' },
-        pic ? art(pic, '', 'say-face') : null,
-        h('div', {}, h('div', { class: 'say-name' }, b.speaker), h('p', { html: inline(b.text) }))));
-    }
-  }
-  const footer = h('div', { class: 'choices' });
-  const items = [...prose.children];
-  let step = 0; // number of popups answered
-  const reveal = () => {
-    const limit = step < gates.length ? gates[step].at : items.length;
-    items.forEach((el, i) => { el.hidden = i >= limit; });
-    footer.hidden = step < gates.length;
-    if (step >= gates.length) return;
-    // the popup waits until the reader gets here: tap the incoming-message bar to open it
-    const bar = h('button', { class: 'sys-incoming', onclick: () => {
-      bar.remove();
-      askChoice(gates[step].block, () => { step++; reveal(); });
-    } }, '◆ System message incoming · tap to open');
-    prose.insertBefore(bar, items[limit] || null);
-    bar.scrollIntoView({ block: 'center', behavior: 'smooth' });
-  };
-  if (replay) footer.append(h('button', { onclick: () => app.go('quests') }, 'Back to quests'));
-  else if (entry.boss) footer.append(h('button', { onclick: () => app.startBoss(entry) }, `Face ${entry.boss}`));
-  else footer.append(h('button', { onclick: () => finish(app, entry) }, 'Complete quest'));
+  const beats = ch.blocks;
+  const total = beats.length;
+  const zoneArt = backdropFor(entry);
+  const answered = new Set();
+  let i = 0;
 
-  setTimeout(reveal, 0);
-  return [
-    h('div', { class: 'reading-tools' },
-      h('button', { 'aria-label': 'Smaller text', onclick: () => { sizeIdx = Math.max(0, sizeIdx - 1); applyReadingSize(); } }, 'A−'),
-      h('button', { 'aria-label': 'Larger text', onclick: () => { sizeIdx = Math.min(sizes.length - 1, sizeIdx + 1); applyReadingSize(); } }, 'A+')),
-    h('header', { class: 'chapter-head' },
-      h('div', { class: 'kicker' }, `Chapter ${entry.number}` + (entry.written ? ' · Draft' : '')), h('h1', {}, ch.meta.title),
-      ch.meta.quote ? h('p', { class: 'quote' }, ch.meta.quote) : null),
-    prose, footer
-  ];
+  const img = h('img', { src: zoneArt, alt: '', onerror: (e) => { if (!e.target.dataset.fb) { e.target.dataset.fb = 1; e.target.src = zoneArt; } else e.target.style.visibility = 'hidden'; } });
+  const stage = h('div', { class: 'vn-stage' }, img, h('div', { class: 'vn-fade' }),
+    h('h1', { class: 'vn-chapter-label' }, `Chapter ${entry.number} · `, h('span', {}, ch.meta.title)));
+  const boxHost = h('div', { class: 'vn-dialogue-wrap' });
+  const nav = h('div', { class: 'vn-nav' });
+  const tools = h('div', { class: 'reading-tools' },
+    h('button', { 'aria-label': 'Smaller text', onclick: () => { sizeIdx = Math.max(0, sizeIdx - 1); applyReadingSize(); } }, 'A−'),
+    h('button', { 'aria-label': 'Larger text', onclick: () => { sizeIdx = Math.min(sizes.length - 1, sizeIdx + 1); applyReadingSize(); } }, 'A+'));
+
+  const finalButton = () => replay ? h('button', { class: 'vn-next-btn', onclick: () => app.go('quests') }, 'Back to quests')
+    : entry.boss ? h('button', { class: 'vn-next-btn boss', onclick: () => app.startBoss(entry) }, `Face ${entry.boss}`)
+    : h('button', { class: 'vn-next-btn', onclick: () => finish(app, entry) }, 'Complete quest');
+
+  const boxFor = (b) => {
+    if (b.type === 'say') {
+      const pic = portraitFor(b.speaker);
+      return h('div', { class: 'vn-box' }, pic ? h('div', { class: 'vn-portrait' }, art(pic, b.speaker)) : null,
+        h('div', { class: 'vn-body' }, h('div', { class: 'vn-speaker' }, b.speaker), h('div', { class: 'vn-text', html: inline(b.text) })));
+    }
+    if (b.type === 'codex') return h('div', { class: 'vn-box vn-system' }, h('div', { class: 'vn-body' },
+      h('div', { class: 'vn-speaker' }, '◆ SYSTEM'), h('div', { class: 'vn-text', html: inline(b.text) })));
+    if (b.type === 'choice') return h('div', { class: 'vn-box vn-system' }, h('div', { class: 'vn-body' },
+      h('div', { class: 'vn-speaker' }, '◆ SYSTEM'), h('div', { class: 'vn-text', html: inline(b.prompt) })));
+    if (b.type === 'quote') return h('div', { class: 'vn-box vn-narrator vn-quote' }, h('div', { class: 'vn-body' }, h('div', { class: 'vn-text', html: inline(b.text) })));
+    return h('div', { class: 'vn-box vn-narrator' }, h('div', { class: 'vn-body' },
+      h('div', { class: 'vn-speaker' }, 'Narrator'), h('div', { class: 'vn-text', html: inline(b.text) })));
+  };
+
+  const draw = () => {
+    const b = beats[i], last = i === total - 1;
+    const box = boxFor(b);
+    if (!last) { box.classList.add('tappable'); box.addEventListener('click', () => { if (b.type !== 'choice' || answered.has(i)) go(1); }); }
+    boxHost.replaceChildren(box);
+    const waiting = b.type === 'choice' && !answered.has(i);
+    nav.replaceChildren(
+      h('button', { class: 'vn-back', 'aria-label': 'Previous', disabled: i === 0, onclick: () => go(-1) }, '◂'),
+      h('span', { class: 'vn-progress' }, `${i + 1} / ${total}`),
+      last && !waiting ? finalButton() : h('button', { class: 'vn-next-btn', disabled: waiting, onclick: () => go(1) }, 'Next ▸'));
+    img.style.visibility = '';
+    if (entry.boss && last) img.src = `assets/bosses/${bossArtKey(entry.boss)}.jpg`;
+    else if (img.getAttribute('src') !== zoneArt) { img.dataset.fb = ''; img.src = zoneArt; }
+    if (waiting) askChoice(b, () => { answered.add(i); if (i < total - 1) go(1); else draw(); });
+  };
+  const go = (d) => { i = Math.max(0, Math.min(total - 1, i + d)); draw(); };
+  draw();
+
+  return [h('div', { class: 'vn-view' }, tools, stage, boxHost, nav)];
 }
 
 export function finish(app, entry) {
