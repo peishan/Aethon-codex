@@ -4,6 +4,7 @@ import { loadChapter } from '../content.js';
 import { portraitFor } from '../data/characters.js';
 import { completeQuest } from '../engine/quests.js';
 import { CHARACTERS } from '../data/characters.js';
+import { SCENE_ART } from '../data/scenes.js';
 import { ZONES, bossArtKey } from '../data/enemies.js';
 
 const sizes = [1, 1.1, 1.2, 1.35, 1.5, 1.7];
@@ -19,17 +20,18 @@ function backdropFor(entry) {
   const zone = ZONES.filter((z) => entry.level >= z.min && entry.level <= z.max).at(-1) || ZONES[0];
   return zone.art;
 }
+const sceneFor = (entry) => (SCENE_ART.has(entry.number) ? `assets/scenes/${entry.number}.jpg` : backdropFor(entry));
 
 // replay=true: a finished chapter opened from the quest list, with no rewards.
 export async function renderReader(app, entry, replay) {
   const ch = await loadChapter(entry);
   const beats = ch.blocks;
   const total = beats.length;
-  const zoneArt = backdropFor(entry);
+  const zoneArt = sceneFor(entry), mapArt = backdropFor(entry);
   const answered = new Set();
   let i = 0;
 
-  const img = h('img', { src: zoneArt, alt: '', onerror: (e) => { if (!e.target.dataset.fb) { e.target.dataset.fb = 1; e.target.src = zoneArt; } else e.target.style.visibility = 'hidden'; } });
+  const img = h('img', { src: zoneArt, alt: '', onerror: (e) => { if (!e.target.dataset.fb) { e.target.dataset.fb = 1; e.target.src = mapArt; } else e.target.style.visibility = 'hidden'; } });
   const stage = h('div', { class: 'vn-stage' }, img, h('div', { class: 'vn-fade' }),
     h('h1', { class: 'vn-chapter-label' }, `Chapter ${entry.number} · `, h('span', {}, ch.meta.title)));
   const boxHost = h('div', { class: 'vn-dialogue-wrap' });
