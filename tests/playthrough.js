@@ -77,7 +77,7 @@ try {
 
   // hunt with auto-battle until level 2
   for (let i = 0; i < 40 && (await st()).xp < 60; i++) {
-    await page.locator('.zone button:not(:disabled)').last().click();
+    await page.locator('.zone-card button:not(:disabled)').last().click();
     await page.getByRole('button', { name: 'Auto', exact: true }).click();
     await page.getByRole('button', { name: /Continue|Back to camp/ }).waitFor({ timeout: 30000 });
     if (i === 0) await noOverflow('battle');
@@ -108,7 +108,7 @@ try {
   // party and replay
   await page.getByRole('button', { name: 'Party', exact: true }).click();
   await page.getByRole('heading', { name: 'Party' }).waitFor();
-  expect(await page.locator('.card .portrait, .card h3').count() >= 2, 'party cards');
+  expect(await page.locator('.hero').count() >= 2, 'party cards');
   await noOverflow('party');
   await page.getByRole('button', { name: 'Quests', exact: true }).click();
   await page.getByRole('button', { name: /Chapter 1: The Summoning/ }).click();
