@@ -2,7 +2,7 @@
 // Bump CACHE_VERSION whenever code, styles or chapter text change so players get the new files.
 // SHELL is the code needed to start offline; it is checked against the files on disk by tests/check-project.js.
 // Chapters and art are cached the first time they are opened.
-const CACHE_VERSION = 'aethon-codex-v14-14';
+const CACHE_VERSION = 'aethon-codex-v14-15';
 const SHELL = [
   './',
   'index.html',
@@ -30,7 +30,9 @@ const SHELL = [
   'src/ui/reader.js',
   'src/ui/status.js',
   'assets/icons/icon-192.png',
-  'assets/icons/icon-512.png'
+  'assets/icons/icon-512.png',
+  'assets/icons/maskable-512.png',
+  'assets/icons/apple-touch-icon.png'
 ];
 
 self.addEventListener('install', (event) => {

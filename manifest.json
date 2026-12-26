@@ -1,7 +1,7 @@
 {
   "name": "The Aethon Codex",
   "short_name": "Aethon Codex",
-  "description": "A text-first story RPG: read, choose, fight, grow.",
+  "description": "A story RPG: read, answer the Codex, fight, grow.",
   "id": "./",
   "start_url": "./index.html",
   "scope": "./",
@@ -9,7 +9,28 @@
   "background_color": "#0f0e17",
   "theme_color": "#0f0e17",
   "icons": [
-    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "orientation": "portrait",
+  "categories": [
+    "games",
+    "entertainment"
   ]
 }
