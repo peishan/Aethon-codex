@@ -34,7 +34,7 @@ They cleared the woods. EXP +250. Gold +150. Woodland Token +5.
 
 Then the system spoke again.
 
-@codex SYSTEM MESSAGE — The disturbance source has been identified. GOBLIN KING GROLTHAR is waiting within the heart of the Whispering Woods. How will you proceed? OPTION 1: Build your strength. Level up, gather resources, prepare. OPTION 2: Confront the Goblin King now.
+@choice The disturbance source has been identified. GOBLIN KING GROLTHAR is waiting within the heart of the Whispering Woods. How will you proceed? | OPTION 1: Build your strength => Recommended, and logged. Level up, gather resources, prepare. San reads it, then overrides the recommendation. | OPTION 2: Confront the Goblin King now => Option 2 selected.
 
 San chose to confront the boss.
 

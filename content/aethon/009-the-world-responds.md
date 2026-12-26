@@ -24,7 +24,7 @@ The path opened. The air changed. The world acknowledged us. Not with words. Wit
 
 @say San | “So this is how the world responds. Not with answers...”
 
-@codex SYSTEM NOTIFICATION — Environmental resonance confirmed. Party presence registered. New system function unlocked: [ WORLD MAP – PROXIMITY ]. Open map? [ OPEN MAP ] [ LATER ]
+@choice Environmental resonance confirmed. Party presence registered. New system function unlocked: [WORLD MAP – PROXIMITY]. Open map? | OPEN MAP => Map opened. Areas around you appear, drawn in thin blue light. | LATER => Map saved to your Codex. It opens by itself the moment you reach for it.
 
 @say San | “A map... of the areas around us? It wasn't there before.”
 

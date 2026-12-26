@@ -18,7 +18,7 @@ I stood at the edge of the grass and looked at a road I did not know, in a world
 
 He was already ahead of me, tail up, picking his way over the old stones as if he had walked them before.
 
-@codex SYSTEM MESSAGE — New area data synchronised. Fragments of memory may be triggered. Proceed with exploration? [ YES ] [ LATER ]
+@choice New area data synchronised. Fragments of memory may be triggered. Proceed with exploration? | YES | LATER ! | error: ERROR — Exploration is already in progress. The Codex does not accept LATER here. Please answer YES.
 
 That word again. *Memory.* I had not lost anything that I could name. So why did the system speak as if I had?
 

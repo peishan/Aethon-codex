@@ -24,7 +24,9 @@ I heard it, and I let it sit, the way you let a strange note sit in a song. *Rem
 
 @say San | “Look at how much is still here. Still standing.”
 
-@codex SYSTEM MESSAGE — Area scan complete. New data points recorded: 1,248. Landmarks detected: 17. Echo traces detected: 3. [ OBSERVE ] to continue scanning. [ SAVE DATA ]
+@codex SYSTEM MESSAGE — Area scan complete. New data points recorded: 1,248. Landmarks detected: 17. Echo traces detected: 3.
+
+@choice Continue scanning? | OBSERVE => Scanning continues. Seventeen landmarks, three echoes. San writes them all down. | SAVE DATA => Data saved. San tucks the notebook away and keeps the rest for later.
 
 We were not in a rush any more. We were seeing. And sometimes that is enough.
 

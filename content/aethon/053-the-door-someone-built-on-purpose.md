@@ -42,7 +42,9 @@ Eight signatures, laid out in a row like pieces on a board. Signature 01, Realit
 
 @codex BOSS RULES: THE BLUEPRINT — They are not here to be killed. They are here to be installed. FINAL PHASE: THE PERFECT PLAN. Their own strengths, turned against them. Bond interference exceeds projected parameters.
 
-@codex DAYBREAK ARRAY — Reality Bender, READY. Line Holder, READY. Trade Mind, READY. Life Binder, READY. Storm Conduit, READY. Pathfinder, READY. Blade of the Plan, READY. Unknown Anchor, READY. COMMENCE ASSEMBLY?
+@codex DAYBREAK ARRAY — Reality Bender, READY. Line Holder, READY. Trade Mind, READY. Life Binder, READY. Storm Conduit, READY. Pathfinder, READY. Blade of the Plan, READY. Unknown Anchor, READY.
+
+@choice COMMENCE ASSEMBLY? | YES => INPUT NOT REQUIRED. Assembly begins. | NO => INPUT NOT REQUIRED. Assembly begins. San says no anyway.
 
 @say San | “No.”
 

@@ -22,7 +22,7 @@ We reached a broken plaza covered in vines and light. In the centre, a stone mon
 
 @say San | “Or understand it first?”
 
-@codex SYSTEM MESSAGE — You have discovered an Ancient Marker. Analysis requires interaction or observation. Proceed with: [ TOUCH ] [ OBSERVE ]
+@choice You have discovered an Ancient Marker. Analysis requires interaction or observation. Proceed with: | OBSERVE => Observation chosen. The runes keep moving, slowly, as if pleased to be read before they are touched. | TOUCH => Touch registered. The marker flares, then dims. Analysis incomplete. Observation recommended. San steps back and watches instead.
 
 Soel watched. Then he looked at me. As if asking: *will you choose?*
 

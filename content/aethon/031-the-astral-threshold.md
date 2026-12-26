@@ -38,7 +38,7 @@ Soel sat beside him in the silence, purring. And Mezstorm, for a while, simply h
 
 In the silence, you hear Brunei. You hear the rain. You hear a mother cat under a porch. You hear Soel, purring. You hear the sound of a family, scattered across worlds, finding its way back to itself.
 
-@codex IDENTITY CORRECTION — Restore original physical configuration? [ YES ] [ NO ] [ DEFER ]
+@choice IDENTITY CORRECTION. Restore original physical configuration? | YES => Mezstorm answers for himself: not yet. Selection recorded as DEFER. | NO => Mezstorm answers for himself: not yet. Selection recorded as DEFER. | DEFER => Selection recorded: DEFER. “I spent too long letting fear decide things for me. This one can wait until I know what I want.”
 
 Mezstorm selected DEFER.
 

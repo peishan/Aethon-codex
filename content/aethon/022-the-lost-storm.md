@@ -26,7 +26,7 @@ Eliz was silent. Joel watched the two of them standing like strangers at either 
 
 @say Mezstorm | “I don't remember everything either. But... I trust this feeling. I want to know who I was. Who we were.”
 
-@codex SYSTEM PROMPT — A companion's presence can unlock what memory cannot reach alone. Accept Mezstorm as your companion? [ ACCEPT ] [ DECLINE ]
+@choice A companion's presence can unlock what memory cannot reach alone. Accept Mezstorm as your companion? | ACCEPT | DECLINE ! | error: ERROR — Mezstorm's bond is already BUILDING. DECLINE is not available. Please answer ACCEPT.
 
 @codex PROFILE — Mezstorm, the Tempest Mage. Role: burst damage / control. Weapons: twin daggers and staff. Affinity: lightning, wind. Bond status: BUILDING. Memory status: PARTIALLY WIPED. “I may have lost the past, but I will shape the storm to protect the future I choose.”
 

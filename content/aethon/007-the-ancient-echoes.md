@@ -24,7 +24,7 @@ Soel sat still, as though listening to a language older than speech. And I felt 
 
 @say San | “I can feel images... fragments... voices.”
 
-@codex SYSTEM MESSAGE — Memory resonance detected. Data fragments incoming. Warning: incomplete memories may be misleading. Proceed with caution? [ PROCEED ] [ WITHDRAW ]
+@choice Memory resonance detected. Data fragments incoming. Warning: incomplete memories may be misleading. Proceed with caution? | PROCEED | WITHDRAW ! | error: ERROR — Withdrawal is unavailable. The resonance has already begun. Please select PROCEED.
 
 @say San | “If we want answers, we have to be brave. Let's proceed.”
 

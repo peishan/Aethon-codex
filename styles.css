@@ -97,3 +97,22 @@ h2 { margin: 6px 0 14px; } h3 { margin: 22px 0 8px; color: var(--gold); font-siz
 .say-face { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; flex: none; border: 1px solid var(--line); }
 .say-name { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); margin-bottom: 2px; }
 .say p { margin: 0; }
+
+/* system popups (story choices) */
+.sys-overlay { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 16px;
+  background: rgba(5, 8, 16, .72); }
+.sys-popup { width: min(460px, 100%); padding: 18px 18px 16px; border: 1px solid #4a83c9; border-radius: 10px; background: #0d1626;
+  box-shadow: 0 0 26px rgba(74, 131, 201, .35); color: #dbe8fb; animation: sys-in .18s ease-out; }
+.sys-popup.error { border-color: #d0524a; box-shadow: 0 0 26px rgba(208, 82, 74, .35); background: #1a0f12; color: #fbdcd9; }
+.sys-title { font-size: .78rem; letter-spacing: .14em; color: #7fb2f0; margin-bottom: 8px; }
+.sys-popup.error .sys-title { color: #ff8a80; }
+.sys-popup p { margin: 0 0 14px; font-size: 1.05rem; line-height: 1.5; }
+.sys-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+.sys-buttons .btn { flex: 1 1 120px; }
+@keyframes sys-in { from { transform: scale(.96); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .sys-popup { animation: none; } }
+[hidden] { display: none !important; }
+.sys-incoming { display: block; width: 100%; margin: 1.2em 0; padding: 12px 14px; border: 1px solid #4a83c9; border-radius: 8px;
+  background: #0d1626; color: #9cc6f5; font: inherit; font-size: .9rem; letter-spacing: .06em; cursor: pointer; animation: sys-pulse 1.8s ease-in-out infinite; }
+@keyframes sys-pulse { 50% { box-shadow: 0 0 14px rgba(74, 131, 201, .6); } }
+@media (prefers-reduced-motion: reduce) { .sys-incoming { animation: none; } }

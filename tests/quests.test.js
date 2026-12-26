@@ -118,3 +118,12 @@ two lines.
   assert.throws(() => parseChapter('---\nid: a\ntitle: x\n---\n@say no bar'), /Speaker/);
   assert.equal(inline('<b>*hi* **there**</b>'), '&lt;b&gt;<em>hi</em> <strong>there</strong>&lt;/b&gt;');
 });
+
+test('@choice parses right, wrong and free options', () => {
+  const ch = parseChapter('---\nid: x\ntitle: T\n---\n@choice Accept? | ACCEPT | DECLINE ! | error: No.\n\n@choice Pick | A => one | B => two');
+  assert.equal(ch.blocks[0].type, 'choice');
+  assert.deepEqual(ch.blocks[0].options.map((o) => [o.label, o.wrong]), [['ACCEPT', false], ['DECLINE', true]]);
+  assert.equal(ch.blocks[0].error, 'No.');
+  assert.equal(ch.blocks[1].options[1].reply, 'two');
+  assert.throws(() => parseChapter('---\nid: x\ntitle: T\n---\n@choice Q | A !| B !'), /at least two|right option/);
+});

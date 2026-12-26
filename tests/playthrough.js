@@ -27,6 +27,21 @@ page.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resourc
 const st = () => page.evaluate(() => JSON.parse(JSON.stringify(window.__aethon.state)));
 const noOverflow = async (where) => expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `no horizontal overflow on ${where} at 420px`);
 
+// story popups: choose a wrong option first when one exists (the Codex must reject it), then the right one
+async function answerPopups() {
+  while (await page.locator('.sys-incoming').count()) {
+    await page.locator('.sys-incoming').click();
+    const wrong = page.locator('.sys-popup .btn', { hasText: /^(LATER|DECLINE|WITHDRAW)$/ });
+    if (await wrong.count()) {
+      await wrong.first().click();
+      await page.locator('.sys-popup.error').waitFor();
+      await page.getByRole('button', { name: 'Try again' }).click();
+    }
+    await page.locator('.sys-popup .btn').first().click();
+    if (await page.locator('.sys-overlay .btn', { hasText: 'Continue' }).count()) await page.locator('.sys-overlay .btn').click();
+  }
+}
+
 try {
   await page.goto(base);
   await page.getByRole('button', { name: 'New Game' }).click();
@@ -41,6 +56,7 @@ try {
   expect(fontPx >= 16, `prose font size ${fontPx}px, want >= 16`);
   expect(await page.locator('.say').count() > 0, 'dialogue lines render');
   await noOverflow('reader');
+  await answerPopups();
   await page.getByRole('button', { name: 'Complete quest' }).click();
   await page.getByRole('heading', { name: 'Quest complete' }).waitFor();
   expect(await page.getByText('Soel has joined your party').count() === 1, 'Soel joins');
@@ -75,6 +91,7 @@ try {
   // chapter 2 is now available
   await page.getByRole('button', { name: 'Begin', exact: true }).first().click();
   await page.getByRole('heading', { name: 'The Arrival' }).waitFor();
+  await answerPopups();
   await page.getByRole('button', { name: 'Complete quest' }).click();
   await page.getByRole('heading', { name: 'Quest complete' }).waitFor();
   await page.getByRole('button', { name: 'Continue' }).click();

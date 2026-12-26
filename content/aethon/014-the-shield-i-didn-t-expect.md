@@ -26,7 +26,7 @@ He slipped the shield from his arm and put it in her hands. A star on a field of
 
 @say Joel | “Because it's always been you.”
 
-@codex SYSTEM MESSAGE — A potential bond has been detected. Accept Joel of Brunei as your Partner? [ ACCEPT ] [ DECLINE ] (This choice may affect future events.)
+@choice A potential bond has been detected. Accept Joel of Brunei as your Partner? (This choice may affect future events.) | ACCEPT | DECLINE ! | error: ERROR — Response not recognised. The Codex cannot register DECLINE for this bond. Please answer ACCEPT.
 
 @say San | “Partner... not just an ally. Not just a friend.”
 
