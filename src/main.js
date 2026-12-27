@@ -70,7 +70,7 @@ tabs.addEventListener('click', (e) => { const b = e.target.closest('button'); if
 
 function renderTitle() {
   const saved = load();
-  return [h('section', { class: 'title', style: 'background-image:linear-gradient(rgba(15,14,23,.55),#0f0e17 85%),url(assets/maps/starting-lands.jpg)' },
+  return [h('section', { class: 'title', style: 'background-image:linear-gradient(rgba(7,20,31,.55),#07141f 85%),url(assets/maps/starting-lands.jpg)' },
     h('h1', {}, 'The Aethon Codex'), h('p', {}, 'Books 1–6'),
     h('div', { class: 'stack' },
       saved ? h('button', { class: 'btn', onclick: () => enter(saved) }, 'Continue') : null,

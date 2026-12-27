@@ -108,7 +108,7 @@ export function renderBattle(app) {
   const backdrop = bt.ctx.kind === 'boss' ? bt.ctx.enemies[0].art : bt.ctx.zone.art;
   const zoneArt = bt.ctx.kind === 'boss' ? null : bt.ctx.zone.art;
   return [h('div', { class: 'arena' },
-    h('div', { class: 'arena-bg', style: `background-image:linear-gradient(rgba(15,14,23,.55),#0f0e17 92%),url(${zoneArt || backdrop})` }),
+    h('div', { class: 'arena-bg', style: `background-image:linear-gradient(rgba(7,20,31,.55),#07141f 92%),url(${zoneArt || backdrop})` }),
     h('div', { class: 'arena-title' }, h('h2', {}, bt.ctx.kind === 'boss' ? bt.ctx.entry.boss : bt.ctx.zone.name),
       h('span', { class: 'chip role' }, bt.ctx.kind === 'boss' ? 'Boss fight' : 'Hunt')),
     h('div', { class: 'foes' }, b.enemies.map(foe)),
