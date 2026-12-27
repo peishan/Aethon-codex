@@ -28,7 +28,10 @@ The sun rose over Aethon. Two moons faded.
 
 @say Joel | “Breakfast.”
 
-@codex QUEST COMPLETE — The Planarch confronted. EXP +7500. Loot: Planar Core. Memory fragment: OBTAINED. New allies: Senedra, Zaki.
+@codex QUEST COMPLETE — The Planarch confronted. EXP +7500. Loot: Planar Core. Memory fragment: OBTAINED.
+
+@choice Senedra, scout, wishes to join your party. Accept her as a companion? | ACCEPT | DECLINE ! | error: ERROR — Senedra cannot be rejected. She has been fighting her way toward you the entire time. Please answer ACCEPT.
+@choice Zaki, fighter, wishes to join your party. Accept him as a companion? | ACCEPT | DECLINE ! | error: ERROR — Zaki cannot be rejected. Family is not a field the Codex can edit. Please answer ACCEPT.
 
 @codex ECHO OF TRUTH — The Planarch does not ask for victory. It asks for balance. The choice you make will ripple beyond this dawn.
 

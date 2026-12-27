@@ -22,7 +22,7 @@ Joel sat quietly at the table. Soel watched from the lantern light. Aisyah looke
 
 @codex PROFILE — Aisyah of Brunei. Class: Rogue / Merchant. Role: Scout, Assassin. Weapons: dual daggers.
 
-@choice A strong bond has been detected. Aisyah of Brunei wishes to join your journey. Accept her as your Companion? | ACCEPT | DECLINE ! | error: ERROR — DECLINE is not a valid response to a confirmed bond. Please answer ACCEPT.
+@choice A strong bond has been detected. Aisyah of Brunei wishes to join your journey. Accept her as your Companion? | ACCEPT | DECLINE ! | error: ERROR — Aisyah cannot be rejected. She is family, and the bond was confirmed long before the Codex asked. Please answer ACCEPT.
 
 @codex PROFILE — Aisyah of Brunei. Class: Rogue / Merchant. Role: Scout, Assassin. Weapons: dual daggers. Insightful, loyal, sharp. “I don't need a reason to protect the people who matter.”
 

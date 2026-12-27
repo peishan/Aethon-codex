@@ -30,7 +30,7 @@ A system message opened beside him, small and polite.
 
 @codex SYSTEM MESSAGE — Companion: SOEL. Species: Feline (Dilute Tuxedo). Role: Listener / Guide. Bond level: Initiating. Sync rate: 12%. Status: Observing.
 
-@choice Would you like to acknowledge companion? | YES | LATER ! | error: ERROR — Companion bond cannot be deferred. Soel is already acknowledged by the Codex. Please answer YES.
+@choice Would you like to acknowledge companion? | YES | LATER ! | error: ERROR — Soel cannot be rejected, or put off. Family does not wait for a better time. Please answer YES.
 
 I did not think about it. Some answers come before the question.
 

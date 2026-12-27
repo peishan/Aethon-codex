@@ -24,7 +24,7 @@ San changed. San wasn't the same. She wanted space. She lived in her games, her 
 
 Eliz chose her own world too. She drew. She listened. She loved her cats. And she waited for San to remember.
 
-@choice A soul you once knew is ready to walk with you again. Accept Eliz as your companion? | ACCEPT | DECLINE ! | error: ERROR — The Codex cannot decline a soul you once knew. Please answer ACCEPT.
+@choice A soul you once knew is ready to walk with you again. Accept Eliz as your companion? | ACCEPT | DECLINE ! | error: ERROR — Eliz cannot be rejected. The Codex cannot decline a soul you once knew. Please answer ACCEPT.
 
 @say Eliz | “You don't have to remember me right now. I'll wait.”
 
