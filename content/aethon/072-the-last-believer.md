@@ -24,4 +24,6 @@ The temple will record it as a victory. It feels, more than anything, like the e
 
 @codex SYSTEM RECORD — Boss defeated: SISTER WREN, THE LAST BELIEVER. Threat eliminated: THE CULT OF THE CLOSED EYE. World state: ONE MORE SHADOW LIFTED. Party bond deepened: TRUST, EMPATHY, UNDERSTANDING. NEXT OBJECTIVE UNLOCKED: THE ROAD FORWARD. Where we go now, only we can decide.
 
+@choice Ser Aldric, Knight, has stood beside you through this fight. Accept him as a companion? | ACCEPT | NOT YET ! | error: ERROR — The bond has already formed and cannot be postponed. He kept his place in the line. Please answer ACCEPT.
+
 > Some fights are against the world. Some fights are against lies. But the hardest fights are against the last part of yourself that still wants to believe you were right.

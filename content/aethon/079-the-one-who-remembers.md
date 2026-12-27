@@ -29,3 +29,5 @@ She studies the columns a long moment, fingers finally resting on a symbol worn 
 @say Ser Aldric | “I do not know what it wants yet. But this, whoever built this actually meant it.”
 
 @codex UNLOCKS — Ally: Sister Wren.
+
+@choice Sister Wren offers to walk with you. Accept her as a companion? | ACCEPT | NOT YET ! | error: ERROR — The bond has already formed and cannot be postponed. She said it was real, and meant it. Please answer ACCEPT.
