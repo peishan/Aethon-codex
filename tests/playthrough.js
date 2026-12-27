@@ -90,13 +90,14 @@ try {
 
   // bounties tracked something
   await page.getByRole('button', { name: 'Quests', exact: true }).click();
-  await page.getByRole('heading', { name: 'Daily bounties' }).waitFor();
+  await page.getByRole('button', { name: /Bounties/ }).click();
   expect(await page.locator('.bounty').count() === 3, 'three bounties');
   expect((await st()).bounties.list.some((b) => b.have > 0), 'bounty progress from hunting');
   await noOverflow('quests');
 
   // chapter 2 is now available
-  await page.getByRole('button', { name: 'Begin', exact: true }).first().click();
+  await page.getByRole('button', { name: 'Main', exact: true }).click();
+  await page.getByRole('button', { name: /Begin quest/ }).first().click();
   await page.getByRole('heading', { name: 'The Arrival' }).waitFor();
   await answerPopups();
   await page.getByRole('button', { name: 'Complete quest' }).click();
@@ -111,6 +112,7 @@ try {
   expect(await page.locator('.hero').count() >= 2, 'party cards');
   await noOverflow('party');
   await page.getByRole('button', { name: 'Quests', exact: true }).click();
+  await page.getByRole('button', { name: /^Done/ }).click();
   await page.getByRole('button', { name: /Chapter 1: The Summoning/ }).click();
   await page.getByRole('heading', { name: 'The Summoning' }).waitFor();
   const before = (await st()).xp;

@@ -32,7 +32,7 @@ jobs:
         run: |
           mkdir _site
           cp index.html styles.css manifest.json sw.js _site/
-          cp -r src content assets _site/
+          cp -r src content assets comic _site/
           touch _site/.nojekyll
 
       - name: Setup Pages

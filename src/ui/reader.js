@@ -16,6 +16,9 @@ export function applyReadingSize() {
 
 // The chapter plays as a visual novel: one beat at a time over scene art, with a portrait box for speech,
 // a plain box for narration, a system panel for the Codex and a popup for its questions.
+// Comic page file for a game chapter: the comic's bonus page ch61b is chapter 62, so later chapters sit one file earlier.
+const comicFile = (n) => (n <= 61 ? `ch${String(n).padStart(2, '0')}` : n === 62 ? 'ch61b' : `ch${n - 1}`);
+
 // replay=true: a finished chapter opened from the quest list, with no rewards.
 export async function renderReader(app, entry, replay) {
   const ch = await loadChapter(entry);
@@ -31,6 +34,7 @@ export async function renderReader(app, entry, replay) {
   const boxHost = h('div', { class: 'vn-dialogue-wrap' });
   const nav = h('div', { class: 'vn-nav' });
   const tools = h('div', { class: 'reading-tools' },
+    h('a', { class: 'comic-link', href: `comic/index.html#${comicFile(entry.number)}` }, '📖 Comic page'),
     h('button', { 'aria-label': 'Smaller text', onclick: () => { sizeIdx = Math.max(0, sizeIdx - 1); applyReadingSize(); } }, 'A−'),
     h('button', { 'aria-label': 'Larger text', onclick: () => { sizeIdx = Math.min(sizes.length - 1, sizeIdx + 1); applyReadingSize(); } }, 'A+'));
 
