@@ -18,7 +18,9 @@ The Starlight Spire touches the sky. At its peak, the Astral Lord waits: the fin
 
 Soel purred.
 
-@codex THE ASTRAL TRIALS: THE SELF WITHOUT MEMORY — Phase 1: Remove the titles. The Astral Lord strips away everything you are called. Without what you provide, who are you? Phase 2: Remove the memories. Every memory fades. Every reason blurs. Only one thing remains. Phase 3: Remove the future. A future with no answers. No return of what is lost. Can you still choose to move forward?
+@codex THE ASTRAL TRIALS: THE SELF WITHOUT MEMORY — Phase 1: Remove the titles. The Astral Lord strips away everything you are called. Without what you provide, who are you? Phase 2: Remove the memories. Every memory fades. Every reason blurs. Only one thing remains. Phase 3: Remove the future. A future with no answers. No return of what is lost.
+
+@choice Can you still choose to move forward? | YES => Answer recorded. The Astral Lord waits to see whether it holds. | I DON'T KNOW => Answer recorded. The Codex has no field for this, and lets it stand.
 
 @say San | “I don't know. And that's okay.”
 

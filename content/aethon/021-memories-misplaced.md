@@ -8,7 +8,9 @@ written: true
 ---
 A figure stepped out of the mist. Familiar posture. Different presence. Something was missing, again.
 
-@codex SYSTEM MESSAGE — ENTITY DETECTED. Name: MEZSTORM. Class resonance: Storm Mage. Status: MEMORY PARTIALLY WIPED. Codex system error: confusion between real identity “Mez” and online handle “Mezstorm”. Identity reconstruction in progress. Memory fragments lost. Bond status: UNKNOWN. Proceed with caution.
+@codex SYSTEM MESSAGE — ENTITY DETECTED. Name: MEZSTORM. Class resonance: Storm Mage. Status: MEMORY PARTIALLY WIPED. Codex system error: confusion between real identity “Mez” and online handle “Mezstorm”. Identity reconstruction in progress. Memory fragments lost. Bond status: UNKNOWN.
+
+@choice Proceed with caution? | PROCEED | WITHDRAW ! | error: ERROR — He is already standing in front of you. WITHDRAW is unavailable. Please answer PROCEED.
 
 Aisyah recognised him at first sight. The posture. The aura. She never forgets.
 

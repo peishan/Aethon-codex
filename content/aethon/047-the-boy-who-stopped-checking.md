@@ -16,7 +16,9 @@ A figure drilled alone in the yard, running the same forms over and over with me
 
 Seventeen checkpoints. Seventeen chances to be sure. But the last one, the last one cannot be confirmed.
 
-@codex CHECK 01/17 — Weapons? CONFIRMED. CHECK 02/17 — Supplies? CONFIRMED. CHECK 03/17 — Formation? CONFIRMED. ... CHECK 17/17 — Can you guarantee everyone returns? YES / NO.
+@codex CHECK 01/17 — Weapons? CONFIRMED. CHECK 02/17 — Supplies? CONFIRMED. CHECK 03/17 — Formation? CONFIRMED. ... CHECK 16/17 — Exits? CONFIRMED.
+
+@choice CHECK 17/17 — Can you guarantee everyone returns? | YES => CHECK 17/17 logged. The Codex notes that nobody can promise this, and records it anyway. | NO => CHECK 17/17 logged. The checklist does not accept this answer, and begins again from 01.
 
 @say San | “Hard to lose anyone if you never leave.”
 

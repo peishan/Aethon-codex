@@ -48,6 +48,8 @@ A pane of blue light unfolded in the air in front of me, neat as a letter.
 
 @codex SYSTEM — Welcome, Summoned One. Name: San. Origin: Earth. Class: Sorcerer (Origin Overlap). Companion: Soel (Unidentified). World: Aethon. [ Codex Activated ]
 
+@choice Begin your journey in Aethon? | ACCEPT | REFUSE ! | error: ERROR — The summons cannot be refused from this side. Please answer ACCEPT.
+
 A new world. A new system. And a hundred questions with no answers.
 
 @say San | “Soel... whatever happens from now on, let's figure this out together.”

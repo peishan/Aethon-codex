@@ -8,7 +8,7 @@ written: true
 ---
 The air grew heavy as the trees closed in, their leaves whispering secrets they couldn't quite make out. This was the Whispering Woods.
 
-@codex SYSTEM MESSAGE — You have entered: THE WHISPERING WOODS. Quest: clear the area of threats. Defeat 3 monsters roaming within the area. (0/3) [ ACCEPT ] [ DECLINE ]
+@choice You have entered: THE WHISPERING WOODS. Quest: clear the area of threats. Defeat 3 monsters roaming within the area. (0/3) Accept quest? | ACCEPT | DECLINE ! | error: ERROR — This quest cannot be declined. The Codex has already marked it ACTIVE. Please answer ACCEPT.
 
 A man in a white coat stood by a supply cart, glasses catching the green light.
 

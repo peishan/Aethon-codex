@@ -18,7 +18,9 @@ written: true
 
 A vast figure of blue light and stone rose over the road, and the whole family stood before it.
 
-@codex TRIAL ONE — Are you chasing something? TRIAL TWO — Are you escaping something? TRIAL THREE — Do you know the difference?
+@choice TRIAL ONE — Are you chasing something? | YES => Recorded. | NO => Recorded.
+@choice TRIAL TWO — Are you escaping something? | YES => Recorded. | NO => Recorded.
+@choice TRIAL THREE — Do you know the difference? | YES => Recorded. The Wayfinder does not believe it, yet. | NOT YET => Recorded. The Wayfinder seems to find this the better answer.
 
 @say Aisyah | “Honest answer. Little of both.”
 

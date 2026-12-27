@@ -26,7 +26,9 @@ They all listened.
 
 The System flickered. The world changed around them. Possibilities. All of them.
 
-@codex ENTITY DETECTED — THE QUESTION OF AFTER. Threat: UNKNOWN. Question: WHAT WILL YOU DO WHEN SURVIVING IS OVER?
+@codex ENTITY DETECTED — THE QUESTION OF AFTER. Threat: UNKNOWN.
+
+@choice WHAT WILL YOU DO WHEN SURVIVING IS OVER? | ANSWER | SKIP ! | error: ERROR — The question does not accept SKIP. It has been waiting a long time. Please select ANSWER.
 
 @say Joel | “I spent so much of my life thinking about getting through tomorrow.”
 

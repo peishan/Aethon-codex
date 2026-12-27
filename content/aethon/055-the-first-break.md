@@ -42,7 +42,9 @@ Across the door, a world unknown. A figure with an umbrella in a rainy street.
 
 @say San | “SOEL!”
 
-@codex QUEST COMPLETE — The First Break mended. INCOMING SIGNAL — Origin: unknown world. Message: WHO ARE YOU?
+@codex QUEST COMPLETE — The First Break mended.
+
+@choice INCOMING SIGNAL — Origin: unknown world. Message: WHO ARE YOU? Reply? | REPLY => Reply queued. The signal waits, patient, on the other side. | IGNORE ! | error: ERROR — The signal repeats: WHO ARE YOU? It will not stop until it is answered. Please select REPLY.
 
 @say Joel | “Breakfast first?”
 

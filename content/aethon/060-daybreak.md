@@ -8,7 +8,9 @@ written: true
 ---
 Not an ending. A morning.
 
-@codex ENTITY DETECTED: DAYBREAK INCARNATE — Classification: World Spirit. Purpose: FINAL CONFIRMATION. WHAT WILL YOU CARRY THROUGH THE DOOR?
+@codex ENTITY DETECTED: DAYBREAK INCARNATE — Classification: World Spirit. Purpose: FINAL CONFIRMATION.
+
+@choice WHAT WILL YOU CARRY THROUGH THE DOOR? | EVERYTHING => Answer recorded. The light grows warmer. | EACH OTHER => Answer recorded. The light grows warmer. | NOTHING ! | error: ERROR — NOTHING is not accepted. No one has ever walked through this door empty. Please choose again.
 
 They stood in a field of gold light, eight of them and a cat, and a presence like a sunrise given a face waited for their answer.
 
