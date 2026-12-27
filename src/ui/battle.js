@@ -57,17 +57,27 @@ export function renderBattle(app) {
   const setPick = (p) => { bt.pick = p; redraw(); };
   const needs = (side) => bt.pick && ((bt.pick.need === 'enemy' && side === 'enemy') || (bt.pick.need === 'ally' && side === 'party'));
 
-  const unit = (u) => {
+  const tags = (u) => [u.guard ? 'Guarding' : null, u.weak ? 'Exposed' : null].filter(Boolean).map((t) => h('span', { class: 'tag' }, t));
+  // enemies: art card with name, level and HP; party: portrait chip with HP and MP
+  const foe = (u) => {
     const clickable = needs(u.side) && u.hp > 0;
-    const cls = 'unit' + (u === cur ? ' active' : '') + (u.hp <= 0 ? ' down' : '');
-    const bossArt = u.side === 'enemy' && u.def.art ? art(u.def.art, '', 'unit-art') : null;
-    const inner = [bossArt, h('strong', {}, `${u.icon} ${u.name}`),
-      h('div', { class: 'muted' }, `HP ${u.hp}/${u.stats.hp}` + (u.side === 'party' ? ` · MP ${u.mp}/${u.stats.mp}` : ` · Lv ${u.def.level}`) + (u.guard ? ' · guarding' : '') + (u.weak ? ' · exposed' : '')),
-      meter('hp', u.hp, u.stats.hp)];
+    const inner = [
+      h('div', { class: 'foe-art' }, u.def.art ? art(u.def.art, '', 'foe-img') : null, h('span', { class: 'foe-icon' }, u.icon)),
+      h('div', { class: 'foe-info' }, h('div', { class: 'foe-name' }, u.name, h('span', { class: 'chip lv' }, `Lv ${u.def.level}`), u.def.kind === 'boss' ? h('span', { class: 'chip boss' }, 'BOSS') : null),
+        meter('hp', u.hp, u.stats.hp), h('div', { class: 'hud-num' }, `${u.hp} / ${u.stats.hp}`), ...tags(u))];
+    const cls = 'foe-card' + (u.hp <= 0 ? ' down' : '') + (clickable ? ' targetable' : '') + (u.def.kind === 'boss' ? ' is-boss' : '');
+    return clickable ? h('button', { class: cls, onclick: () => choose(u) }, inner) : h('div', { class: cls }, inner);
+  };
+  const hero = (u) => {
+    const clickable = needs(u.side) && u.hp > 0;
+    const c = CHARACTERS[u.id];
+    const inner = [h('div', { class: 'ally-face' }, art(c.portrait, u.name, 'ally-img')), h('div', { class: 'ally-name' }, u.name),
+      meter('hp', u.hp, u.stats.hp), meter('mp', u.mp, u.stats.mp), h('div', { class: 'hud-num' }, `${u.hp}/${u.stats.hp}`), ...tags(u)];
+    const cls = 'ally' + (u === cur ? ' active' : '') + (u.hp <= 0 ? ' down' : '') + (clickable ? ' targetable' : '');
     return clickable ? h('button', { class: cls, onclick: () => choose(u) }, inner) : h('div', { class: cls }, inner);
   };
 
-  const controls = h('div', { class: 'stack' });
+  const controls = h('div', { class: 'actions' });
   if (b.over) {
     if (b.won) controls.append(h('div', { class: 'reward' }, ['Victory.', ...bt.rewardLines].map((l) => h('div', {}, l))));
     else controls.append(h('div', { class: 'reward' }, 'Defeated. Nobody is lost in Aethon: the party wakes at camp, fully rested.'));
@@ -81,22 +91,28 @@ export function renderBattle(app) {
   } else if (bt.pick) {
     controls.append(h('p', { class: 'muted' }, 'Choose a target.'), h('button', { class: 'btn quiet', onclick: () => { bt.pick = null; redraw(); } }, 'Cancel'));
   } else if (cur) {
-    controls.append(h('p', {}, `${cur.name}'s turn`),
-      h('div', { class: 'row' },
-        h('button', { class: 'btn', onclick: () => setPick({ need: 'enemy', type: 'attack' }) }, 'Attack'),
-        h('button', { class: 'btn', onclick: () => { act(b, { type: 'guard' }); redraw(); } }, 'Guard'),
-        h('button', { class: 'btn quiet', onclick: () => { bt.autoOn = true; redraw(); } }, 'Auto')),
-      h('div', { class: 'row' }, CHARACTERS[cur.id].skills.map((s) => {
+    controls.append(h('div', { class: 'turn' }, `${cur.name}'s turn`),
+      h('div', { class: 'act-grid' },
+        h('button', { class: 'act attack', onclick: () => setPick({ need: 'enemy', type: 'attack' }) }, '⚔️ Attack'),
+        h('button', { class: 'act guard', onclick: () => { act(b, { type: 'guard' }); redraw(); } }, '🛡️ Guard'),
+        h('button', { class: 'act auto', onclick: () => { bt.autoOn = true; redraw(); } }, 'Auto')),
+      h('div', { class: 'act-grid skills' }, CHARACTERS[cur.id].skills.map((s) => {
         const sk = SKILLS[s];
-        return h('button', { class: 'btn', disabled: cur.mp < sk.cost, title: sk.text, onclick: () => setPick({ need: sk.target, type: 'skill', skill: s }) }, `${sk.name} (${sk.cost} MP)`);
+        return h('button', { class: 'act skill', disabled: cur.mp < sk.cost, title: sk.text, onclick: () => setPick({ need: sk.target, type: 'skill', skill: s }) },
+          h('span', {}, sk.name), h('small', {}, `${sk.cost} MP`));
       })),
-      h('div', { class: 'row' }, Object.entries(state.inventory).filter(([, n]) => n > 0).map(([id, n]) =>
-        h('button', { class: 'btn quiet', title: ITEMS[id].text, onclick: () => setPick({ need: 'ally', type: 'item', item: id }) }, `${ITEMS[id].name} ×${n}`))));
+      h('div', { class: 'act-grid items' }, Object.entries(state.inventory).filter(([, n]) => n > 0).map(([id, n]) =>
+        h('button', { class: 'act item', title: ITEMS[id].text, onclick: () => setPick({ need: 'ally', type: 'item', item: id }) }, `🧪 ${ITEMS[id].name} ×${n}`))));
   }
 
-  return [h('h2', {}, bt.ctx.kind === 'boss' ? `Boss: ${bt.ctx.entry.boss}` : bt.ctx.zone.name),
-    h('div', { class: 'battle' },
-      h('div', { class: 'side' }, b.enemies.map(unit)),
-      h('div', { class: 'log', 'aria-live': 'polite' }, b.log.slice(-8).map((l) => h('p', {}, l))),
-      h('div', { class: 'side' }, b.party.map(unit)), controls)];
+  const backdrop = bt.ctx.kind === 'boss' ? bt.ctx.enemies[0].art : bt.ctx.zone.art;
+  const zoneArt = bt.ctx.kind === 'boss' ? null : bt.ctx.zone.art;
+  return [h('div', { class: 'arena' },
+    h('div', { class: 'arena-bg', style: `background-image:linear-gradient(rgba(15,14,23,.55),#0f0e17 92%),url(${zoneArt || backdrop})` }),
+    h('div', { class: 'arena-title' }, h('h2', {}, bt.ctx.kind === 'boss' ? bt.ctx.entry.boss : bt.ctx.zone.name),
+      h('span', { class: 'chip role' }, bt.ctx.kind === 'boss' ? 'Boss fight' : 'Hunt')),
+    h('div', { class: 'foes' }, b.enemies.map(foe)),
+    h('div', { class: 'log', 'aria-live': 'polite' }, b.log.slice(-6).map((l) => h('p', {}, l))),
+    h('div', { class: 'allies' }, b.party.map(hero)),
+    controls)];
 }

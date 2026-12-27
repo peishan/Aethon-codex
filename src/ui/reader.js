@@ -5,7 +5,7 @@ import { portraitFor } from '../data/characters.js';
 import { completeQuest } from '../engine/quests.js';
 import { CHARACTERS } from '../data/characters.js';
 import { SCENE_ART } from '../data/scenes.js';
-import { ZONES, bossArtKey } from '../data/enemies.js';
+import { bossArtKey } from '../data/enemies.js';
 
 const sizes = [1, 1.1, 1.2, 1.35, 1.5, 1.7];
 let sizeIdx = Math.max(0, Math.min(sizes.length - 1, Number(localStorage.getItem('aethon_read_size')) || 2));
@@ -16,22 +16,16 @@ export function applyReadingSize() {
 
 // The chapter plays as a visual novel: one beat at a time over scene art, with a portrait box for speech,
 // a plain box for narration, a system panel for the Codex and a popup for its questions.
-function backdropFor(entry) {
-  const zone = ZONES.filter((z) => entry.level >= z.min && entry.level <= z.max).at(-1) || ZONES[0];
-  return zone.art;
-}
-const sceneFor = (entry) => (SCENE_ART.has(entry.number) ? `assets/scenes/${entry.number}.jpg` : backdropFor(entry));
-
 // replay=true: a finished chapter opened from the quest list, with no rewards.
 export async function renderReader(app, entry, replay) {
   const ch = await loadChapter(entry);
   const beats = ch.blocks;
   const total = beats.length;
-  const zoneArt = sceneFor(entry), mapArt = backdropFor(entry);
+  const hasScene = SCENE_ART.has(entry.number), sceneSrc = `assets/scenes/${entry.number}.jpg`;
   const answered = new Set();
   let i = 0;
 
-  const img = h('img', { src: zoneArt, alt: '', onerror: (e) => { if (!e.target.dataset.fb) { e.target.dataset.fb = 1; e.target.src = mapArt; } else e.target.style.visibility = 'hidden'; } });
+  const img = h('img', { src: hasScene ? sceneSrc : '', alt: '', onerror: (e) => { e.target.style.visibility = 'hidden'; } });
   const stage = h('div', { class: 'vn-stage' }, img, h('div', { class: 'vn-fade' }),
     h('h1', { class: 'vn-chapter-label' }, `Chapter ${entry.number} · `, h('span', {}, ch.meta.title)));
   const boxHost = h('div', { class: 'vn-dialogue-wrap' });
@@ -69,9 +63,12 @@ export async function renderReader(app, entry, replay) {
       h('button', { class: 'vn-back', 'aria-label': 'Previous', disabled: i === 0, onclick: () => go(-1) }, '◂'),
       h('span', { class: 'vn-progress' }, `${i + 1} / ${total}`),
       last && !waiting ? finalButton() : h('button', { class: 'vn-next-btn', disabled: waiting, onclick: () => go(1) }, 'Next ▸'));
+    // Scene art only where the chapter has its own (or on a boss chapter's last beat); otherwise a plain title card, never a map.
+    const bossBeat = entry.boss && last;
+    stage.classList.toggle('noart', !(hasScene || bossBeat));
     img.style.visibility = '';
-    if (entry.boss && last) img.src = `assets/bosses/${bossArtKey(entry.boss)}.jpg`;
-    else if (img.getAttribute('src') !== zoneArt) { img.dataset.fb = ''; img.src = zoneArt; }
+    if (bossBeat) img.src = `assets/bosses/${bossArtKey(entry.boss)}.jpg`;
+    else if (hasScene && img.getAttribute('src') !== sceneSrc) { img.dataset.fb = ''; img.src = sceneSrc; }
     if (waiting) askChoice(b, () => { answered.add(i); if (i < total - 1) go(1); else draw(); });
   };
   const go = (d) => { i = Math.max(0, Math.min(total - 1, i + d)); draw(); };
