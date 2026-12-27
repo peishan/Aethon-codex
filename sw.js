@@ -2,7 +2,7 @@
 // Bump CACHE_VERSION whenever code, styles or chapter text change so players get the new files.
 // SHELL is the code needed to start offline; it is checked against the files on disk by tests/check-project.js.
 // Chapters and art are cached the first time they are opened.
-const CACHE_VERSION = 'aethon-codex-v14-15';
+const CACHE_VERSION = 'aethon-codex-v14-16';
 const SHELL = [
   './',
   'index.html',
@@ -13,6 +13,7 @@ const SHELL = [
   'src/data/characters.js',
   'src/data/enemies.js',
   'src/data/scenes.js',
+  'src/audio.js',
   'src/engine/battle.js',
   'src/engine/progress.js',
   'src/engine/quests.js',
@@ -58,6 +59,7 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+  if (new URL(req.url).pathname.includes('/assets/audio/')) return; // music streams from the network and is never cached
   const isArt = new URL(req.url).pathname.includes('/assets/');
   const store = (res) => {
     if (res.ok) { const copy = res.clone(); caches.open(CACHE_VERSION).then((c) => c.put(req, copy)); }

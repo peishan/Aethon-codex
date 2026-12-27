@@ -26,3 +26,7 @@ chapter is one higher than its comic file (comic ch62 = game 63 ... comic ch82g 
 5. Boss strength follows `BOSS_EASE` in `src/data/enemies.js`, fitted with `node tools/balance-sim.mjs`: a party of the first
    four joiners (San, Soel, Joel, Aisyah) at the required level wins about 67-92% of boss fights; five levels under it
    mostly loses. Re-run the sim after changing party joins, chapter levels or stats.
+
+## Music
+
+`assets/audio/*.mp3` are re-encoded (80 kbps) copies of the tracks in Legends of Daybreak v2: story = The Forgotten Keep (kaazoom), hunts = Upbeat RPG Battle (vespidaze) and RPG Battle Chiptune (hauntsync), bosses = Battle Music (the_mountain), One Life Left to Live and Battle of the Abyss (psychronic), Battle of the Dragons, Under Siege (dummy_daniel). Check each track's licence on its original page before the repo is shared more widely. `src/audio.js` picks the track by scene and boss (`bossTrack`). The service worker never caches audio.

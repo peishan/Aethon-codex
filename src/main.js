@@ -11,6 +11,7 @@ import { renderHunt } from './ui/hunt.js';
 import { renderParty } from './ui/party.js';
 import { renderMenu } from './ui/menu.js';
 import { renderReader, applyReadingSize, questResultView } from './ui/reader.js';
+import { initAudio, playMusic, musicForView } from './audio.js';
 import { renderHud } from './ui/hud.js';
 import { renderBattle, beginBattle } from './ui/battle.js';
 
@@ -57,6 +58,7 @@ const app = {
     if (token !== app.renderToken) return; // a newer render started while this one was loading
     root.replaceChildren(...(nodes || []).filter(Boolean));
     renderHud(app, hud);
+    playMusic(app.view === 'title' ? 'story' : musicForView(app));
   },
   startQuest(entry) { app.state.reading = { id: entry.id }; app.persist(true); app.read(entry, false); },
   read(entry, replay) { app.readEntry = entry; app.replay = replay; app.go('read'); },
@@ -90,5 +92,6 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 }
 applyReadingSize();
+initAudio();
 app.go('title');
 window.__aethon = app; // for tests and debugging
