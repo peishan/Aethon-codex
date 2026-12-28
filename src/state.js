@@ -5,13 +5,14 @@ export const SAVE_KEY = 'aethon_codex_save_v3';
 export const SAVE_VERSION = 3;
 
 // San is the protagonist and always starts in the party.
+const localDay = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 export function newGame() {
   return {
     v: SAVE_VERSION,
-    xp: 0, gold: 100,
+    xp: 0, gold: 100, startDay: localDay(),
     inventory: { tonic: 2 },
     party: [newMember('san')],
-    active: ['san'],                 // up to 4 ids taken into battle
+    active: ['san'],                 // core members plus up to 4 companions
     completed: [],                   // chapter ids whose quest is done
     reading: null,                   // {id, block} while a chapter is open
     bounties: { day: null, list: [] },
@@ -20,13 +21,21 @@ export function newGame() {
   };
 }
 
+// San, Soel and Joel always fight and never use one of the four companion slots.
+export const CORE = ['san', 'soel', 'joel'];
 export const MAX_ACTIVE = 4;
+export const isCore = (id) => CORE.includes(id);
+export const slotsUsed = (state) => state.active.filter((id) => !isCore(id)).length;
+// Older saves: make sure every core member that has joined is in the battle party.
+export function ensureCore(state) {
+  for (const id of CORE) if (state.party.some((m) => m.id === id) && !state.active.includes(id)) state.active.push(id);
+}
 export const level = (state) => levelFromXp(state.xp);
 
 export function addMember(state, id) {
   if (state.party.some((m) => m.id === id)) return false;
   state.party.push(newMember(id, level(state)));
-  if (state.active.length < MAX_ACTIVE) state.active.push(id);
+  if (isCore(id) || slotsUsed(state) < MAX_ACTIVE) state.active.push(id);
   return true;
 }
 
@@ -60,4 +69,11 @@ export function parseImport(text) {
   const data = JSON.parse(text);
   if (!validate(data)) throw new Error('This file is not an Aethon Codex save.');
   return data;
+}
+
+// Day 1 is the day the game was started (local calendar days since then, plus one).
+export function dayNumber(state, now = new Date()) {
+  const start = new Date((state.startDay || localDay(now)) + 'T00:00:00');
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  return Math.max(1, Math.round((today - start) / 86400000) + 1);
 }

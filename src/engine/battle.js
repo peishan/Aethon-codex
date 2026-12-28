@@ -95,6 +95,7 @@ export function act(b, action) {
       const t = action.target;
       if (!t || t.hp <= 0 || (s.target === 'enemy') !== (t.side === 'enemy')) return false;
       a.mp -= s.cost;
+      b.log.push(`${a.name} spends ${s.cost} MP (${a.mp}/${a.stats.mp} left).`);
       if (s.kind === 'damage') {
         const finisher = action.skill === 'sneak_attack' && t.hp < t.stats.hp * 0.5 ? 1.4 : 1;
         const d = s.stat === 'mag' ? magicDamage(a, t, rng, s.power * finisher) : physicalDamage(a, t, rng, s.power * finisher);

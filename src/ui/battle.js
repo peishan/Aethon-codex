@@ -3,7 +3,7 @@ import { level } from '../state.js';
 import { CHARACTERS, SKILLS, ITEMS } from '../data/characters.js';
 import { createBattle, act, auto, settle } from '../engine/battle.js';
 import { makeRng } from '../engine/rng.js';
-import { addXp } from '../engine/progress.js';
+import { addXp, statsAt } from '../engine/progress.js';
 import { recordBattle, completeQuest, rest } from '../engine/quests.js';
 
 // ctx: { kind:'hunt', zone, enemies } | { kind:'boss', entry, enemies }
@@ -34,7 +34,10 @@ function applyResult(app) {
     lines.push(`Quest complete: ${bt.ctx.entry.title}`, `+${bt.questResult.xp} XP · +${bt.questResult.gold} gold`);
     for (const id of bt.questResult.joined) lines.push(`${CHARACTERS[id].name} has joined your party.`);
   }
-  if (level(state) > before) lines.push(`Level up! You are now level ${level(state)}.`);
+  if (level(state) > before) {
+    lines.push(`Level up! You are now level ${level(state)}.`);
+    for (const p of bt.b.party) p.stats = statsAt(p.id, level(state)); // the cards show the new maximums
+  }
   bt.rewardLines = lines;
   app.persist(true);
 }
@@ -79,12 +82,13 @@ export function renderBattle(app) {
 
   const controls = h('div', { class: 'actions' });
   if (b.over) {
-    if (b.won) controls.append(h('div', { class: 'reward' }, ['Victory.', ...bt.rewardLines].map((l) => h('div', {}, l))));
-    else controls.append(h('div', { class: 'reward' }, 'Defeated. Nobody is lost in Aethon: the party wakes at camp, fully rested.'));
-    controls.append(h('button', { class: 'btn', onclick: () => {
+    const goOn = h('button', { class: 'btn wide', onclick: () => {
       if (b.won) { app.battle = null; app.go(bt.ctx.kind === 'boss' ? 'status' : 'hunt'); }
       else { rest(state); app.persist(true); app.battle = null; app.go(bt.ctx.kind === 'boss' ? 'status' : 'hunt'); }
-    } }, b.won ? 'Continue' : 'Back to camp'));
+    } }, b.won ? 'Continue' : 'Back to camp');
+    controls.append(goOn);
+    if (b.won) controls.append(h('div', { class: 'reward' }, ['Victory.', ...bt.rewardLines].map((l) => h('div', {}, l))));
+    else controls.append(h('div', { class: 'reward' }, 'Defeated. Nobody is lost in Aethon: the party wakes at camp, fully rested.'));
   } else if (bt.autoOn) {
     controls.append(h('p', { class: 'muted' }, 'Auto-battle is running.'), h('button', { class: 'btn quiet', onclick: () => { bt.autoOn = false; redraw(); } }, 'Take control'));
     setTimeout(() => { if (app.battle === bt && bt.autoOn && !b.over && app.view === 'battle') { auto(b); redraw(); } }, 450);
@@ -113,6 +117,7 @@ export function renderBattle(app) {
       h('span', { class: 'chip role' }, bt.ctx.kind === 'boss' ? 'Boss fight' : 'Hunt')),
     h('div', { class: 'foes' }, b.enemies.map(foe)),
     h('div', { class: 'log', 'aria-live': 'polite' }, b.log.slice(-6).map((l) => h('p', {}, l))),
+    b.over ? controls : null,
     h('div', { class: 'allies' }, b.party.map(hero)),
-    controls)];
+    b.over ? null : controls)];
 }

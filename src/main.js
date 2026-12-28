@@ -1,6 +1,6 @@
 // Router and shared app context. Each screen is a function that returns DOM nodes for #app.
 import { h, toast } from './ui/dom.js';
-import { newGame, save, load, level } from './state.js';
+import { newGame, save, load, level, ensureCore } from './state.js';
 import { loadIndex } from './content.js';
 import { refreshBounties } from './engine/quests.js';
 import { bossFor, zoneEncounter } from './data/enemies.js';
@@ -68,19 +68,25 @@ const app = {
 };
 tabs.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && app.state) app.go(b.dataset.view); });
 
+// The splash: book cover, title, tagline and quote, then Enter the Codex (or Continue / New Game when there is a save).
 function renderTitle() {
   const saved = load();
-  return [h('section', { class: 'title', style: 'background-image:linear-gradient(rgba(7,20,31,.55),#07141f 85%),url(assets/maps/starting-lands.jpg)' },
-    h('h1', {}, 'The Aethon Codex'), h('p', {}, 'Books 1–6'),
-    h('div', { class: 'stack' },
-      saved ? h('button', { class: 'btn', onclick: () => enter(saved) }, 'Continue') : null,
-      h('button', { class: saved ? 'btn quiet' : 'btn', onclick: () => {
-        if (saved && !confirm('Start over? Your saved game on this browser will be replaced.')) return;
-        enter(newGame());
-      } }, 'New Game')))];
+  const newGameBtn = (cls) => h('button', { class: cls, onclick: () => {
+    if (saved && !confirm('Start over? Your saved game on this browser will be replaced.')) return;
+    enter(newGame());
+  } }, saved ? 'New Game' : 'Enter the Codex');
+  return [h('section', { class: 'splash' },
+    h('img', { class: 'splash-cover', src: 'assets/splash/cover.jpg', alt: 'The Aethon Codex, Book 1' }),
+    h('h1', { class: 'splash-title' }, 'The Aethon Codex'),
+    h('p', { class: 'splash-sub' }, 'Legends of Daybreak'),
+    h('p', { class: 'splash-quote' }, '“Every story is a spell. Every spell is a promise. And some promises outlive the stars themselves.”'),
+    h('div', { class: 'stack splash-btns' },
+      saved ? h('button', { class: 'btn begin', onclick: () => enter(saved) }, 'Continue the Journey') : null,
+      newGameBtn(saved ? 'btn quiet' : 'btn begin')))];
 }
 
 async function enter(state) {
+  ensureCore(state);
   app.state = state;
   app.chapters = await loadIndex();
   refreshBounties(state);

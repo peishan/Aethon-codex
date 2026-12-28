@@ -1,7 +1,7 @@
 // The quest system: main quests (one per chapter), daily bounties, hunts and rewards. No DOM.
 import { levelSpan, addXp, statsAt } from './progress.js';
 import { level, addMember, logMessage } from '../state.js';
-import { ITEMS } from '../data/characters.js';
+import { ITEMS, CHARACTERS } from '../data/characters.js';
 import { unlockedZones } from '../data/enemies.js';
 import { makeRng } from './rng.js';
 
@@ -32,11 +32,12 @@ export function completeQuest(state, chapter) {
   const reward = questReward(chapter);
   const levels = addXp(state, reward.xp);
   state.gold += reward.gold;
+  for (const b of state.bounties.list) if (b.type === 'earn' && !b.claimed) b.have = Math.min(b.need, b.have + reward.gold); // quest gold counts too
   const joined = (chapter.join || []).filter((id) => addMember(state, id));
   state.reading = null;
   logMessage(state, `Quest complete: ${chapter.title}. +${reward.xp} XP, +${reward.gold} gold.`);
   if (levels) logMessage(state, `Level up! You are now level ${level(state)}.`);
-  for (const id of joined) logMessage(state, `${id} has joined your party.`);
+  for (const id of joined) logMessage(state, `${CHARACTERS[id].name} has joined your party.`);
   return { ...reward, levels, joined };
 }
 
@@ -45,10 +46,10 @@ export const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMont
 const hashStr = (s) => { let h = 2166136261; for (const ch of s) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
 
 const BOUNTY_TYPES = [
-  { type: 'slay',  make: (zone, lvl, rng) => ({ zone: zone.id, need: 4 + Math.floor(rng() * 4), title: `Clear the ${zone.name}`, text: `Defeat enemies in ${zone.name}.` }) },
+  { type: 'slay',  make: (zone, lvl, rng) => ({ zone: zone.id, need: 4 + Math.floor(rng() * 4), title: `Clear ${zone.name.replace(/^The /, 'the ')}`, text: `Defeat enemies in ${zone.name}.` }) },
   { type: 'win',   make: (zone, lvl, rng) => ({ need: 3 + Math.floor(rng() * 3), title: 'Prove yourself', text: 'Win battles anywhere.' }) },
   { type: 'elite', make: (zone, lvl, rng) => ({ need: 1 + Math.floor(rng() * 2), title: 'Take down a champion', text: 'Defeat elite enemies.' }) },
-  { type: 'earn',  make: (zone, lvl, rng) => ({ need: 100 + lvl * 25, title: 'Fill the purse', text: 'Earn gold from battles.' }) }
+  { type: 'earn',  make: (zone, lvl, rng) => ({ need: 100 + lvl * 25, title: 'Fill the purse', text: 'Earn gold from battles and quests.' }) }
 ];
 
 // Three bounties per day, the same for a given date and level so reloading does not reroll them.

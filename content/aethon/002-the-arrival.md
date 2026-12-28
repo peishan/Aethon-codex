@@ -40,7 +40,7 @@ Soel pushed his head into my palm. Then he turned and looked down the old road, 
 
 @say Soel | Mrrrow. *(Look here.)*
 
-@say Soel | Mr. *(That's always been the plan.)*
+@say Soel | Mrr. *(That's always been the plan.)*
 
 @codex NOTE — Companion detected upon arrival. Subject shows immediate acknowledgement of familiar entity. Emotional response: comfort. Stability increased.
 
@@ -50,8 +50,8 @@ I stood up. A step forward: not toward the past, but toward something that might
 
 @codex SYSTEM MESSAGE — Directional resonance aligned. Pathway projection initiated. New objective added: find the memory fragments. Understand the truth. Protect one another.
 
-@codex STATUS — San. Level 1. HP 100/100. MP 40/40. Stamina 100%. Condition: stable. Fatigue: low.
+@codex STATUS — San. Stamina 100%. Condition: stable. Fatigue: low.
 
-@codex SYSTEM MESSAGE — Companion bond deepening. Sync rate: 28% → 46%. New ability unlocked: [ SHARED PERCEPTION ]. Limited connection with companion senses.
+@codex SYSTEM MESSAGE — Companion bond deepening. Sync rate: 12% → 28%. New ability unlocked: [ SHARED PERCEPTION ]. Limited connection with companion senses.
 
 > You do not walk this path alone. Follow, and you may understand.

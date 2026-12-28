@@ -22,7 +22,7 @@ He had stopped beside a place where the stones were worn smooth, and he was look
 
 @say San | “What's this?”
 
-@say Soel | Mr. *(Look.)*
+@say Soel | Mrr. *(Look.)*
 
 Each step carried a whisper. Each whisper carried a memory that was not mine, but still felt close.
 
@@ -34,7 +34,7 @@ On the far wall, hidden behind curtains of green, a disc of light slowly woke: c
 
 @say San | “Seek knowledge. Explore. Observe...”
 
-@say Soel | Mr. *(That's always the plan.)*
+@say Soel | Mrr. *(That's always the plan.)*
 
 @say San | “Then... understand.”
 

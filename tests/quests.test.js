@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mainQuestStatus, currentQuestIndex, completeQuest, questReward, refreshBounties, recordBattle, claimBounty, buy, rest } from '../src/engine/quests.js';
-import { newGame, level, SAVE_KEY, load, save, validate, parseImport, addMember } from '../src/state.js';
+import { newGame, level, SAVE_KEY, load, save, validate, parseImport, addMember, slotsUsed } from '../src/state.js';
 import { xpToReach, statsAt } from '../src/engine/progress.js';
 import { parseChapter, inline } from '../src/story.js';
 
@@ -45,11 +45,28 @@ test('new members join at the current level with full HP/MP', () => {
   assert.equal(addMember(s, 'joel'), false);
 });
 
-test('active party never exceeds four', () => {
+test('San, Soel and Joel take no companion slot; other companions cap at four', () => {
   const s = newGame();
-  for (const id of ['joel', 'aisyah', 'eliz', 'mezstorm', 'zaki']) addMember(s, id);
-  assert.equal(s.active.length, 4);
-  assert.equal(s.party.length, 6);
+  for (const id of ['soel', 'joel', 'aisyah', 'eliz', 'mezstorm', 'senedra', 'zaki']) addMember(s, id);
+  assert.deepEqual(s.active.filter((id) => ['san', 'soel', 'joel'].includes(id)).sort(), ['joel', 'san', 'soel']);
+  assert.equal(slotsUsed(s), 4, 'four companions beside the core three');
+  assert.equal(s.active.length, 7);
+  assert.equal(s.party.length, 8);
+});
+
+test('a late core member joins the fight even when the slots are full', () => {
+  const s = newGame();
+  for (const id of ['aisyah', 'eliz', 'mezstorm', 'senedra', 'joel']) addMember(s, id);
+  assert.ok(s.active.includes('joel'));
+  assert.equal(slotsUsed(s), 4);
+});
+
+test('quest gold counts toward the gold bounty', () => {
+  const s = newGame(); s.xp = xpToReach(12);
+  refreshBounties(s, '2026-01-01');
+  const b = s.bounties.list[0]; b.type = 'earn'; b.need = 500; b.have = 0;
+  completeQuest(s, { id: 'x1', number: 1, level: 1, title: 'T', boss: null });
+  assert.ok(b.have > 0);
 });
 
 test('bounties are stable per day, progress from battles, and pay once', () => {

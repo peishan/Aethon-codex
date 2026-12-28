@@ -1,5 +1,5 @@
 import { h, meter, art } from './dom.js';
-import { level } from '../state.js';
+import { level, dayNumber } from '../state.js';
 import { xpToReach } from '../engine/progress.js';
 import { CHARACTERS } from '../data/characters.js';
 import { statsAt } from '../engine/progress.js';
@@ -16,5 +16,5 @@ export function renderHud(app, hud) {
     h('div', { class: 'hud-face' }, art(c.portrait, '', 'hud-img')),
     h('div', { class: 'hud-id' }, h('div', { class: 'hud-name' }, c.name), h('span', { class: 'chip role' }, c.role), h('span', { class: 'chip lv' }, `Lv.${lvl}`)),
     h('div', { class: 'hud-stats' }, bar('HP', 'hp', san.hp, st.hp), bar('MP', 'mp', san.mp, st.mp), bar('XP', 'xp', state.xp - lo, hi - lo),
-      h('div', { class: 'hud-gold' }, `GOLD: ${state.gold}`)));
+      h('div', { class: 'hud-gold' }, `DAY ${dayNumber(state)} · GOLD: ${state.gold}`)));
 }

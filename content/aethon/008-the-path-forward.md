@@ -18,7 +18,7 @@ The marker had awakened when we listened: not with words, but with intent. It sh
 
 @say San | “You're right. But now... I think that's okay.”
 
-@say Soel | Mr. *(Exactly.)*
+@say Soel | Mrr. *(Exactly.)*
 
 Soel said nothing more. But I felt the approval in the stillness.
 

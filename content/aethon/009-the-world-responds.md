@@ -20,7 +20,7 @@ The path opened. The air changed. The world acknowledged us. Not with words. Wit
 
 @say San | “Wind picked up out of nowhere. And it smells like rain.”
 
-@say Soel | Mr. *(Exactly.)*
+@say Soel | Mrr. *(Exactly.)*
 
 @say San | “So this is how the world responds. Not with answers...”
 

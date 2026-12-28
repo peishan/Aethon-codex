@@ -1,5 +1,5 @@
 import { h, meter } from './dom.js';
-import { level } from '../state.js';
+import { level, dayNumber } from '../state.js';
 import { xpToReach } from '../engine/progress.js';
 import { currentQuestIndex, mainQuestStatus } from '../engine/quests.js';
 import { unlockedZones } from '../data/enemies.js';
@@ -32,7 +32,7 @@ export function renderStatus(app) {
   return [
     h('h2', {}, 'Status'),
     h('section', { class: 'card' },
-      h('div', { class: 'row', style: 'justify-content:space-between' }, h('strong', {}, `Level ${lvl}`), h('span', { class: 'muted' }, `${state.gold} gold`)),
+      h('div', { class: 'row', style: 'justify-content:space-between' }, h('strong', {}, `Level ${lvl}`), h('span', { class: 'muted' }, `Day ${dayNumber(state)} · ${state.gold} gold`)),
       h('div', { class: 'muted' }, `XP ${state.xp - lo} / ${hi - lo}`), meter('xp', state.xp - lo, hi - lo)),
     objective(app),
     claimable ? h('section', { class: 'card' }, h('p', {}, `${claimable} bounty reward${claimable > 1 ? 's' : ''} ready to claim.`),

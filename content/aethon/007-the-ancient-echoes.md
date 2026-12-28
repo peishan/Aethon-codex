@@ -18,7 +18,7 @@ The marker had reacted when we touched it. A pulse. A whisper. A memory. It was 
 
 @say San | “What are you trying to tell us?”
 
-@say Soel | Mr. *(Pay attention.)*
+@say Soel | Mrr. *(Pay attention.)*
 
 Soel sat still, as though listening to a language older than speech. And I felt it too. Not fear. Not danger. Recognition.
 

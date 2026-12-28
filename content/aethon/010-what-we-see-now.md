@@ -20,7 +20,7 @@ I heard it, and I let it sit, the way you let a strange note sit in a song. *Rem
 
 @say San | “I thought answers would feel louder. But maybe understanding is quieter.”
 
-@say Soel | Mr. *(Patient.)*
+@say Soel | Mrr. *(Patient.)*
 
 @say San | “Look at how much is still here. Still standing.”
 

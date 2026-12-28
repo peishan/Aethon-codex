@@ -50,7 +50,7 @@ async function answerPopups() {
 
 try {
   await page.goto(base);
-  await page.getByRole('button', { name: 'New Game' }).click();
+  await page.getByRole('button', { name: /Enter the Codex|New Game/ }).click();
   await page.getByRole('heading', { name: 'Status' }).waitFor();
   expect(await page.getByText('The Summoning').count() > 0, 'objective shows chapter 1');
   await noOverflow('status');

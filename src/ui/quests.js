@@ -14,6 +14,7 @@ export function renderQuests(app) {
       h('div', { class: 'q-num' }, '🎯'),
       h('div', { class: 'q-main' },
         h('div', { class: 'q-top' }, h('strong', {}, b.title), h('span', { class: 'muted' }, `${Math.min(b.have, b.need)}/${b.need}`)),
+        h('div', { class: 'q-meta' }, h('span', { class: 'chip role' }, 'Daily'), h('span', { class: 'muted fine' }, 'resets at midnight')),
         h('div', { class: 'muted' }, b.text), meter('xp', Math.min(b.have, b.need), b.need),
         h('div', { class: 'q-meta' }, h('span', { class: 'chip own' }, `+${b.reward.xp} XP`), h('span', { class: 'chip gold' }, `+${b.reward.gold}g`), b.reward.item ? h('span', { class: 'chip own' }, b.reward.item) : null),
         h('button', { class: 'btn wide' + (ready ? ' goldbtn' : ''), disabled: !ready, onclick: () => {

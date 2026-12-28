@@ -20,7 +20,7 @@ It was enough, for now.
 
 @say San | “You mean... I didn't run away this time?”
 
-@say Soel | Mr. *(No.)*
+@say Soel | Mrr. *(No.)*
 
 I crouched and held out my hand, and he walked into it as though it had always been his place.
 
@@ -34,7 +34,7 @@ I crouched and held out my hand, and he walked into it as though it had always b
 
 @say San | “Then... show me.”
 
-@say Soel | Mr. *(Close your eyes. Breathe.)*
+@say Soel | Mrr. *(Close your eyes. Breathe.)*
 
 @codex NOTE — First bond established. Companion loyalty confirmed. Mutual trust initiated. Emotional stability: rising. Risk level: moderate.
 

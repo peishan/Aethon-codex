@@ -20,7 +20,7 @@ h1, h2, h3 { font-weight: normal; line-height: 1.2; }
 .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 
 /* title */
-.title { text-align: center; padding: 22vh 16px 0; min-height: 100vh; margin: -20px -16px 0; background-size: cover; background-position: center; }
+
 .title h1 { font-size: clamp(2rem, 7vw, 3.4rem); color: var(--gold); margin: 0 0 6px; letter-spacing: .04em; }
 .title p { color: var(--dim); margin: 0 0 34px; }
 .title .stack { max-width: 20rem; margin: 0 auto; }
@@ -238,6 +238,8 @@ body.in-story #app { max-width: 34rem; padding-left: 0; padding-right: 0; paddin
 .foe-info .hud-num { text-align: left; }
 .tag { display: inline-block; margin: 2px 4px 0 0; font-size: .62rem; padding: 1px 7px; border-radius: 999px; background: var(--hover); color: var(--accent-light); }
 .allies { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.strip-label { font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); margin: 8px 0 2px; }
+.party-strip.core { grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); margin-bottom: 4px; }
 .ally { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px; background: rgba(14,34,51,.92); border: 1px solid var(--line); border-radius: 14px; text-align: center; min-width: 0; }
 .ally.active { border-color: var(--accent-light); box-shadow: 0 0 14px #1e6a8a77; }
 .ally.down { opacity: .35; filter: grayscale(1); }
@@ -303,3 +305,20 @@ body.in-story #app { max-width: 34rem; padding-left: 0; padding-right: 0; paddin
 
 .comic-link { margin-right: auto; align-self: center; color: var(--accent-light); font-size: .8rem; text-decoration: none; border: 1px solid var(--line); border-radius: 6px; padding: 3px 10px; }
 a.btn { display: block; text-align: center; text-decoration: none; margin: 0 0 10px; }
+.card .log { max-height: none; }
+
+/* splash */
+.splash { text-align: center; min-height: calc(100vh - 40px); margin: -20px -16px 0; padding: 28px 16px 40px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at 50% 0%, #0d3a55 0%, #0a1c2c 55%, #07141f 100%); }
+.splash-cover { width: min(300px, 70vw); border: 3px solid #b8962e; border-radius: 8px; box-shadow: 0 0 30px rgba(232,197,71,.3), 0 0 60px rgba(0,0,0,.5);
+  animation: splashFloat 6s ease-in-out infinite, splashIn 1.2s ease-out; }
+.splash-title { font-family: Cinzel, Georgia, serif; font-size: clamp(1.7rem, 7vw, 2.5rem); font-weight: 700; color: #f3d77a; letter-spacing: .12em; margin: 22px 0 0;
+  text-shadow: 0 0 20px rgba(232,197,71,.45), 0 2px 4px rgba(0,0,0,.8); animation: splashFade 1s ease-out .4s both; }
+.splash-sub { font-style: italic; color: var(--dim); margin: 6px 0 0; animation: splashFade 1s ease-out .7s both; }
+.splash-quote { max-width: 26rem; font-style: italic; color: var(--gold); font-size: .92rem; margin: 14px 0 20px; animation: splashFade 1s ease-out .9s both; }
+.splash-btns { width: min(20rem, 100%); animation: splashFade 1s ease-out 1.1s both; }
+.btn.begin { font-family: Cinzel, Georgia, serif; letter-spacing: .1em; padding: 14px 18px; background: #1e6a8a; border-color: var(--gold); }
+@keyframes splashFloat { 50% { transform: translateY(-8px); } }
+@keyframes splashIn { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes splashFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .splash * { animation: none !important; } }

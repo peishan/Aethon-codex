@@ -18,7 +18,7 @@ We reached a broken plaza covered in vines and light. In the centre, a stone mon
 
 @say San | “Do I need to touch it?”
 
-@say Soel | Mr. *(No.)*
+@say Soel | Mrr. *(No.)*
 
 @say San | “Or understand it first?”
 
