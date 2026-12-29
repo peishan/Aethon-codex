@@ -66,7 +66,7 @@ export function zoneEncounter(zone, partyLevel, rng) {
 // Boss strength by chapter level. The party's power does not grow evenly (new members join at set chapters, the
 // level curve flattens), so a flat formula swings from too easy to too hard. These points were fitted with
 // tools/balance-sim.mjs so a party at the required level wins roughly 70-90% of the time throughout.
-const BOSS_EASE = [[1, 1.25], [12, 1.25], [16, 1.12], [20, 1.0], [26, 0.98], [30, 0.96], [35, 0.94], [40, 0.96], [45, 0.99], [50, 1.0], [57, 1.02], [70, 1.02]];
+export const BOSS_EASE = [[1, 1.22], [12, 1.16], [16, 1.12], [20, 1.04], [26, 1.04], [30, 1.0], [35, 0.88], [40, 0.83], [45, 0.84], [50, 0.86], [57, 0.85], [70, 0.85]];
 export function bossEase(level) {
   const t = BOSS_EASE;
   if (level <= t[0][0]) return t[0][1];
@@ -76,12 +76,17 @@ export function bossEase(level) {
   return t[t.length - 1][1];
 }
 
-export function bossFor(chapterEntry) {
+// Bosses grow with the number of fighters beyond four, so a party of seven (San, Soel and Joel plus four
+// companions) meets a tougher boss than a party of four.
+export const PARTY_SCALE = { hp: 1.0, atk: 0.75 };
+export function bossFor(chapterEntry, partySize = 4) {
   const name = chapterEntry.boss;
   const level = chapterEntry.level + 1;
   const boss = makeEnemy({ id: slug(name), name, icon: '👁️', level, kind: 'boss', art: `assets/bosses/${bossArtKey(name)}.jpg` });
   const f = bossEase(chapterEntry.level);
-  for (const k of ['hp', 'atk', 'mag']) boss.stats[k] = Math.round(boss.stats[k] * f);
+  const extra = Math.max(1, partySize / 4);
+  boss.stats.hp = Math.round(boss.stats.hp * f * Math.pow(extra, PARTY_SCALE.hp));
+  for (const k of ['atk', 'mag']) boss.stats[k] = Math.round(boss.stats[k] * f * Math.pow(extra, PARTY_SCALE.atk));
   return boss;
 }
 

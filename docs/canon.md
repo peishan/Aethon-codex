@@ -30,3 +30,7 @@ chapter is one higher than its comic file (comic ch62 = game 63 ... comic ch82g 
 ## Music
 
 `assets/audio/*.mp3` are re-encoded (80 kbps) copies of the tracks in Legends of Daybreak v2: story = The Forgotten Keep (kaazoom), hunts = Upbeat RPG Battle (vespidaze) and RPG Battle Chiptune (hauntsync), bosses = Battle Music (the_mountain), One Life Left to Live and Battle of the Abyss (psychronic), Battle of the Dragons, Under Siege (dummy_daniel). Check each track's licence on its original page before the repo is shared more widely. `src/audio.js` picks the track by scene and boss (`bossTrack`). The service worker never caches audio.
+
+## Party and boss balance
+
+San, Soel and Joel always fight and take no companion slot; up to four other companions join them (up to seven fighters). `bossFor(entry, partySize)` scales a boss's HP and attack for every fighter beyond four (`PARTY_SCALE`), on top of the per-level `BOSS_EASE` table. Both were fitted with `tools/balance-sim.mjs` (about 70-90% auto-battle wins at the required level up to level 35). Known limit: from level 35 on, the simulated seven-fighter party wins about as often a few levels under as at level, so the level gate matters little in the late game; `tests/balance.test.js` only checks the early and mid game for that reason.

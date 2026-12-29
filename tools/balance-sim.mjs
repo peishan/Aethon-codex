@@ -8,10 +8,14 @@ import { makeRng } from '../src/engine/rng.js';
 
 export const chapters = JSON.parse(fs.readFileSync(new URL('../content/index.json', import.meta.url))).books.flatMap((b) => b.chapters);
 
+// The real rule: San, Soel and Joel (once they have joined) always fight and take no slot; up to four other
+// companions can join them. The sim takes the first four companions to join.
+const CORE = ['san', 'soel', 'joel'];
 export function partyAt(chapterIndex, level) {
-  const ids = ['san'];
-  for (const c of chapters.slice(0, chapterIndex + 1)) for (const j of c.join || []) if (!ids.includes(j)) ids.push(j);
-  return ids.slice(0, 4).map((id) => { const st = statsAt(id, level); return { id, level, hp: st.hp, mp: st.mp }; });
+  const joined = ['san'];
+  for (const c of chapters.slice(0, chapterIndex + 1)) for (const j of c.join || []) if (!joined.includes(j)) joined.push(j);
+  const ids = [...joined.filter((id) => CORE.includes(id)), ...joined.filter((id) => !CORE.includes(id)).slice(0, 4)];
+  return ids.map((id) => { const st = statsAt(id, level); return { id, level, hp: st.hp, mp: st.mp }; });
 }
 
 export function fight(party, enemies, seed) {
@@ -33,8 +37,8 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
   console.log('Boss fights, party at the required level (rate / avg HP left / rounds):');
   chapters.forEach((c, i) => {
     if (!c.boss) return;
-    const r = winRate(partyAt(i, c.level), () => [bossFor(c)], runs);
-    const under = winRate(partyAt(i, Math.max(1, c.level - 5)), () => [bossFor(c)], runs);
+    const r = winRate(partyAt(i, c.level), () => [bossFor(c, partyAt(i, c.level).length)], runs);
+    const under = winRate(partyAt(i, Math.max(1, c.level - 5)), () => [bossFor(c, partyAt(i, c.level).length)], runs);
     console.log(`  ch${String(c.number).padStart(3)} L${c.level} ${c.boss.padEnd(28)} ${(r.rate * 100).toFixed(0).padStart(3)}%  hp ${(r.hp * 100).toFixed(0).padStart(3)}%  r${r.rounds.toFixed(1)}   | -5 levels: ${(under.rate * 100).toFixed(0)}%`);
   });
   console.log('Hunts at party level:');

@@ -62,7 +62,7 @@ const app = {
   },
   startQuest(entry) { app.state.reading = { id: entry.id }; app.persist(true); app.read(entry, false); },
   read(entry, replay) { app.readEntry = entry; app.replay = replay; app.go('read'); },
-  startBoss(entry) { beginBattle(app, { kind: 'boss', entry, enemies: [bossFor(entry)] }); },
+  startBoss(entry) { beginBattle(app, { kind: 'boss', entry, enemies: [bossFor(entry, app.state.active.length)] }); },
   startHunt(zone) { beginBattle(app, { kind: 'hunt', zone, enemies: zoneEncounter(zone, level(app.state), makeRng()) }); },
   showQuestResult(entry, r) { app.result = { entry, r }; app.go('result'); }
 };
