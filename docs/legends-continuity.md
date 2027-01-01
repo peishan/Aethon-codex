@@ -36,7 +36,7 @@ Aethon is the story that comes before and alongside Legends of Daybreak. This no
 ## Hooks already in the text
 
 - Ch 105-106: Soel's ancestor was the Held Line; "nothing should have to hold alone" (shaman theme: listening to what keeps holding).
-- Ch 117: Mezstorm's memory fragment "restore now / later" popup (the natural door into his other form).
+- Ch 117: Mezstorm's memory fragment popups: "restore now / later", then the recovered fragment itself (a reflection in rain, same eyes, a different shape, "Storms do not build doors"), kept UNRESOLVED on purpose. It hints at the other form without naming it or saying which shape spoke.
 - Ch 119: the door "opened on purpose" leads into the world Legends takes place in.
 
 ## Checklist for a new chapter
