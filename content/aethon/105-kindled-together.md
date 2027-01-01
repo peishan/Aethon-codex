@@ -40,6 +40,8 @@ Something dark moved in the trees. The fight came all at once.
 
 @say Iris | “Mind if Ash and I come with you a while? It has been a long time since going looking felt like something other than a solitary habit.”
 
+@choice Iris asks to travel with you, with Ash beside her. Accept them both? | ACCEPT | NOT YET ! | error: ERROR — She has held a line alone for a very long time. Asking you took more than she will admit. Please select ACCEPT.
+
 @say San | “We would like that. Soel agrees.”
 
 @say Soel | Mrr.
