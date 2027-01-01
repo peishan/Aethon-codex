@@ -10,6 +10,8 @@ We did not land in the world KW Liang left. We landed somewhere closer to it tha
 
 @codex CODEX ENTRY — KW LIANG. Origin: the world beyond the seam. Status: RETURNING. Memory: MOSTLY INTACT. Note: this is rare.
 
+@choice KW Liang asks to walk at the front, where he knows the ground. Allow it? | ALLOW | KEEP HIM BACK ! | error: ERROR — This is his world. He has waited a decade to walk it, and the party will not hold him behind them. Please select ALLOW.
+
 @say KW Liang | “This is not how I remember any of it looking.” He kept his voice low, checking every doorway twice before letting us pass. “Not worse. Just different. Longer, maybe. I do not know how much time passed here while I was gone.”
 
 @say Aisyah | “Does that scare you?” she asked. She did not mean it unkindly.
@@ -23,6 +25,8 @@ Joel found it first. A mark, cut fresh into a support beam, the edges not yet we
 I crossed the room. It was small, almost apologetic, tucked at knee height where anyone moving fast would miss it and anyone moving carefully never would. Behind me, Liang's breath caught.
 
 @say KW Liang | “That is ours. That is how the Bunnies marked a place that was still safe. They are still out there. They are still choosing to survive on purpose.”
+
+@choice Liang asks to lead the search for the Bunnies. Accept him as guide? | ACCEPT | REFUSE ! | error: ERROR — No one else can read the marks his people left. He must guide. Please select ACCEPT.
 
 @codex QUEST UPDATED — Find the Bunnies. Progress: a trace, weeks old. Hope: RESTORED.
 

@@ -24,6 +24,8 @@ Mimi arrived a minute later, unsurprised to find us already talking about it. Of
 
 @say Mimi | “It has not finished deciding what it is. That is the honest answer. Not a door yet. Something that might become one.”
 
+@choice Mimi offers to share what her Dreamsight shows of the crossing. Accept her reading? | ACCEPT | DECLINE ! | error: ERROR — Mimi already knows what she will show you. Declining would only make her say it twice. Please select ACCEPT.
+
 @say Joel | “Not for us. Not yet,” Joel said slowly, and I heard it the moment he did. Mimi's own words, handed back to us from a conversation so old that I only held it in pieces. “Does ‘not yet’ still hold?”
 
 @say Mimi | “It holds. It is just not the same ‘not yet’ any more. It used to mean never. Now it means when.”

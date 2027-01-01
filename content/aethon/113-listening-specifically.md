@@ -14,6 +14,8 @@ Mimi was the first to say it out loud.
 
 @say Mimi | “To how we move. What we do when we meet something new. Whether we flinch. It is working out what a visitor is supposed to mean, and it is taking notes.”
 
+@choice Mimi asks you to trust her reading of the world: undecided, not broken. Do you? | TRUST HER | DOUBT HER ! | error: ERROR — Mimi has not been wrong about a door yet. The Codex cannot record doubt against her. Please select TRUST HER.
+
 @codex SYSTEM NOTICE — An observing process has registered the party. Purpose: UNKNOWN. Method: imitation. Request: (none).
 
 The ground behaved differently after that. When we were careful, the paths firmed up. When Zaki got impatient and kicked a stone, the stone rolled for much too long and the hill it rolled down learned, very quickly, to be a hill.
