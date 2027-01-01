@@ -30,4 +30,6 @@ By evening we reached what Jorvin's reader called the Waiting Shape. It sat in a
 
 @say Aisyah | “It is not hostile,” Aisyah said, very softly, hands away from her daggers. “It is asking.”
 
+@choice Aisyah asks you to stand down and let the shape come to you. Agree? | STAND DOWN | KEEP READY ! | error: ERROR — Aisyah has read the shape and she does not read wrong. A raised weapon would answer a question nobody asked. Please select STAND DOWN.
+
 @choice The Waiting Shape has noticed you. How will you meet it? | LISTEN => Listening chosen. The shape shifts, a little. It seems to be practising the idea of being heard. | STRIKE FIRST ! | error: ERROR — The shape has not acted against you. Striking first would teach it the wrong thing about visitors. Please choose again.

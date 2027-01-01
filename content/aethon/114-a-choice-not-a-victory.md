@@ -18,6 +18,8 @@ I understood that around the third exchange. Every time we hit it, it became a l
 
 So we changed how we fought. Aisyah stopped aiming to wound and aimed only to disarm. Eliz healed it, once, clumsily, and it flinched at the kindness as if it had never been offered. Mezstorm called a storm and held it back, and the held storm became a kind of weather the thing could live inside.
 
+@choice Eliz asks permission to heal An Unwritten Thing. Permit it? | PERMIT | FORBID ! | error: ERROR — Eliz has never once refused to heal what was hurting, and the Codex will not be the first to forbid her. Please select PERMIT.
+
 It grew quieter. Not weaker. Quieter, the way a crowd quiets when someone finally says something true.
 
 @say Soel | Mrr.

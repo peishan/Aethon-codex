@@ -20,6 +20,8 @@ Everyone was there. Senedra and Zaki. Eliz. Aldric and Wren. Liang at the back, 
 
 @say San | “I know. That is why I think I can.”
 
+@choice Eliz offers you one last chance to turn back, for free. Decline the offer? | DECLINE IT | TURN BACK ! | error: ERROR — No one here is asking to turn back, and Eliz knows it. She was only making sure the choice stayed yours. Please select DECLINE IT.
+
 I stepped forward. My hand rose to the door the way it had risen to the first one, long ago, in the first ruins, when I had a cat at my knee and nothing in my head but questions. The wood was cool and a little rough. My pencil words were warm under my palm, as if the grain had been listening.
 
 @say Mimi | “Whatever is on the other side, it is still deciding. It does not know yet what you are going to mean to it.”
