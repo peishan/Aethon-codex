@@ -16,6 +16,8 @@ Eventually he said, very quietly, “I know this.”
 
 @codex CODEX ENTRY UPDATED — VAREL FARSEER. Discovery: the language he has been writing in was begun by someone else. Emotional response: PENDING.
 
+@choice Varel asks: may he stay with the party now that he is no longer alone in his work? | WELCOME HIM => Varel is added to the Codex as a companion, not a teacher. He says the word is lighter than he expected. | NOT YET ! | error: ERROR — He has been at the party’s side since the seam. He cannot be turned away now. Please select WELCOME HIM.
+
 @say San | “Is that a terrible thing to find out?”
 
 Varel was silent. I watched it work through him: the years in the tower, the private notebooks, the decades of believing that every breakthrough was his alone to carry.

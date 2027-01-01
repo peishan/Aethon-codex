@@ -16,6 +16,8 @@ Not this morning. He stood in the camp holding a salvaged reader in both hands, 
 
 @say San | “Both ways,” I repeated. The words took a moment to land. They were exactly the sentence I had been braced to hear for a very long time, and they still knocked the wind out of me.
 
+@choice Jorvin offers his salvaged reader to track the crossing. Accept it? | ACCEPT | DECLINE ! | error: ERROR — Jorvin has held that reader in both hands all morning. Refusing it now would be refusing him. Please select ACCEPT.
+
 @codex SYSTEM MESSAGE — Unregistered structure detected. Location: beyond the last marked road. Classification: UNDEFINED. Direction of pull: BOTH.
 
 Mimi arrived a minute later, unsurprised to find us already talking about it. Of course she knew. She always already knows, in whatever way Mimi knows things.

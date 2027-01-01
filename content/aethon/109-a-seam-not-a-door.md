@@ -10,6 +10,8 @@ Varel Farseer came to the camp the night we got back, and he did not bring a scr
 
 @codex CODEX ENTRY — VAREL FARSEER. Class: Farseer. Role: Teacher of the long view. Status: RELUCTANT.
 
+@choice Varel Farseer asks to open the seam with the party beside him. Grant permission? | GRANT | REFUSE ! | error: ERROR — Varel does not ask lightly, and the seam cannot be opened alone. Please select GRANT.
+
 @say Varel | “I have felt something wrong about that territory for longer than any of you have had a report to explain it. I had no reason to act on it before. I have one now.”
 
 He sent for Mimi. She arrived already half-certain what he was going to ask.
