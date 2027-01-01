@@ -5,6 +5,7 @@ import { portraitFor } from '../data/characters.js';
 import { completeQuest } from '../engine/quests.js';
 import { CHARACTERS } from '../data/characters.js';
 import { SCENE_ART } from '../data/scenes.js';
+import { COMIC_CROPS, COMIC_PAGES } from '../data/crops.js';
 import { bossArtKey } from '../data/enemies.js';
 
 const sizes = [1, 1.1, 1.2, 1.35, 1.5, 1.7];
@@ -16,15 +17,15 @@ export function applyReadingSize() {
 
 // The chapter plays as a visual novel: one beat at a time over scene art, with a portrait box for speech,
 // a plain box for narration, a system panel for the Codex and a popup for its questions.
-// Comic page file for a game chapter: the comic's bonus page ch61b is chapter 62, so later chapters sit one file earlier.
-const comicFile = (n) => (n <= 61 ? `ch${String(n).padStart(2, '0')}` : n === 62 ? 'ch61b' : `ch${n - 1}`);
+const comicFile = (n) => COMIC_PAGES[n - 1] || 'ch01';
 
 // replay=true: a finished chapter opened from the quest list, with no rewards.
 export async function renderReader(app, entry, replay) {
   const ch = await loadChapter(entry);
   const beats = ch.blocks;
   const total = beats.length;
-  const hasScene = SCENE_ART.has(entry.number), sceneSrc = `assets/scenes/${entry.number}.jpg`;
+  const hasScene = SCENE_ART.has(entry.number) || COMIC_CROPS.has(entry.number);
+  const sceneSrc = SCENE_ART.has(entry.number) ? `assets/scenes/${entry.number}.jpg` : `assets/comic-crops/${entry.number}.jpg`;
   const answered = new Set();
   let i = 0;
 
