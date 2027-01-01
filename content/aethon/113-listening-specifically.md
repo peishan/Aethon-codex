@@ -1,0 +1,29 @@
+---
+id: a113
+number: 113
+title: Listening, Specifically
+quote: It is not broken. It is undecided.
+level: 68
+written: true
+---
+Mimi was the first to say it out loud.
+
+@say Mimi | “It is not broken. Everyone keeps calling it broken. It is just genuinely undecided. And it has been listening to us. Specifically.”
+
+@say Joel | “To what?”
+
+@say Mimi | “To how we move. What we do when we meet something new. Whether we flinch. It is working out what a visitor is supposed to mean, and it is taking notes.”
+
+@codex SYSTEM NOTICE — An observing process has registered the party. Purpose: UNKNOWN. Method: imitation. Request: (none).
+
+The ground behaved differently after that. When we were careful, the paths firmed up. When Zaki got impatient and kicked a stone, the stone rolled for much too long and the hill it rolled down learned, very quickly, to be a hill.
+
+@say Zaki | “I am not saying it is my fault. I am saying I will not kick anything else.”
+
+@say Senedra | “That would be the first time.”
+
+By evening we reached what Jorvin's reader called the Waiting Shape. It sat in a clearing that had not been there an hour earlier, the way a held breath sits in a room. I could not describe it. Not large. Not small. A presence that leaned in the direction of us, and waited.
+
+@say Aisyah | “It is not hostile,” Aisyah said, very softly, hands away from her daggers. “It is asking.”
+
+@choice The Waiting Shape has noticed you. How will you meet it? | LISTEN => Listening chosen. The shape shifts, a little. It seems to be practising the idea of being heard. | STRIKE FIRST ! | error: ERROR — The shape has not acted against you. Striking first would teach it the wrong thing about visitors. Please choose again.

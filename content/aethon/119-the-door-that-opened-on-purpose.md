@@ -1,0 +1,39 @@
+---
+id: a119
+number: 119
+title: The Door That Opened on Purpose
+quote: The hand on the latch was mine.
+level: 70
+written: true
+---
+We went back to the familiar door.
+
+Every one of us had left a mark on it by then. Pencil words, scratched initials, a paw print in something Zaki claimed was ink. The door had become a kind of ledger of the people who had stood in front of it and chosen, on some day, not to open it yet.
+
+@codex FINAL QUEST AVAILABLE — Open the door. Requirement: none. Restriction: none. Recommended action: NONE. The Codex has no recommendation. For the first time, it is not sure what it wants.
+
+Everyone was there. Senedra and Zaki. Eliz. Aldric and Wren. Liang at the back, hand steady on his pack. Mimi, with Aisy's fingers laced through hers. Varel in the doorway, not quite crossing. Joel at my shoulder. Soel in front of the door, tail curled round his feet, looking up at me with the patience of someone who had already made up his mind.
+
+@say Eliz | “You do not have to,” Eliz said gently. “That is still true. We can turn around. It will wait for us the way it has been waiting.”
+
+@say San | “I know. That is why I think I can.”
+
+I stepped forward. My hand rose to the door the way it had risen to the first one, long ago, in the first ruins, when I had a cat at my knee and nothing in my head but questions. The wood was cool and a little rough. My pencil words were warm under my palm, as if the grain had been listening.
+
+@say Mimi | “Whatever is on the other side, it is still deciding. It does not know yet what you are going to mean to it.”
+
+@say Mezstorm | “Storms do not build doors. But we can open one.”
+
+Joel put his hand on my shoulder, lightly, the way he had on the morning I almost ended the world in my sleep and he said, calmly, breakfast. Aisyah stood on my right. Behind me, one by one, the others fell into place.
+
+@codex SYSTEM MESSAGE — A choice has been detected that the Codex did not write. Both answers are valid.
+
+@choice Open the door? | OPEN => Latch pressed. The door gives easily, without a sound, the way a door gives when it has been meant to open for a long time and has simply been waiting for someone to ask it properly. | NOT YET => Recorded. The door waits. It has always waited. San smiles, and presses the latch anyway. It was never really not yet. It was only not until we were ready.
+
+No one drafted it for me. No one pulled. The hand on the latch was mine.
+
+A thin line of light slid along the edge of the frame. Warm, familiar, ordinary. The exact colour of afternoon.
+
+@codex QUEST COMPLETE — The Door That Opened on Purpose. Reward: EVERYTHING WE CARRIED. Next quest: (blank). Name field left open. Suggested action: choose one together.
+
+The door opened on purpose.

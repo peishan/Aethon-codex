@@ -35,7 +35,7 @@ export async function renderReader(app, entry, replay) {
   const boxHost = h('div', { class: 'vn-dialogue-wrap' });
   const nav = h('div', { class: 'vn-nav' });
   const tools = h('div', { class: 'reading-tools' },
-    h('a', { class: 'comic-link', href: `comic/index.html#${comicFile(entry.number)}` }, '📖 Comic page'),
+    COMIC_PAGES[entry.number - 1] ? h('a', { class: 'comic-link', href: `comic/index.html#${comicFile(entry.number)}` }, '📖 Comic page') : h('span', { class: 'comic-link none' }, 'Book 7 · written from the Daybreak story'),
     h('button', { 'aria-label': 'Smaller text', onclick: () => { sizeIdx = Math.max(0, sizeIdx - 1); applyReadingSize(); } }, 'A−'),
     h('button', { 'aria-label': 'Larger text', onclick: () => { sizeIdx = Math.min(sizes.length - 1, sizeIdx + 1); applyReadingSize(); } }, 'A+'));
 

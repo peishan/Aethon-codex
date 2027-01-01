@@ -958,6 +958,118 @@
      "written": true
     }
    ]
+  },
+  {
+   "id": "aethon-7",
+   "title": "Book 7 \u2014 The Door That Opens on Purpose",
+   "chapters": [
+    {
+     "id": "a107",
+     "number": 107,
+     "title": "Not a Door Yet",
+     "file": "content/aethon/107-not-a-door-yet.md",
+     "level": 65,
+     "written": true
+    },
+    {
+     "id": "a108",
+     "number": 108,
+     "title": "Not the Old World",
+     "file": "content/aethon/108-not-the-old-world.md",
+     "level": 65,
+     "written": true
+    },
+    {
+     "id": "a109",
+     "number": 109,
+     "title": "A Seam, Not a Door",
+     "file": "content/aethon/109-a-seam-not-a-door.md",
+     "level": 66,
+     "written": true
+    },
+    {
+     "id": "a110",
+     "number": 110,
+     "title": "A Mark, on Purpose",
+     "file": "content/aethon/110-a-mark-on-purpose.md",
+     "level": 66,
+     "written": true
+    },
+    {
+     "id": "a111",
+     "number": 111,
+     "title": "Something Noticed Us First",
+     "file": "content/aethon/111-something-noticed-us-first.md",
+     "level": 67,
+     "written": true
+    },
+    {
+     "id": "a112",
+     "number": 112,
+     "title": "A Shape You Would Know Anywhere",
+     "file": "content/aethon/112-a-shape-you-would-know-anywhere.md",
+     "level": 67,
+     "written": true
+    },
+    {
+     "id": "a113",
+     "number": 113,
+     "title": "Listening, Specifically",
+     "file": "content/aethon/113-listening-specifically.md",
+     "level": 68,
+     "written": true
+    },
+    {
+     "id": "a114",
+     "number": 114,
+     "title": "A Choice, Not a Victory",
+     "file": "content/aethon/114-a-choice-not-a-victory.md",
+     "level": 68,
+     "written": true,
+     "boss": "An Unwritten Thing"
+    },
+    {
+     "id": "a115",
+     "number": 115,
+     "title": "A Language Someone Else Began",
+     "file": "content/aethon/115-a-language-someone-else-began.md",
+     "level": 69,
+     "written": true
+    },
+    {
+     "id": "a116",
+     "number": 116,
+     "title": "Not Yet, On Purpose",
+     "file": "content/aethon/116-not-yet-on-purpose.md",
+     "level": 69,
+     "written": true,
+     "boss": "The Draft That Kept Drawing"
+    },
+    {
+     "id": "a117",
+     "number": 117,
+     "title": "What Mez Gave Up",
+     "file": "content/aethon/117-what-mez-gave-up.md",
+     "level": 70,
+     "written": true
+    },
+    {
+     "id": "a118",
+     "number": 118,
+     "title": "How Aisyah Carries It",
+     "file": "content/aethon/118-how-aisyah-carries-it.md",
+     "level": 70,
+     "written": true
+    },
+    {
+     "id": "a119",
+     "number": 119,
+     "title": "The Door That Opened on Purpose",
+     "file": "content/aethon/119-the-door-that-opened-on-purpose.md",
+     "level": 70,
+     "written": true
+    }
+   ]
   }
  ]
 }
