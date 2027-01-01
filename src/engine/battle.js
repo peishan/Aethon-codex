@@ -17,6 +17,9 @@ export function createBattle(members, enemies, rng) {
 }
 
 const alive = (xs) => xs.filter((x) => x.hp > 0);
+// Eliz and Soel can never be reduced below 1 HP. They stay on their feet (and keep healing) but do not count towards keeping the party alive: once everyone else is down the fight is lost.
+export const UNDYING = new Set(['eliz', 'soel']);
+const spent = (x) => x.side === 'party' && UNDYING.has(x.id) && x.hp <= 1;
 
 function startRound(b) {
   b.round += 1;
@@ -41,7 +44,7 @@ export function advance(b) {
 
 function checkEnd(b) {
   if (!alive(b.enemies).length) { b.over = true; b.won = true; b.current = null; b.log.push('Victory.'); return true; }
-  if (!alive(b.party).length) { b.over = true; b.won = false; b.current = null; b.log.push('The party falls.'); return true; }
+  if (!alive(b.party).filter((x) => !UNDYING.has(x.id)).length) { b.over = true; b.won = false; b.current = null; b.log.push('The party falls.'); return true; }
   return false;
 }
 
@@ -58,12 +61,14 @@ function magicDamage(att, def, rng, power) {
 }
 
 function hit(b, target, dmg, who, verb) {
-  target.hp = Math.max(0, target.hp - dmg);
-  b.log.push(`${who.name} ${verb} ${target.name} for ${dmg}.` + (target.hp === 0 ? ` ${target.name} is down.` : ''));
+  const floor = target.side === 'party' && UNDYING.has(target.id) ? 1 : 0;
+  target.hp = Math.max(floor, target.hp - dmg);
+  b.log.push(`${who.name} ${verb} ${target.name} for ${dmg}.` + (target.hp === 0 ? ` ${target.name} is down.` : floor && target.hp === 1 ? ` ${target.name} refuses to fall.` : ''));
 }
 
 function enemyTurn(b, e) {
-  const targets = alive(b.party);
+  let targets = alive(b.party).filter((x) => !spent(x));
+  if (!targets.length) targets = alive(b.party);
   if (!targets.length) return;
   e.turns += 1;
   // goes for the lowest-HP target about half the time, otherwise anyone

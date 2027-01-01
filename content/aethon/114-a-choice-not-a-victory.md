@@ -22,6 +22,10 @@ So we changed how we fought. Aisyah stopped aiming to wound and aimed only to di
 
 It grew quieter. Not weaker. Quieter, the way a crowd quiets when someone finally says something true.
 
+@say Ser Aldric | “A lance is for holding a line, not for winning an argument,” Ser Aldric said, and lowered his, point to the ground. “If it learns from us, let it learn that a knight can stop.”
+
+@choice Ser Aldric asks to lower his lance and stand down from the attack. Allow it? | ALLOW | ORDER HIM TO STRIKE ! | error: ERROR — The thing is learning from every blow, and he is the one who knows how to refuse one. Please select ALLOW.
+
 @say Soel | Mrr.
 
 Soel walked up to it, sat down, and began washing his face. The Unwritten Thing tilted toward him, enormous and shapeless, and settled.

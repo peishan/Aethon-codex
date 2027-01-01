@@ -78,12 +78,20 @@ export function bossEase(level) {
 
 // Bosses grow with the number of fighters beyond four, so a party of seven (San, Soel and Joel plus four
 // companions) meets a tougher boss than a party of four.
+// Eliz and Soel cannot be reduced below 1 HP, which makes every fight easier; bosses are scaled up to match.
+export const UNDYING_EASE = [[1, 1.3], [30, 1.3], [38, 1.12], [60, 1.08]];
+function undyingFactor(level) {
+  const t = UNDYING_EASE;
+  if (level <= t[0][0]) return t[0][1];
+  for (let i = 1; i < t.length; i++) if (level <= t[i][0]) { const [a, fa] = t[i - 1], [b, fb] = t[i]; return fa + (fb - fa) * (level - a) / (b - a); }
+  return t[t.length - 1][1];
+}
 export const PARTY_SCALE = { hp: 1.0, atk: 0.75 };
 export function bossFor(chapterEntry, partySize = 4) {
   const name = chapterEntry.boss;
   const level = chapterEntry.level + 1;
   const boss = makeEnemy({ id: slug(name), name, icon: '👁️', level, kind: 'boss', art: `assets/bosses/${bossArtKey(name)}.jpg` });
-  const f = bossEase(chapterEntry.level);
+  const f = bossEase(chapterEntry.level) * undyingFactor(chapterEntry.level);
   const extra = Math.max(1, partySize / 4);
   boss.stats.hp = Math.round(boss.stats.hp * f * Math.pow(extra, PARTY_SCALE.hp));
   for (const k of ['atk', 'mag']) boss.stats[k] = Math.round(boss.stats[k] * f * Math.pow(extra, PARTY_SCALE.atk));

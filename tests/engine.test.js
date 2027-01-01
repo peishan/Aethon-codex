@@ -118,3 +118,13 @@ test('boss art keys match the art file names', () => {
   assert.equal(bossArtKey('Robin C.'), 'robin');
   assert.equal(bossFor({ boss: 'Frost Queen', level: 18 }).art, 'assets/bosses/frostqueen.jpg');
 });
+
+test('Eliz and Soel are never reduced below 1 HP and do not keep a lost party alive', () => {
+  const strong = makeEnemy({ id: 'brute', name: 'Brute', level: 60, kind: 'boss' });
+  const b = createBattle([member('eliz', 3), member('soel', 3), member('san', 3)], [strong], makeRng(4));
+  for (let i = 0; i < 60 && !b.over; i++) auto(b);
+  for (const p of b.party.filter((x) => x.id === 'eliz' || x.id === 'soel')) assert.ok(p.hp >= 1, `${p.id} hp ${p.hp}`);
+  assert.ok(b.over && !b.won, 'the party falls once the others are down');
+  settle(b);
+  assert.ok(b.party.every((p) => p.ref.hp >= 1));
+});
