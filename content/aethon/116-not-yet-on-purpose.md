@@ -20,6 +20,14 @@ It was already working on the familiar door. The plain one with the worn latch. 
 
 @say Joel | “We can stop it.”
 
+@say Ser Aldric | “Then I will hold the line,” Ser Aldric said, already stepping between the light and the door, shield low and steady. “I have held worse for less.”
+
+@choice Ser Aldric asks to take the front and hold the draft back. Assign him the line? | ASSIGN | TAKE IT YOURSELF ! | error: ERROR — Holding a line is the one thing he has never failed at, and he is asking to do it. Taking it from him would be taking his oath. Please select ASSIGN.
+
+@say Sister Wren | “And I will keep him standing,” Sister Wren said quietly, her hand already raised in the old gesture. “Someone should always be at the back of the one who holds.”
+
+@choice Sister Wren asks to keep watch over the party while the draft is stopped. Grant her blessing? | GRANT | REFUSE ! | error: ERROR — Her blessing is not a favour. It is the oldest thing she has left to give. Please select GRANT.
+
 @say San | “We can stop it. And then we can leave it closed.” The words came out steadier than I felt. “Not because we cannot open it. Because it should be us who decides when.”
 
 @codex SYSTEM WARNING — The Codex recommends completing the door. Probability of success: HIGH. Recommended action: PROCEED.

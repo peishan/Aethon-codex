@@ -16,6 +16,8 @@ Everyone was there. Senedra and Zaki. Eliz. Aldric and Wren. Liang at the back, 
 
 @choice Senedra and Zaki ask to stand at your back when the door opens. Accept? | ACCEPT | ASK THEM TO WAIT ! | error: ERROR — They have stood behind you since the first ruins. They cannot be asked to wait now. Please select ACCEPT.
 
+@choice Ser Aldric and Sister Wren ask to stand at the door, as they stood at the first ruin that taught them to believe again. Accept? | ACCEPT | ASK THEM TO WAIT ! | error: ERROR — Neither of them has ever waited at a door while the rest went through. Please select ACCEPT.
+
 @say Eliz | “You do not have to,” Eliz said gently. “That is still true. We can turn around. It will wait for us the way it has been waiting.”
 
 @say San | “I know. That is why I think I can.”
