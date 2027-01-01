@@ -24,6 +24,8 @@ The ground behaved differently after that. When we were careful, the paths firme
 
 @say Senedra | “That would be the first time.”
 
+@choice Zaki pledges not to kick anything else in the undecided world. Record the pledge? | RECORD | IGNORE ! | error: ERROR — Senedra has already heard it, and the ground is listening. A pledge this specific must be recorded. Please select RECORD.
+
 By evening we reached what Jorvin's reader called the Waiting Shape. It sat in a clearing that had not been there an hour earlier, the way a held breath sits in a room. I could not describe it. Not large. Not small. A presence that leaned in the direction of us, and waited.
 
 @say Aisyah | “It is not hostile,” Aisyah said, very softly, hands away from her daggers. “It is asking.”

@@ -14,6 +14,8 @@ Every one of us had left a mark on it by then. Pencil words, scratched initials,
 
 Everyone was there. Senedra and Zaki. Eliz. Aldric and Wren. Liang at the back, hand steady on his pack. Mimi, with Aisy's fingers laced through hers. Varel in the doorway, not quite crossing. Joel at my shoulder. Soel in front of the door, tail curled round his feet, looking up at me with the patience of someone who had already made up his mind.
 
+@choice Senedra and Zaki ask to stand at your back when the door opens. Accept? | ACCEPT | ASK THEM TO WAIT ! | error: ERROR — They have stood behind you since the first ruins. They cannot be asked to wait now. Please select ACCEPT.
+
 @say Eliz | “You do not have to,” Eliz said gently. “That is still true. We can turn around. It will wait for us the way it has been waiting.”
 
 @say San | “I know. That is why I think I can.”
