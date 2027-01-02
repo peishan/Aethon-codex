@@ -48,6 +48,8 @@ Technology from your world does not speak the same language as Aethon. The phone
 
 @codex OTHERS WHO CAME THROUGH — Jorvin. Role: Craftsman. Expert in repair and engineering. Arrived before us. Memory link: incomplete. Zul. Role: Transporter. Moves people and goods between zones. Arrived before us. Memory link: incomplete.
 
+@codex NEW SERVICES — Jorvin’s Workshop and Zul’s Crossing Cart are now open. Weapons, armour and charms made from what washed up before you. Find them under Traders on the Hunt screen.
+
 @choice The Codex has located Jorvin, Craftsman, who arrived before you. Add him to your allies? | ADD JORVIN | LATER ! | error: ERROR — Jorvin has been repairing your gear since before you knew his name. He cannot be left off the list. Please select ADD JORVIN.
 
 There are people from before, like us. We don't remember them yet.

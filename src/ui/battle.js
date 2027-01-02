@@ -9,7 +9,7 @@ import { recordBattle, completeQuest, rest } from '../engine/quests.js';
 // ctx: { kind:'hunt', zone, enemies } | { kind:'boss', entry, enemies }
 export function beginBattle(app, ctx) {
   const lvl = level(app.state);
-  const members = app.state.active.map((id) => { const m = app.state.party.find((p) => p.id === id); return { id, level: lvl, hp: m.hp, mp: m.mp }; });
+  const members = app.state.active.map((id) => { const m = app.state.party.find((p) => p.id === id); return { id, level: lvl, hp: m.hp, mp: m.mp, gear: m.gear }; });
   app.battle = { ctx, b: createBattle(members, ctx.enemies, makeRng()), pick: null, autoOn: false, reward: null, rewardLines: [] };
   app.go('battle');
 }
@@ -36,7 +36,7 @@ function applyResult(app) {
   }
   if (level(state) > before) {
     lines.push(`Level up! You are now level ${level(state)}.`);
-    for (const p of bt.b.party) p.stats = statsAt(p.id, level(state)); // the cards show the new maximums
+    for (const p of bt.b.party) p.stats = statsAt(p.id, level(state), p.ref.gear); // the cards show the new maximums
   }
   bt.rewardLines = lines;
   app.persist(true);

@@ -11,6 +11,7 @@ export function newGame() {
     v: SAVE_VERSION,
     xp: 0, gold: 100, startDay: localDay(),
     inventory: { tonic: 2 },
+    gear: {},                        // owned gear: item id -> count
     party: [newMember('san')],
     active: ['san'],                 // core members plus up to 4 companions
     completed: [],                   // chapter ids whose quest is done
@@ -28,6 +29,8 @@ export const isCore = (id) => CORE.includes(id);
 export const slotsUsed = (state) => state.active.filter((id) => !isCore(id)).length;
 // Older saves: make sure every core member that has joined is in the battle party.
 export function ensureCore(state) {
+  state.gear = state.gear || {};
+  for (const m of state.party) m.gear = m.gear || {};
   for (const id of CORE) if (state.party.some((m) => m.id === id) && !state.active.includes(id)) state.active.push(id);
 }
 export const level = (state) => levelFromXp(state.xp);

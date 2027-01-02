@@ -144,3 +144,34 @@ test('@choice parses right, wrong and free options', () => {
   assert.equal(ch.blocks[1].options[1].reply, 'two');
   assert.throws(() => parseChapter('---\nid: x\ntitle: T\n---\n@choice Q | A !| B !'), /at least two|right option/);
 });
+
+import { GEAR, GEAR_LIST, VENDORS } from '../src/data/gear.js';
+import { buyGear, equip, free, gearBonus, stockFor, chapterReached, vendorOpen } from '../src/engine/gear.js';
+import { statsAt as statsAtG } from '../src/engine/progress.js';
+
+test('gear is gated by story progress and sold by the right trader', () => {
+  const s = newGame();
+  assert.equal(chapterReached(s), 1);
+  assert.ok(stockFor(s, 'codex').every((g) => g.chapter <= 1));
+  assert.ok(!vendorOpen(s, 'jorvin') && !vendorOpen(s, 'zul'));
+  s.gold = 99999; s.completed = ['a075'];
+  assert.ok(vendorOpen(s, 'jorvin') && vendorOpen(s, 'zul'));
+  assert.ok(buyGear(s, 'charge_blade'));
+  assert.ok(!buyGear(s, 'held_line_blade'), 'chapter 107 stock is not open yet');
+  for (const g of GEAR_LIST) assert.ok(VENDORS[g.vendor] && g.chapter >= VENDORS[g.vendor].from, g.id);
+});
+
+test('equipping gear raises stats, one copy per owner', () => {
+  const s = newGame(); s.gold = 999;
+  s.party.push({ id: 'joel', hp: 1, mp: 1 });
+  assert.ok(buyGear(s, 'rainworn_blade'));
+  assert.ok(equip(s, 'san', 'weapon', 'rainworn_blade'));
+  assert.ok(!equip(s, 'joel', 'weapon', 'rainworn_blade'), 'only one copy owned');
+  assert.ok(!equip(s, 'san', 'armor', 'rainworn_blade'), 'wrong slot');
+  const san = s.party.find((m) => m.id === 'san');
+  assert.equal(statsAtG('san', 5, san.gear).atk, statsAtG('san', 5).atk + GEAR.rainworn_blade.bonus.atk);
+  assert.equal(free(s, 'rainworn_blade'), 0);
+  assert.ok(equip(s, 'san', 'weapon', null));
+  assert.equal(free(s, 'rainworn_blade'), 1);
+  assert.deepEqual(gearBonus({}), {});
+});

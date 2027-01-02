@@ -2,10 +2,25 @@ import { h, meter, art } from './dom.js';
 import { level, MAX_ACTIVE, isCore, slotsUsed } from '../state.js';
 import { CHARACTERS, SKILLS, ITEMS } from '../data/characters.js';
 import { statsAt } from '../engine/progress.js';
+import { GEAR, SLOTS, bonusText } from '../data/gear.js';
+import { equip, free, ensureGear } from '../engine/gear.js';
 
 export function renderParty(app) {
   const { state } = app;
   const lvl = level(state);
+  ensureGear(state);
+  const setGear = (m, slot, id) => {
+    if (!equip(state, m.id, slot, id || null)) { app.toast('That item is already on someone else.'); return app.render(); }
+    const st = statsAt(m.id, lvl, m.gear); m.hp = Math.min(m.hp, st.hp); m.mp = Math.min(m.mp, st.mp);
+    app.persist(true); app.render();
+  };
+  const gearRow = (m, slot) => {
+    const cur = m.gear[slot];
+    const opts = Object.values(GEAR).filter((g) => g.slot === slot && (g.id === cur || free(state, g.id) > 0));
+    return h('label', { class: 'gear-row' }, h('span', {}, SLOTS[slot]),
+      h('select', { 'aria-label': `${CHARACTERS[m.id].name} ${SLOTS[slot]}`, onchange: (e) => setGear(m, slot, e.target.value) },
+        h('option', { value: '' }, '— none —'), opts.map((g) => h('option', { value: g.id, selected: g.id === cur }, `${g.name} (${bonusText(g.bonus)})`))));
+  };
   const toggle = (id) => {
     const on = state.active.includes(id);
     if (isCore(id)) return;
@@ -25,7 +40,7 @@ export function renderParty(app) {
       return h('div', { class: 'slot' + (c ? '' : ' empty') }, c ? art(c.portrait, c.name, 'slot-img') : h('div', { class: 'slot-img slot-plus' }, '+'), h('span', {}, c ? c.name : 'Empty'));
     })),
     h('div', { class: 'party-grid' }, state.party.map((m) => {
-      const c = CHARACTERS[m.id], st = statsAt(m.id, lvl), on = state.active.includes(m.id);
+      const c = CHARACTERS[m.id], st = statsAt(m.id, lvl, m.gear), on = state.active.includes(m.id);
       return h('section', { class: 'hero' + (on ? ' on' : '') },
         on ? h('span', { class: 'hero-badge' }, isCore(m.id) ? 'Core' : 'In the fight') : null,
         h('div', { class: 'hero-face' }, art(c.portrait, `${c.name} portrait`, 'hero-img')),
@@ -33,6 +48,7 @@ export function renderParty(app) {
         h('div', { class: 'hud-row' }, h('span', { class: 'hud-lbl' }, 'HP'), h('div', { class: 'hud-bar' }, meter('hp', m.hp, st.hp)), h('span', { class: 'hud-num' }, `${m.hp}/${st.hp}`)),
         h('div', { class: 'hud-row' }, h('span', { class: 'hud-lbl' }, 'MP'), h('div', { class: 'hud-bar' }, meter('mp', m.mp, st.mp)), h('span', { class: 'hud-num' }, `${m.mp}/${st.mp}`)),
         h('div', { class: 'stat-chips' }, ['atk', 'def', 'mag', 'spd'].map((k) => h('span', {}, h('b', {}, k.toUpperCase()), ' ' + st[k]))),
+        h('div', { class: 'gear' }, ['weapon', 'armor', 'charm'].map((sl) => gearRow(m, sl))),
         h('div', { class: 'hero-skills' }, c.skills.map((sk) => h('span', { title: SKILLS[sk].text }, SKILLS[sk].name))),
         h('button', { class: 'btn quiet wide', disabled: isCore(m.id), onclick: () => toggle(m.id) }, isCore(m.id) ? 'Always in the fight' : on ? 'Remove from party' : 'Add to party'));
     })),

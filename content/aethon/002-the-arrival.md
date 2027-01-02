@@ -55,3 +55,5 @@ I stood up. A step forward: not toward the past, but toward something that might
 @codex SYSTEM MESSAGE — Companion bond deepening. Sync rate: 12% → 28%. New ability unlocked: [ SHARED PERCEPTION ]. Limited connection with companion senses.
 
 > You do not walk this path alone. Follow, and you may understand.
+
+@codex SUPPLY DEPOT UNLOCKED — Codex Supply stocks whatever the world has decided you may carry. Gear arrives as the story does. Find it under Traders on the Hunt screen.

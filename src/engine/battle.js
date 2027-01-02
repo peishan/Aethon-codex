@@ -5,7 +5,7 @@ import { statsAt } from './progress.js';
 
 export function createBattle(members, enemies, rng) {
   const party = members.map((m) => {
-    const stats = statsAt(m.id, m.level);
+    const stats = statsAt(m.id, m.level, m.gear);
     return { side: 'party', id: m.id, name: CHARACTERS[m.id].name, icon: CHARACTERS[m.id].icon, ref: m,
       stats, hp: Math.min(m.hp, stats.hp), mp: Math.min(m.mp, stats.mp), guard: 0, atkBonus: 0, weak: 0 };
   });

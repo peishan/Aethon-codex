@@ -107,5 +107,5 @@ export function buy(state, itemId) {
 // Resting at camp fully restores the party. It is free: nobody is lost in Aethon, so there is no penalty for losing a fight.
 export function rest(state) {
   const lvl = level(state);
-  for (const m of state.party) { const st = statsAt(m.id, lvl); m.hp = st.hp; m.mp = st.mp; }
+  for (const m of state.party) { const st = statsAt(m.id, lvl, m.gear); m.hp = st.hp; m.mp = st.mp; }
 }
